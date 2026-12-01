@@ -73,6 +73,23 @@ svg.i{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke
   .wrap{max-width:1120px;padding:24px 28px 40px}
 }
 
+/* MASAÜSTÜ: iki sütunlu yerleşim (ana içerik solda, yardımcı kartlar sağda) */
+.dk2{display:block}
+@media(min-width:900px){
+  .dk2{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:22px;align-items:start}
+  .dk2.tek{grid-template-columns:minmax(0,1fr)}
+  .dk2>.dk-a,.dk2>.dk-b{min-width:0}
+  .dk2>.dk-b{position:sticky;top:158px;padding-top:6px}
+  .dk2>.dk-b>.card{margin:0 0 14px!important}
+  .dk-puan .pbilgi2{padding:14px 16px;font-size:14px;gap:11px}
+  .dk-puan .pb2-s{grid-template-columns:1fr;gap:5px}
+  .dk-puan .pb2-e{font-size:16px}
+  .dk-puan .pb2-d b{font-size:16px}
+  .dk-takim .tgrid{grid-template-columns:repeat(auto-fill,minmax(138px,1fr));gap:10px}
+  .dk-takim .tcard{padding:12px 8px}
+  .dk-takim textarea{min-height:230px}
+}
+
 /* CARDS & COMMON */
 .card{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:14px;margin-bottom:14px}
 .sec{display:flex;align-items:center;justify-content:space-between;margin:18px 2px 8px;gap:8px}
@@ -1281,14 +1298,14 @@ details.acc .ab{padding:14px}
 .kb2-sayac small{display:block;font-size:8.5px;letter-spacing:1px;opacity:.75;font-weight:800;margin-top:3px}
 .kb2-hazir{font-family:var(--fd);font-size:20px;color:var(--acc);font-weight:800;padding:6px 0}
 .kb2-takim{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin:12px auto 0;max-width:560px}
-.kb2-takim span{width:38px;height:38px;border-radius:0;background:none;border:0;box-shadow:none;display:grid;place-items:center;filter:drop-shadow(0 2px 4px rgba(0,0,0,.35))}
+.kb2-takim span{width:42px;height:42px;border-radius:0;background:none;border:0;box-shadow:none;display:grid;place-items:center;filter:drop-shadow(0 2px 4px rgba(0,0,0,.35))}
 .kb2-bilgi{font-size:11.5px;opacity:.75;margin-top:9px}
 .kb2-yon{margin-top:11px;background:rgba(0,0,0,.22);border-radius:14px;padding:9px;display:flex;flex-direction:column;gap:8px}
 .kb2-plan{display:flex;gap:6px}
 .kb2-plan .inp{flex:1;min-width:0;height:40px;font-size:14px}
 .kb2-plan .btn{height:40px;flex:none;padding:0 12px;font-size:13.5px}
 .kb2-bas{height:48px;font-size:16px}
-@media(min-width:700px){.kurabekle.kb2{padding:22px 20px 18px}.kurabekle.kb2 h2{font-size:32px}.kb2-sayac>div{width:76px}.kb2-sayac b{font-size:36px}.kb2-takim span{width:46px;height:46px}.kb2-yon{max-width:520px;margin-left:auto;margin-right:auto}}
+@media(min-width:700px){.kurabekle.kb2{padding:22px 20px 18px}.kurabekle.kb2 h2{font-size:32px}.kb2-sayac>div{width:76px}.kb2-sayac b{font-size:36px}.kb2-takim{gap:12px 14px;max-width:760px}.kb2-takim span{width:64px;height:64px}.kb2-takim .lg{width:60px!important;height:60px!important;font-size:50px!important}.kb2-yon{max-width:520px;margin-left:auto;margin-right:auto}}
 
 /* v18: fanus fiziği + çekilen top karta uçar */
 .kt-top{left:0!important;top:0!important;animation:none!important;will-change:transform}
@@ -2541,14 +2558,14 @@ function tabloHtml(){
   if(usul()==='grup') return `<div class="sec" style="margin-top:4px"><h2>Gruplar</h2><button class="ibtn" title="İndir" onclick="indirMenu('tablo')">⬇️</button></div>${gruplarHtml()}<div class="sec"><h2>Eleme Turu</h2>${agacSeg()}</div>${agacHtml()}${elemeBilgi()}`;
   const sira = siralamaHesap(S.T), a = S.T.ayar;
   const kr = arr(a.kriterler).filter(k=>KRITERLER[k]);
-  return `<div class="sec" style="margin-top:4px"><h2>Puan Tablosu</h2>
+  return `<div class="dk2 dk-puan"><div class="dk-a"><div class="sec" style="margin-top:4px"><h2>Puan Tablosu</h2>
     <div class="row" style="gap:6px"><div class="seg tseg"><button class="${!S.tDetay?'on':''}" onclick="S.tDetay=false;render()">Kısa</button><button class="${S.tDetay?'on':''}" onclick="S.tDetay=true;render()">Detaylı</button></div><button class="ibtn" title="İndir" onclick="indirMenu('tablo')">⬇️</button></div></div>
-    <div class="card">${tabloTablo(sira, S.tDetay || window.innerWidth <= 600)}</div>
-    <div class="card pbilgi2">
+    <div class="card">${tabloTablo(sira, S.tDetay || window.innerWidth <= 600)}</div></div>
+    <aside class="dk-b"><div class="card pbilgi2">
       <div class="pb2-s"><span class="pb2-e">Puanlama</span><span class="pb2-d"><span class="pb2-x">Galibiyet <b>${a.puanG ?? 3}</b></span><span class="pb2-x">Beraberlik <b>${a.puanB ?? 1}</b></span><span class="pb2-x">Yenilgi <b>${a.puanM ?? 0}</b></span></span></div>
       <div class="pb2-s"><span class="pb2-e">Eşitlikte</span><span class="pb2-d">${kr.length ? kr.map((k,i)=>`<span class="pb2-k"><i>${i+1}</i>${KRITERLER[k]}</span>`).join('') : 'Takım adı'}</span></div>
       <div class="pb2-s"><span class="pb2-e">Kısaltmalar</span><span class="pb2-d">${[['O','oynanan'],['G','galibiyet'],['B','beraberlik'],['M','mağlubiyet'],['A','atılan'],['Y','yenilen'],['AV','averaj'],['P','puan']].map(([x,y])=>`<span class="pb2-x"><b>${x}</b> ${y}</span>`).join('')}</span></div>
-    </div>`;
+    </div></aside></div>`;
 }
 
 /* ===================== FİKSTÜR ===================== */
@@ -2594,9 +2611,10 @@ function takimlarHtml(){
   const sira = siralamaHesap(S.T), pos = {}; sira.forEach((s,i)=>pos[s.id]=i+1);
   const ts = Object.values(S.T.takimlar).sort((a,b)=>(a.sira||0)-(b.sira||0));
   const kilit = Object.values(S.T.maclar).some(m=>oynandi(m) || m.durum==='canli');
-  return `<div class="sec" style="margin-top:4px"><h2>Takımlar${kilit && yonetici() ? ' <small class="bnot">(Maçlar başladığı için yeni takım eklenemez)</small>' : ''}</h2><span class="mut small">${ts.length} takım</span></div>
-    <div class="tgrid tgv" style="${takimGridStil(ts.length)}">${ts.map(t=>`<button class="tcard" style="--tc:${esc(t.renk)}" onclick="takimAc('${t.id}')">${logo(t,58)}<b>${esc(t.ad)}</b><span class="tdk">${t.td && t.td.ad ? '👔 ' + esc(t.td.ad) : '<i>Teknik direktör yok</i>'}</span></button>`).join('')}</div>
-    ${yonetici() ? takimTopluKart() : ''}`;
+  const toplu = yonetici() ? takimTopluKart() : '';
+  return `<div class="dk2 dk-takim${toplu ? '' : ' tek'}"><div class="dk-a"><div class="sec" style="margin-top:4px"><h2>Takımlar${kilit && yonetici() ? ' <small class="bnot">(Maçlar başladığı için yeni takım eklenemez)</small>' : ''}</h2><span class="mut small">${ts.length} takım</span></div>
+    <div class="tgrid tgv" style="${takimGridStil(ts.length)}">${ts.map(t=>`<button class="tcard" style="--tc:${esc(t.renk)}" onclick="takimAc('${t.id}')">${logo(t,58)}<b>${esc(t.ad)}</b><span class="tdk">${t.td && t.td.ad ? '👔 ' + esc(t.td.ad) : '<i>Teknik direktör yok</i>'}</span></button>`).join('')}</div></div>
+    ${toplu ? `<aside class="dk-b">${toplu}</aside>` : ''}</div>`;
 }
 function takimGridStil(n, cMin, hMax){
   if(window.innerWidth > 600 || !n) return '';
@@ -4781,7 +4799,7 @@ function kuraBekleKart(){
     <div class="kb2-alt">${ts.length} takım · ${usulMetin(a, ts.length)}${a.aciklama ? ' · ' + esc(a.aciklama) : ''}</div>
     ${pl ? `<div class="kb2-tarih">📅 ${new Date(pl).toLocaleString('tr-TR', {day:'numeric', month:'long', weekday:'long', hour:'2-digit', minute:'2-digit'})}</div>
       <div class="kb2-sayac" id="kuraGeri" data-t="${pl}">${geriSeg(pl - simdiMs())}</div>` : `<div class="kb2-tarih kb2-yok">Tören saati henüz duyurulmadı</div>`}
-    <div class="kb2-takim">${ts.map(t=>`<span title="${esc(t.ad)}">${logo(t,34)}</span>`).join('')}</div>
+    <div class="kb2-takim">${ts.map(t=>`<span title="${esc(t.ad)}">${logo(t,40)}</span>`).join('')}</div>
     <div class="kb2-bilgi">🔊 Tören başlayınca bu ekran kendiliğinden açılır</div>
     ${yonetici() ? `<div class="kb2-yon">
       <div class="kb2-plan"><input class="inp" type="datetime-local" id="kuraPlan" value="${pl ? yerelTS(pl) : ''}"><button class="btn" onclick="kuraPlanKaydet()">Saati duyur</button></div>
