@@ -1,6 +1,6 @@
 // Turnuva Merkezi — servis çalışanı: sayfa çevrimdışıyken de açılabilsin diye son sürümü saklar.
 // Veriler Firebase'den canlı gelir; burada yalnızca uygulama kabuğu tutulur.
-const ONBELLEK = 'turnuva-v3';
+const ONBELLEK = 'turnuva-v4';
 const KABUK = ['./', './index.html', './icon-192.png', './icon-512.png', './favicon.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(ONBELLEK).then(c => c.addAll(KABUK)).then(() => self.skipWaiting()));
