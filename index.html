@@ -1102,7 +1102,7 @@ details.acc .ab{padding:14px}
 .tak-akt button:active{background:var(--soft)}
 @media(min-width:700px){.tak-akt{max-width:560px}.tak-akt button{flex-direction:row;justify-content:center;gap:6px;font-size:13.5px;padding:9px 6px}.tak-akt button span{font-size:16px}}
 .pc{background:#fff!important;color:var(--ink)!important;border:1px solid var(--line);box-shadow:var(--sh);overflow:hidden;position:relative;isolation:isolate}
-.pc::before{content:"";position:absolute;left:0;right:0;top:0;height:44%;z-index:-1;background:linear-gradient(160deg,rgba(255,255,255,.18),rgba(0,0,0,.28)),var(--tc,#13693f)}
+.pc::before{content:"";position:absolute;left:0;right:0;top:0;height:44%;z-index:-1;background-color:var(--tc,#13693f);background-image:linear-gradient(160deg,rgba(255,255,255,.18),rgba(0,0,0,.28))}
 .pc .rt{background:#fff;color:#4b5563;border-radius:7px;padding:2px 6px;font-size:15px!important;line-height:1.1;box-shadow:0 1px 3px rgba(0,0,0,.2)}
 .pc.altin .rt{background:linear-gradient(#ffe08a,#e0a91f);color:#3d2a00}
 .pc.gumus .rt{background:linear-gradient(#f1f5f9,#b6c2cc);color:#1f2a33}
@@ -1119,6 +1119,10 @@ details.acc .ab{padding:14px}
 .bigcard .av{margin-top:30px!important}
 .pdfd .pkart .rt{font-size:18px!important}
 .pdfd .pkart .kalt{color:var(--mut);opacity:1}
+/* PDF: kütüphane negatif z-index'i beyaz zeminin arkasına çiziyor; renk bandını öne al */
+.pdfd .pkart::before{z-index:0}
+.pdfd .pkart>*{z-index:1}.pdfd .pkart .no{text-shadow:none}
+.pdfd .pkart>.av,.pdfd .pkart>.pn,.pdfd .pkart>.tm,.pdfd .pkart>.stt{position:relative}
 
 
 /* v14: oyuncu kartları hizalı + tam isim */
