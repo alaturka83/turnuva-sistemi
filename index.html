@@ -904,17 +904,17 @@ details.acc .ab{padding:14px}
 .pdfd .pb{page-break-before:always;height:0}
 .pdfd .kutu{display:inline-block;width:26px;height:22px;border:1.5px solid #333;border-radius:4px;vertical-align:middle}
 .pdfd table.gunluk td{padding:10px 6px}
-.pdfd .kgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.pdfd .pkart{height:300px;padding:14px 12px 10px;border-radius:16px;page-break-inside:avoid;box-shadow:none;border:1px solid rgba(0,0,0,.12)}
+.pdfd .kgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.pdfd .pb+.kgrid{padding-top:2px}
+.pdfd .pkart{height:228px;padding:10px 8px;border-radius:16px;page-break-inside:avoid;box-shadow:none;border:1px solid rgba(0,0,0,.12)}
 .pdfd .pkart .rt{font-size:30px;left:12px;top:10px}
 .pdfd .pkart .no{font-size:16px;right:12px;top:12px}
-.pdfd .pkart .av{height:112px;margin:22px 0 8px}
-.pdfd .pkart .pn{font-size:19px;white-space:normal}
+.pdfd .pkart .av{height:80px;margin:16px 0 2px}
+.pdfd .pkart .pn{font-size:16px;white-space:normal}
 .pdfd .pkart .tm{font-size:11.5px;font-weight:700;opacity:.85;display:flex;align-items:center;justify-content:center;gap:5px;margin-top:3px}
-.pdfd .pkart .stt{display:grid;grid-template-columns:repeat(3,1fr);margin-top:10px;border-top:1px solid rgba(0,0,0,.15);padding-top:8px}
-.pdfd .pkart .stt b{display:block;font-family:'Barlow Condensed',sans-serif;font-size:22px;line-height:1}
+.pdfd .pkart .stt{display:grid;grid-template-columns:repeat(3,1fr);margin-top:6px;border-top:1px solid rgba(0,0,0,.15);padding-top:5px}
+.pdfd .pkart .stt b{display:block;font-family:'Barlow Condensed',sans-serif;font-size:19px;line-height:1}
 .pdfd .pkart .stt span{font-size:9px;font-weight:700}
-.pdfd .pkart .kalt{position:absolute;left:0;right:0;bottom:7px;font-size:9px;font-weight:700;opacity:.6;text-align:center}
+.pdfd .pkart .kalt{position:absolute;left:0;right:0;bottom:5px;font-size:9px;font-weight:700;opacity:.6;text-align:center}
 .pdfd .foyust{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;margin:14px 0;text-align:center}
 .pdfd .ft{display:flex;flex-direction:column;align-items:center;gap:6px}
 .pdfd .ft b{font-family:'Barlow Condensed',sans-serif;font-size:22px}
@@ -3880,7 +3880,7 @@ const CIKTILAR = {
   gunluk:{ik:'🗓️', ad:'Günlük maç programı', acik:'Seçilen günün maçları, skor yazma alanıyla', f:['pdf'], tarih:true},
   istatistik:{ik:'👑', ad:'İstatistikler', acik:'Gol krallığı, maçın oyuncusu, takım istatistikleri', f:['pdf','xls']},
   kadro:{ik:'👥', ad:'Takım kadroları', acik:'Tüm takımlar ve oyuncular', f:['pdf','xls']},
-  kartlar:{ik:'🃏', ad:'Oyuncu kartları', acik:'Basılabilir kartlar, sayfada 9 kart', f:['pdf']},
+  kartlar:{ik:'🃏', ad:'Oyuncu kartları', acik:'Basılabilir kartlar, yatay A4, sayfada 15 kart', f:['pdf']},
   foy:{ik:'📝', ad:'Maç föyleri', acik:'Hakem skor föyü, seçilen günün her maçı ayrı sayfada', f:['pdf'], tarih:true},
   rapor:{ik:'📘', ad:'Turnuva raporu', acik:'Kapak, tablo, istatistik ve fikstür tek dosyada', f:['pdf','xls']},
   kadroT:{ik:'👥', ad:'Takım kadrosu', acik:'Bu takımın oyuncu listesi', f:['pdf','xls'], tip:'kadro', takim:true},
@@ -3930,7 +3930,7 @@ async function cikti(tip, fmt, arg){
         gunluk:()=>['GÜNLÜK MAÇ PROGRAMI', pGunluk(arg), {meta:tarihYaz(arg,true), tek:1}, 'program_'+arg],
         istatistik:()=>['İSTATİSTİKLER', pIstatistik(), {tek:1}, 'istatistik'],
         kadro:()=>['TAKIM KADROLARI', pKadro(arg), {tek:1}, arg ? takim(arg).ad+'_kadro' : 'kadrolar'],
-        kartlar:()=>['OYUNCU KARTLARI', pKartlar(arg), {}, arg ? takim(arg).ad+'_kartlar' : 'oyuncu_kartlari'],
+        kartlar:()=>[null, pKartlar(arg), {yatay:1}, arg ? takim(arg).ad+'_kartlar' : 'oyuncu_kartlari'],
         foy:()=>[null, pFoy(arg), {}, 'mac_foyleri'],
         rapor:()=>['TURNUVA RAPORU', pRapor(), {imza:1}, 'turnuva_raporu']
       }[tip]();
@@ -4060,12 +4060,13 @@ async function pdfYaz(baslik, govde, opt, dosya){
   const k = S.kurum || {};
   const el = document.createElement('div'); el.className = 'pdfd';
   el.innerHTML = (baslik ? pdfBaslik(baslik, opt.meta) : '') + govde + (opt.imza ? pdfImza() : '')
-    + (k.pdfNot || k.web ? `<div class="pnot">${esc([k.pdfNot, k.web].filter(Boolean).join('  ·  '))}</div>` : '');
+    + (!opt.yatay && (k.pdfNot || k.web) ? `<div class="pnot">${esc([k.pdfNot, k.web].filter(Boolean).join('  ·  '))}</div>` : '');
   const kap = document.createElement('div'); kap.className = 'pdfkap'; kap.appendChild(el);
   document.body.appendChild(kap);
   // Tek sayfa: içerik A4 yüksekliğini biraz aşıyorsa belgeyi genişletip orantılı küçült
   const SAYFA_H = 718 * 274 / 190;
-  let gen = 718;
+  let gen = opt.yatay ? 1047 : 718;   // 277 mm (yatay) / 190 mm (dikey)
+  if(opt.yatay){ el.style.width = gen + 'px'; kap.style.width = gen + 'px'; }
   if(opt.tek){
     for(let d=0; d<4; d++){
       const h = el.scrollHeight;
@@ -4079,7 +4080,7 @@ async function pdfYaz(baslik, govde, opt, dosya){
       margin:[10, 10, 13, 10], filename:dosya + '.pdf',
       image:{type:'jpeg', quality:.96},
       html2canvas:{scale:2, useCORS:true, backgroundColor:'#ffffff', width:gen, windowWidth:Math.max(gen, window.innerWidth), scrollX:0, scrollY:0, x:0, y:0},
-      jsPDF:{unit:'mm', format:'a4', orientation:'portrait'},
+      jsPDF:{unit:'mm', format:'a4', orientation:opt.yatay ? 'landscape' : 'portrait'},
       pagebreak:opt.tek ? {mode:[]} : {mode:['css', 'legacy'], avoid:['tr', '.pc', '.blok', 'h3', '.ozet', '.imza']}
     }).from(el).toPdf().get('pdf').then(pdf=>{
       const n = pdf.internal.getNumberOfPages(), w = pdf.internal.pageSize.getWidth(), h = pdf.internal.pageSize.getHeight();
@@ -4139,11 +4140,14 @@ function pKartlar(tk){
   const kartlar = [];
   ts.forEach(t=>oyuncuSirali(t).forEach(p=>{ const s = oyuncuIstat(t.id, p.id);
     kartlar.push(`<div class="pc pkart ${s.tier}" style="--tc:${esc(t.renk)}"><span class="rt">${s.rt}</span><span class="no">${p.no?'#'+esc(p.no):''}</span>
-      <div class="av">${oyuncuGorsel(p, 104)}</div><div class="pn">${esc(oyuncuAd(p))}</div><div class="tm">${logo(t,16)} ${esc(t.ad)}</div>
+      <div class="av">${oyuncuGorsel(p, 76)}</div><div class="pn">${esc(oyuncuAd(p))}</div><div class="tm">${logo(t,16)} ${esc(t.ad)}</div>
       <div class="stt"><div><b>${s.gol}</b><span>${esc(skorAd().toLocaleUpperCase('tr'))}</span></div><div><b>${s.mvp}</b><span>MAÇIN OY.</span></div><div><b>${s.mac}</b><span>MAÇ</span></div></div>
       <div class="kalt">${esc(S.T.ayar.ad)}</div></div>`); }));
   if(!kartlar.length) return '<p class="aciklama">Henüz oyuncu eklenmemiş.</p>';
-  return `<div class="kgrid">${kartlar.join('')}</div>`;
+  // Yatay A4: her sayfada 3 sıra x 5 kart
+  const sayfalar = [];
+  for(let i=0; i<kartlar.length; i+=15) sayfalar.push(`<div class="kgrid">${kartlar.slice(i, i+15).join('')}</div>`);
+  return sayfalar.join('<div class="pb"></div>');
 }
 function pFoy(arg){
   const ms = typeof arg==='object' && arg && arg.mid ? [S.T.maclar[arg.mid]] : macListe().filter(m=>m.tarih===arg);
