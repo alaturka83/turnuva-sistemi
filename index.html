@@ -2288,9 +2288,11 @@ function macListe(){
     return ka.localeCompare(kb);
   });
 }
+// Her kelimenin ilk harfi büyük, diğerleri küçük (Türkçe İ/I kurallarıyla)
+const adBicim = s => String(s||'').trim().toLocaleLowerCase('tr').replace(/(^|[\s.\-(])(\p{L})/gu, (m,on,h)=>on+h.toLocaleUpperCase('tr'));
 function oyuncuAd(p){
   if(!p) return 'Belirtilmemiş';
-  const ad = (p.ad||'').trim();
+  const ad = adBicim(p.ad);
   if(yonetici() || S.T.ayar.soyadKisalt===false) return ad;
   const parca = ad.split(/\s+/);
   if(parca.length < 2) return ad;
@@ -4144,7 +4146,7 @@ function pFoy(arg){
   if(!ms.length) return '';
   const a = S.T.ayar, devre = Math.max(1, +a.macDevre || 1), sa = skorAd();
   const satir = (t) => { const oy = oyuncuSirali(t); const bos = Math.max(0, Math.max(+a.kadro || 0, 3) - oy.length);
-    return oy.map(p=>`<tr><td class="b">${esc(p.no||'')}</td><td class="l">${esc(p.ad||'')}</td><td class="tik"></td></tr>`).join('') + Array.from({length:bos},()=>'<tr><td>&nbsp;</td><td></td><td class="tik"></td></tr>').join(''); };
+    return oy.map(p=>`<tr><td class="b">${esc(p.no||'')}</td><td class="l">${esc(adBicim(p.ad))}</td><td class="tik"></td></tr>`).join('') + Array.from({length:bos},()=>'<tr><td>&nbsp;</td><td></td><td class="tik"></td></tr>').join(''); };
   return ms.map((m, i)=>{ const e = mTk(m,'ev'), d = mTk(m,'dep');
     return `<div class="${i ? 'pb' : ''}">${pdfBaslik('MAÇ FÖYÜ', `${m.tur}. Tur · ${m.tarih ? tarihYaz(m.tarih, true) : 'Tarih belirsiz'}${m.saat ? ' · ' + m.saat : ''}${+a.sahaSayisi>1 && m.saha ? ' · ' + mTk(m,'ev').ad + ' sahası' : ''}`)}
       <div class="foyust"><div class="ft">${logo(e,54)}<b>${esc(e.ad)}</b><span class="rol">Ev Sahibi</span></div>
