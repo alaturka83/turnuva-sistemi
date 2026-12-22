@@ -1714,6 +1714,65 @@ body:has(#kutla.ac) #bgmBtn{display:none}
 }
 .ay-tla{margin:-4px -4px 0}
 .ay-tla .ay-t.acik{background:#eef8f2;border-radius:12px}
+/* v25: tur şeridi masaüstünde alt satıra iner (fareyle yana kaydırma gerekmez) */
+@media(min-width:700px){.chips,.st-chip{flex-wrap:wrap;overflow-x:visible}}
+
+/* v25: masaüstünde takımlar tek sayfaya sığar, ekranın genişliğini kullanır */
+@media(min-width:601px){
+  #main[data-view=takimlar]{max-width:1640px;padding-bottom:12px}
+  #main[data-view=takimlar] .dk-takim{column-gap:22px}
+  .dk-takim .tgrid.tgv{grid-template-columns:repeat(var(--c,5),minmax(0,1fr));gap:10px}
+  .tgrid.tgv .tcard{height:var(--h,130px);padding:9px 8px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;transition:transform .12s,box-shadow .12s}
+  .tgrid.tgv .tcard:hover{transform:translateY(-2px);box-shadow:0 4px 16px rgba(10,40,25,.16)}
+  .tgrid.tgv .tcard .lg{width:var(--lg,48px)!important;height:var(--lg,48px)!important;font-size:calc(var(--lg,48px) * .84)!important}
+  .tgrid.tgv .tcard b{margin:0;font-size:var(--fs,18px);line-height:1.08;max-width:100%;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .tgrid.tgv .tcard .tdk{font-size:12.5px;line-height:1.2;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:0}
+  .tgrid.tgv.yatay .tcard{display:grid;grid-template-columns:var(--lg) minmax(0,1fr);column-gap:10px;row-gap:1px;align-content:center;justify-items:start;text-align:left;padding:4px 10px 4px 15px}
+  .tgrid.tgv.yatay .tcard::before{right:auto;bottom:0;width:5px;height:auto}
+  .tgrid.tgv.yatay .tcard .lg{grid-row:1/3;align-self:center}
+  .tgrid.tgv.yatay .tcard b{align-self:end}
+  .tgrid.tgv.yatay .tcard .tdk{align-self:start}
+  .tgrid.tgv.tdgizle .tcard .tdk{display:none}
+  .tgrid.tgv.yatay.tdgizle .tcard .lg{grid-row:auto}
+  .tgrid.tgv.yatay.tdgizle .tcard b{align-self:center}
+}
+
+/* v25: takım posterleri */
+.pstg{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.pstk{display:flex;flex-direction:column;width:100%;padding:0;border-radius:14px;overflow:hidden;background:#fff;box-shadow:var(--sh);cursor:pointer;transition:transform .15s,box-shadow .15s}
+.pstk:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(10,40,25,.25)}
+.pstk:focus-visible,.pstyok:focus-within{outline:3px solid var(--pri3);outline-offset:2px}
+.pstk>img{width:100%;aspect-ratio:2/3;object-fit:contain;display:block;background:#101a15}
+.pstk .psa{flex:1;display:grid;place-items:center;min-height:42px;padding:6px 8px;font-family:var(--fd);font-weight:700;font-size:17px;line-height:1.1;text-align:center}
+.pstyok{background:#fff;border:2px dashed #c3d0c8;box-shadow:none;align-items:center;justify-content:center;gap:10px;padding:12px;min-height:230px;text-align:center}
+.pstyok b{font-family:var(--fd);font-size:18px;line-height:1.1}
+.pstyok em{font-style:normal;font-weight:700;font-size:13.5px;color:var(--pri2)}
+.thposter{flex:none;margin-left:auto;padding:0;width:74px;aspect-ratio:2/3;border-radius:9px;overflow:hidden;border:2px solid rgba(255,255,255,.75);background:#101a15;cursor:zoom-in;position:relative;z-index:1;transition:transform .15s}
+.thposter:hover{transform:scale(1.05)}
+.thposter img{width:100%;height:100%;object-fit:contain;display:block}
+.td-pst{display:flex;align-items:center;gap:12px}
+.td-pst>span{width:54px;aspect-ratio:2/3;border-radius:8px;overflow:hidden;background:var(--soft);border:1px solid var(--line);display:grid;place-items:center;font-size:22px;flex:none}
+.td-pst img{width:100%;height:100%;object-fit:contain;display:block}
+.td-pst .td-pb{display:flex;gap:6px;flex-wrap:wrap}
+#poster{position:fixed;inset:0;z-index:200;display:none;flex-direction:column;background:rgba(6,14,10,.95);color:#fff;touch-action:pan-y pinch-zoom}
+#poster.ac{display:flex}
+#poster .pu{display:flex;align-items:center;gap:8px;padding:calc(10px + env(safe-area-inset-top)) 14px 8px}
+#poster .pu b{flex:1;min-width:0;font-family:var(--fd);font-size:21px;line-height:1.1}
+#poster .pu small{opacity:.7;font-size:13px;font-weight:600;font-family:Barlow}
+#poster .pu button{height:40px;min-width:40px;padding:0 12px;border-radius:11px;background:rgba(255,255,255,.15);font-weight:700;font-size:14px}
+#poster .pu button:hover,#poster .py:hover{background:rgba(255,255,255,.28)}
+#poster .po{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:0 14px calc(14px + env(safe-area-inset-bottom))}
+#poster .po img{width:100%;height:100%;object-fit:contain;min-width:0}
+#poster .py{position:absolute;top:50%;transform:translateY(-50%);width:52px;height:64px;border-radius:14px;background:rgba(255,255,255,.15);font-size:34px;line-height:1}
+#poster .py.s{left:14px}#poster .py.g{right:14px}
+body:has(#poster.ac) #bgmBtn{display:none}
+@media(max-width:600px){
+  .pstg{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .pstk .psa{font-size:15px}
+  .thposter{width:56px}
+  #poster .py{width:40px;height:54px;font-size:28px;background:rgba(0,0,0,.45)}
+  #poster .py.s{left:6px}#poster .py.g{right:6px}
+}
 </style>
 </head>
 <body>
@@ -2340,7 +2399,7 @@ function oyuncuIstat(tk, pid){
 function render(){
   bekleyenRender = false;
   renderHeader(); renderNav();
-  const main = $('#main');
+  const main = $('#main'); main.dataset.view = S.view==='olustur' && W ? 'olustur' : S.view;
   if(S.view==='olustur' && W){ main.innerHTML = wizardHtml(); return; }
   if((S.view==='ayarlar' || S.view==='turnuvaAyar') && !yonetici()) S.view = 'bugun';
   if(S.view==='ayarlar'){ main.innerHTML = ayarAnaHtml(); return; }
@@ -2348,9 +2407,16 @@ function render(){
   const f = {bugun:bugunHtml, tablo:tabloHtml, fikstur:fiksturHtml, takimlar:takimlarHtml, takim:takimDetayHtml, istatistik:istatistikHtml, turnuvaAyar:ayarlarHtml}[S.view] || bugunHtml;
   main.innerHTML = f();
   if(S.view==='takimlar') requestAnimationFrame(takimSigdir);
+  if(S.view==='fikstur') turSeridiKaydir();
   if(S.view==='istatistik') requestAnimationFrame(istSigdir);
   if(S.view==='bugun') requestAnimationFrame(heroSigdir);
   if(S.view==='turnuvaAyar') qrCiz();
+}
+/* Dar ekranda tur şeridi yana kayar: seçili tur hep görünsün */
+function turSeridiKaydir(){
+  const c = document.querySelector('#main .chips'), on = c && c.querySelector('.on'); if(!on || c.scrollWidth <= c.clientWidth) return;
+  const k = c.getBoundingClientRect(), o = on.getBoundingClientRect();
+  c.scrollLeft += o.left - k.left - (k.width - o.width) / 2;
 }
 function heroSigdir(){
   document.querySelectorAll('.hero .hs b').forEach(b=>{
@@ -2641,8 +2707,11 @@ function takimlarHtml(){
   const sira = siralamaHesap(S.T), pos = {}; sira.forEach((s,i)=>pos[s.id]=i+1);
   const ts = Object.values(S.T.takimlar).sort((a,b)=>(a.sira||0)-(b.sira||0));
   const kilit = Object.values(S.T.maclar).some(m=>oynandi(m) || m.durum==='canli');
+  const pst = posterVar() || yonetici(), pm = pst && S.tMod==='poster';
+  const seg = pst ? `<div class="seg"><button class="${pm?'':'on'}" onclick="S.tMod='liste';render()">Takımlar</button><button class="${pm?'on':''}" onclick="S.tMod='poster';render()">Posterler</button></div>` : '';
+  if(pm) return posterlerHtml(ts, seg);
   const toplu = yonetici() ? takimTopluKart() : '';
-  return `<div class="dk2 dk-takim${toplu ? '' : ' tek'}"><div class="sec dk-h" style="margin-top:4px"><h2>Takımlar${kilit && yonetici() ? ' <small class="bnot">(Maçlar başladığı için yeni takım eklenemez)</small>' : ''}</h2><span class="mut small">${ts.length} takım</span></div>
+  return `<div class="dk2 dk-takim${toplu ? '' : ' tek'}"><div class="sec dk-h" style="margin-top:4px"><h2>Takımlar${kilit && yonetici() ? ' <small class="bnot">(Maçlar başladığı için yeni takım eklenemez)</small>' : ''}</h2><div class="row"><span class="mut small">${ts.length} takım</span>${seg}</div></div>
     <div class="dk-a"><div class="tgrid tgv" style="${takimGridStil(ts.length)}">${ts.map(t=>`<button class="tcard" style="--tc:${esc(t.renk)}" onclick="takimAc('${t.id}')">${logo(t,58)}<b>${esc(t.ad)}</b><span class="tdk">${t.td && t.td.ad ? '👔 ' + esc(t.td.ad) : '<i>Teknik direktör yok</i>'}</span></button>`).join('')}</div></div>
     ${toplu ? `<aside class="dk-b">${toplu}</aside>` : ''}</div>`;
 }
@@ -2676,7 +2745,8 @@ function istSigdir(){
   tl.style.setProperty('--rf', Math.max(9.5, Math.min(12.5, rh * .52)).toFixed(1) + 'px');
 }
 function takimSigdir(){
-  const g = document.querySelector('.tgrid.tgv'); if(!g || window.innerWidth > 600) return;
+  const g = document.querySelector('.tgrid.tgv'); if(!g) return;
+  if(window.innerWidth > 600){ takimSigdirGenis(g); return; }
   const nav = $('#nav'), kartlar = g.querySelectorAll('.tcard'); if(!kartlar.length) return;
   for(let d=0; d<6; d++){
     const alt = kartlar[kartlar.length-1].getBoundingClientRect().bottom + window.scrollY;
@@ -2688,6 +2758,23 @@ function takimSigdir(){
     g.setAttribute('style', yeniH >= minH ? takimGridStil(kartlar.length, c, yeniH) : takimGridStil(kartlar.length, c + 1));
   }
   g.classList.toggle('tdgizle', parseFloat(getComputedStyle(g).getPropertyValue('--h')) < 66);
+}
+/* Tablet ve masaüstü: sütun sayısı ve kart boyu, bütün takımlar tek ekrana sığacak biçimde seçilir */
+function takimSigdirGenis(g){
+  const n = g.children.length; if(!n) return;
+  const G = 10, W = g.clientWidth, ust = g.getBoundingClientRect().top + window.scrollY;
+  const alt = window.innerWidth >= 900 ? window.innerHeight - 14 : $('#nav').getBoundingClientRect().top - 8;
+  const H = Math.max(160, alt - ust);
+  const olc = c => { const r = Math.ceil(n / c); return {c, w:(W - (c-1)*G) / c, h:Math.floor((H - (r-1)*G) / r)}; };
+  const ara = (wMin, wMax, hMin) => { for(let c=1; c<=n || c<=5; c++){ const o = olc(c); if(o.w < wMin) return null; if(o.w <= wMax && o.h >= hMin) return o; } return null; };
+  let o = ara(140, 270, 112), yatay = false;
+  if(!o){ yatay = true; o = ara(200, 380, 46) || ara(150, 380, 40) || olc(Math.max(1, Math.floor((W + G) / (160 + G)))); }
+  const h = Math.max(40, Math.min(o.h, yatay ? 84 : 165));
+  const lg = yatay ? Math.min(46, h - 14) : Math.min(72, Math.round(h * .42));
+  const fs = yatay ? Math.min(18, Math.max(14, Math.round(h * .3))) : Math.min(20, Math.max(16, Math.round(h * .135)));
+  g.setAttribute('style', `--c:${o.c};--h:${h}px;--lg:${lg}px;--fs:${fs}px`);
+  g.classList.toggle('yatay', yatay);
+  g.classList.toggle('tdgizle', yatay ? h < fs*2.2 + 24 : false);
 }
 let takimRsz = null;
 window.addEventListener('resize', ()=>{ clearTimeout(takimRsz); takimRsz = setTimeout(()=>{ const ae = document.activeElement; if(S.view==='takimlar' && !(ae && /INPUT|TEXTAREA/.test(ae.tagName))) render(); }, 150); });
@@ -2723,7 +2810,7 @@ async function takimTopluEkle(){
 async function takimSil(tk){
   if(Object.keys(S.T.maclar).length){ toast('Fikstür çekildikten sonra takım silinemez'); return; }
   if(!confirm(`${takim(tk).ad} takımı ve oyuncuları silinsin mi?`)) return;
-  await Store.set(tp('takimlar/'+tk), null); S.view = 'takimlar'; render(); toast('Takım silindi');
+  await Store.update({[tp('takimlar/'+tk)]:null, [posterYol(tk)]:null}); S.view = 'takimlar'; render(); toast('Takım silindi');
 }
 function takimAc(id){ S.takimId = id; S.view = 'takim'; window.scrollTo(0,0); render(); }
 function takimDetayHtml(){
@@ -2735,7 +2822,7 @@ function takimDetayHtml(){
   const ad = yonetici();
   return `<button class="btn sm" style="margin-bottom:10px" onclick="git('takimlar')">← Takımlar</button>
     <div class="thead" style="background:linear-gradient(135deg,${esc(t.renk)},#0b3d2a)"><button class="thlogo" onclick="takimLogoBuyut('${t.id}')" title="Logoyu büyüt" aria-label="Logoyu büyüt">${logo(t,64)}</button><div><h1>${esc(t.ad)}</h1>${t.td && t.td.ad ? `<div class="tdsat">${tdGorsel(t,26)}<span>Teknik Direktör: <b>${esc(t.td.ad)}</b></span></div>` : ''}
-      <div class="tozet"><span class="g"><b>${st.g}</b> galibiyet</span><span class="b"><b>${st.b}</b> beraberlik</span><span class="m"><b>${st.m}</b> yenilgi</span></div></div></div>
+      <div class="tozet"><span class="g"><b>${st.g}</b> galibiyet</span><span class="b"><b>${st.b}</b> beraberlik</span><span class="m"><b>${st.m}</b> yenilgi</span></div></div>${posterGorunur(t) ? `<button class="thposter" onclick="posterAc('${t.id}')" title="Posteri büyüt" aria-label="Takım posterini büyüt"><img src="${t.poster.k}" alt=""></button>` : ''}</div>
     ${ad ? `<div class="tak-akt"><button onclick="takimDuzenle('${t.id}')"><span>✏️</span>Düzenle</button><button onclick="oyuncuForm('${t.id}')"><span>➕</span>Oyuncu</button><button onclick="topluOyuncu('${t.id}')"><span>📋</span>Toplu ekle</button><button onclick="indirMenu('takim')"><span>⬇️</span>Kadro/Kart</button>${!Object.keys(S.T.maclar).length ? `<button class="r" onclick="takimSil('${t.id}')"><span>🗑</span>Sil</button>` : ''}</div>` : ''}
     <div class="sec"><h2>Oyuncular</h2><span class="mut small">${oy.length}${kadro?' / '+kadro:''}</span></div>
     ${kadro && oy.length>kadro ? `<div class="uyari">Kadro sınırı ${kadro} oyuncu, bu takımda ${oy.length} oyuncu var.</div>`:''}
@@ -2816,7 +2903,7 @@ async function topluKaydet(tk){
   await Store.update(up); sheetKapat(); toast(satir.length+' oyuncu eklendi');
 }
 function takimDuzenle(tk){
-  const t = takim(tk); window._tl = {logo:t.logo, logoImg:t.logoImg||null}; const td = t.td || {}; window._tdFoto = td.foto || null;
+  const t = takim(tk); window._tl = {logo:t.logo, logoImg:t.logoImg||null}; const td = t.td || {}; window._tdFoto = td.foto || null; window._pst = undefined;
   const renkler = [...new Set([t.renk, ...RENK])].slice(0, 14);
   sheet(`<div class="sh"><h2>Takımı düzenle</h2><button class="x" onclick="sheetKapat()">✕</button></div>
     <div class="td-on" id="tdKart" style="--tc:${esc(t.renk)}">
@@ -2833,6 +2920,12 @@ function takimDuzenle(tk){
     <div class="td-bl"><div class="td-ust"><label class="td-et">Logo</label><label class="btn sm" style="cursor:pointer">🖼️ Görsel yükle<input type="file" accept="image/*" hidden onchange="logoYukle(this,'tlOn')"></label></div>
       <div class="td-simge">${TAKIM_LOGO.map(e=>`<button class="${!t.logoImg && t.logo===e ? 'on' : ''}" onclick="tdSimge('${e}',this)">${e}</button>`).join('')}</div>
       <div class="td-not">Yüklenen logo kırpılmaz; oranı korunarak standart boyuta getirilir, beyaz zemini temizlenir. Simge seçilirse görsel kaldırılır.</div></div>
+
+    <div class="td-bl"><label class="td-et">Takım posteri</label>
+      <div class="td-pst"><span id="pstOn">${t.poster ? `<img src="${t.poster.k}" alt="">` : '🖼️'}</span>
+        <div class="td-pb"><label class="btn sm" style="cursor:pointer">🖼️ Poster yükle<input type="file" accept="image/*" hidden onchange="posterSec(this)"></label>
+        <button class="btn sm r" onclick="window._pst=null;document.getElementById('pstOn').innerHTML='🖼️'">Kaldır</button></div></div>
+      <div class="td-not">Kırpılmaz, dikey (2:3) görseller en iyi görünür. İzleyicide görünmesi Ayarlar → Gizlilik bölümünden açılır.</div></div>
 
     <div class="td-bl"><label class="td-et">Teknik direktör</label>
       <div class="td-tdr"><span id="tdOn" class="td-foto">${td.foto?`<img src="${td.foto}">`:'👔'}</span>
@@ -2873,9 +2966,68 @@ function tdGorsel(t, size){
 async function takimKaydet(tk){
   const ad = $('#tAd').value.trim(); if(!ad){ toast('Takım adı girin'); return; }
   const tdAd = $('#tdAd').value.trim();
-  await Store.update({[tp(`takimlar/${tk}/td`)]:(tdAd || window._tdFoto) ? {ad:tdAd, foto:window._tdFoto||null} : null, [tp(`takimlar/${tk}/ad`)]:ad, [tp(`takimlar/${tk}/renk`)]:$('#tRenk').value, [tp(`takimlar/${tk}/logo`)]:window._tl.logo, [tp(`takimlar/${tk}/logoImg`)]:window._tl.logoImg});
+  await Store.update({[tp(`takimlar/${tk}/td`)]:(tdAd || window._tdFoto) ? {ad:tdAd, foto:window._tdFoto||null} : null, [tp(`takimlar/${tk}/ad`)]:ad, [tp(`takimlar/${tk}/renk`)]:$('#tRenk').value, [tp(`takimlar/${tk}/logo`)]:window._tl.logo, [tp(`takimlar/${tk}/logoImg`)]:window._tl.logoImg, ...(window._pst === undefined ? {} : posterKayit(tk, window._pst))});
   sheetKapat(); toast('Takım güncellendi');
 }
+
+/* ===================== TAKIM POSTERLERİ =====================
+   Küçük önizleme takımın içinde (takimlar/<id>/poster), büyük görsel ayrı düğümde
+   (posterler/<turnuva>/<takım>) durur; büyük görsel yalnızca poster açılınca indirilir. */
+const posterYol = tk => `posterler/${S.tid}/${tk}`;
+function posterGorunur(t){ return !!(t && t.poster && t.poster.k && (yonetici() || (S.kurum||{}).posterGoster)); }
+function posterliler(){ return Object.values(S.T.takimlar).sort((a,b)=>(a.sira||0)-(b.sira||0)).filter(posterGorunur); }
+function posterVar(){ return posterliler().length > 0; }
+function posterKayit(tk, p){ return {[tp(`takimlar/${tk}/poster`)]: p ? {k:p.k, v:Date.now()} : null, [posterYol(tk)]: p ? p.b : null}; }
+async function posterHazirla(f){
+  const img = await resimYukle(await dosyaOku(f)), W = img.naturalWidth, H = img.naturalHeight;
+  const ciz = (k, q) => { const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(W*k)); c.height = Math.max(1, Math.round(H*k));
+    const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.imageSmoothingQuality = 'high'; x.drawImage(img, 0, 0, c.width, c.height); return c.toDataURL('image/jpeg', q); };
+  const kb = Math.min(1, 1536 / Math.max(W, H)); let q = .86, b = ciz(kb, q);
+  while(b.length > 650000 && q > .5){ q -= .08; b = ciz(kb, q); }
+  return {b, k:ciz(Math.min(1, 240 / W, 360 / H), .72)};
+}
+async function posterSec(inp){
+  const f = inp.files[0]; if(!f) return; inp.value = '';
+  try{ window._pst = await posterHazirla(f); document.getElementById('pstOn').innerHTML = `<img src="${window._pst.k}" alt="">`; }catch(e){ toast('Görsel okunamadı'); }
+}
+async function posterHizli(inp, tk){
+  const f = inp.files[0]; if(!f) return; inp.value = ''; inp.blur();
+  let p; try{ p = await posterHazirla(f); }catch(e){ toast('Görsel okunamadı'); return; }
+  try{ await Store.update(posterKayit(tk, p)); toast(takim(tk).ad + ' posteri eklendi'); }catch(e){}
+}
+function posterlerHtml(ts, seg){
+  const ad = yonetici(), n = posterliler().length, gizli = ad && n && !(S.kurum||{}).posterGoster;
+  return `<div class="sec" style="margin-top:4px"><h2>Posterler</h2><div class="row"><span class="mut small">${ad ? n + ' / ' + ts.length : n + ' poster'}</span>${seg}</div></div>
+    ${gizli ? `<div class="uyari">Posterleri şu anda yalnızca siz görüyorsunuz. Herkese açmak için: Ayarlar → Gizlilik.</div>` : ''}
+    <div class="pstg">${ts.map(t=> posterGorunur(t) ? `<button class="pstk" onclick="posterAc('${t.id}')"><img src="${t.poster.k}" alt=""><span class="psa">${esc(t.ad)}</span></button>`
+      : ad ? `<label class="pstk pstyok">${logo(t,54)}<b>${esc(t.ad)}</b><em>＋ Poster yükle</em><input type="file" accept="image/*" hidden onchange="posterHizli(this,'${t.id}')"></label>` : '').join('')}</div>`;
+}
+const PST = {id:null, bellek:{}};
+function posterAc(tk){
+  const t = takim(tk); if(!posterGorunur(t)) return;
+  let el = $('#poster');
+  if(!el){
+    el = document.createElement('div'); el.id = 'poster'; document.body.appendChild(el);
+    el.addEventListener('click', e=>{ if(e.target.classList.contains('po')) posterKapat(); });
+    let x0 = null; el.addEventListener('touchstart', e=>{ x0 = e.touches.length===1 ? e.touches[0].clientX : null; }, {passive:true});
+    el.addEventListener('touchend', e=>{ if(x0===null) return; const f = e.changedTouches[0].clientX - x0; x0 = null; if(Math.abs(f) > 60 && !(window.visualViewport && visualViewport.scale > 1.05)) posterGit(f < 0 ? 1 : -1); }, {passive:true});
+  }
+  PST.id = tk; const l = posterliler(), i = l.findIndex(x=>x.id===tk), an = S.tid + '/' + tk + '/' + t.poster.v;
+  el.innerHTML = `<div class="pu"><b>${esc(t.ad)} <small>${l.length > 1 ? (i+1) + ' / ' + l.length : ''}</small></b><button onclick="posterIndir()">⬇️ İndir</button><button onclick="posterKapat()" aria-label="Kapat">✕</button></div>
+    <div class="po"><img src="${PST.bellek[an] || t.poster.k}" alt="${esc(t.ad)} posteri"></div>
+    ${l.length > 1 ? `<button class="py s" onclick="posterGit(-1)" aria-label="Önceki poster">‹</button><button class="py g" onclick="posterGit(1)" aria-label="Sonraki poster">›</button>` : ''}`;
+  el.classList.add('ac'); document.body.style.overflow = 'hidden';
+  if(!PST.bellek[an]) Store.oku(posterYol(tk)).then(b=>{ if(!b) return; PST.bellek[an] = b; const im = el.querySelector('.po img'); if(PST.id===tk && im) im.src = b; }).catch(()=>toast('Poster yüklenemedi'));
+}
+function posterGit(d){ const l = posterliler(); if(l.length < 2) return; const i = l.findIndex(x=>x.id===PST.id); posterAc(l[(i + d + l.length) % l.length].id); }
+function posterKapat(){ PST.id = null; const el = $('#poster'); if(el) el.classList.remove('ac'); document.body.style.overflow = ''; }
+function posterIndir(){
+  const im = document.querySelector('#poster .po img'); if(!im) return;
+  const a = document.createElement('a'); a.href = im.src; a.download = (takim(PST.id).ad + '_poster').replace(/[^\wçğıöşüÇĞİÖŞÜ-]+/g, '_') + '.jpg'; a.click();
+}
+document.addEventListener('keydown', e=>{ if(!PST.id) return; if(e.key==='Escape'){ e.stopImmediatePropagation(); posterKapat(); } else if(e.key==='ArrowRight') posterGit(1); else if(e.key==='ArrowLeft') posterGit(-1); }, true);
+/* Yedekten dönen posterler tek tek yazılır (tek seferde çok büyük veri gönderilmesin) */
+async function posterleriYaz(tid, ps){ for(const tk of Object.keys(ps || {})) if(typeof ps[tk]==='string') await Store.set(`posterler/${tid}/${tk}`, ps[tk]); }
 
 /* ===================== İSTATİSTİK ===================== */
 function istatistikHtml(){
@@ -3594,12 +3746,13 @@ async function fiksturYeniden(onayli){
 async function turnuvaSil(){
   const ad = S.T.ayar.ad;
   if(prompt(`Bu işlem geri alınamaz. Silmek için turnuva adını yazın:\n${ad}`) !== ad){ toast('Silme iptal edildi'); return; }
-  const tid = S.tid, up = {['t/'+tid]:null, ['liste/'+tid]:null}; if(S.aktif===tid) up.aktif = null;
+  const tid = S.tid, up = {['t/'+tid]:null, ['liste/'+tid]:null, ['posterler/'+tid]:null}; if(S.aktif===tid) up.aktif = null;
   if(tOff) tOff(); tOff = null; S.tid = null; S.T = null; S.view = 'ayarlar';
   await Store.update(up); secimYap(); render(); toast('Turnuva silindi');
 }
-function yedekIndir(){
-  const b = new Blob([JSON.stringify({surum:1, turnuva:S.T}, null, 1)], {type:'application/json'});
+async function yedekIndir(){
+  let posterler = {}; try{ posterler = await Store.oku('posterler/'+S.tid) || {}; }catch(e){ toast('Posterler okunamadı, yedeğe eklenmedi'); }
+  const b = new Blob([JSON.stringify({surum:1, turnuva:S.T, posterler}, null, 1)], {type:'application/json'});
   const a = document.createElement('a'); a.href = URL.createObjectURL(b);
   a.download = (S.T.ayar.ad||'turnuva').replace(/[^\wçğıöşüÇĞİÖŞÜ-]+/g,'_')+'_'+bugun()+'.json'; a.click();
   setTimeout(()=>URL.revokeObjectURL(a.href), 2000);
@@ -3617,7 +3770,7 @@ async function tamYedekIndir(){
     const v = await Store.oku('') || {};
     const t = v.t || {}, sayi = Object.keys(t).length;
     const veri = {tip:'turnuvaMerkeziTamYedek', surum:2, tarih:new Date().toISOString(), kaynak:Store.mod,
-      kurum:v.kurum || {}, aktif:v.aktif || null, liste:v.liste || {}, t};
+      kurum:v.kurum || {}, aktif:v.aktif || null, liste:v.liste || {}, t, posterler:v.posterler || {}};
     const ad = ((S.kurum && S.kurum.ad) || 'turnuva_merkezi').replace(/[^\wçğıöşüÇĞİÖŞÜ-]+/g,'_') + '_TAM_YEDEK_' + bugun() + '.json';
     jsonIndir(veri, ad);
     try{ localStorage.setItem('tm_sonYedek', simdiYaz()); }catch(e){}
@@ -3650,13 +3803,14 @@ function yedekYukle(inp){
     }
     const T = d && (d.turnuva || d);
     if(!T || !T.ayar || !T.takimlar || !T.maclar){ toast('Geçersiz yedek dosyası'); return; }
-    tekTurnuvaYukle(T);
+    tekTurnuvaYukle(T, d.turnuva ? d.posterler : null);
   };
   r.readAsText(f);
 }
-async function tekTurnuvaYukle(T){
+async function tekTurnuvaYukle(T, ps){
   const tid = 't'+uid();
   await Store.update({['t/'+tid]:T, ['liste/'+tid]:{ad:(T.ayar.ad||'Turnuva')+' (yedek)', tur:T.ayar.tur||'', logo:T.ayar.logo||'🏆', logoImg:T.ayar.logoImg||null, olusturma:Date.now()}});
+  await posterleriYaz(tid, ps);
   S.view = 'bugun'; turnuvaAc(tid); toast('Yedek yeni turnuva olarak yüklendi');
 }
 async function tamYedekYukle(mod){
@@ -3668,22 +3822,25 @@ async function tamYedekYukle(mod){
       if(prompt('Mevcut tüm veriler silinecek. Onaylamak için DEĞİŞTİR yazın:') !== 'DEĞİŞTİR'){ toast('İptal edildi'); return; }
       sheetKapat();
       if(tOff) tOff(); tOff = null; S.tid = null; S.T = null;
-      await Store.update({t:Object.keys(t).length ? t : null, liste:Object.keys(liste).length ? liste : null, kurum:d.kurum && Object.keys(d.kurum).length ? d.kurum : null, aktif:d.aktif && t[d.aktif] ? d.aktif : (Object.keys(t)[0] || null)});
+      await Store.update({posterler:null, t:Object.keys(t).length ? t : null, liste:Object.keys(liste).length ? liste : null, kurum:d.kurum && Object.keys(d.kurum).length ? d.kurum : null, aktif:d.aktif && t[d.aktif] ? d.aktif : (Object.keys(t)[0] || null)});
+      for(const id of Object.keys(t)) await posterleriYaz(id, (d.posterler || {})[id]);
       try{ localStorage.removeItem('tm_son'); }catch(e){}
       S.view = 'ayarlar'; secimYap(); render();
       toast('Sistem yedekten geri yüklendi');
     } else {
       sheetKapat();
-      const up = {}; let n = 0;
+      const up = {}, pst = []; let n = 0;
       Object.keys(t).forEach(id=>{
         const yeni = S.liste[id] ? 't'+uid() : id;
         const l = Object.assign({}, liste[id]); if(yeni !== id) l.ad = (l.ad||'Turnuva') + ' (yedek)';
         up['t/'+yeni] = t[id]; up['liste/'+yeni] = l; n++;
+        pst.push([yeni, (d.posterler || {})[id]]);
       });
       const k = S.kurum || {};
       if(!k.ad && d.kurum && Object.keys(d.kurum).length) up.kurum = d.kurum;
       if(!S.aktif && d.aktif && t[d.aktif] && !S.liste[d.aktif]) up.aktif = d.aktif;
       if(n || up.kurum) await Store.update(up);
+      for(const [id, ps] of pst) await posterleriYaz(id, ps);
       render(); toast(`${n} turnuva eklendi`);
     }
   }catch(e){ console.error(e); }
@@ -3719,11 +3876,12 @@ function ayarAnaHtml(){
   <div class="sec"><h2>Genel</h2></div>
   ${S.T ? ac('anaRapor', '📄', 'Raporlar ve çıktılar', esc(S.T.ayar.ad) + ' · PDF ve Excel', ciktiSatirlari(['tablo','fikstur','gunluk','istatistik','kadro','kartlar','foy','rapor'])) : ''}
   ${ac('anaYedek', '💾', 'Yedekleme', sonYedek() ? 'Son yedek: ' + esc(sonYedek()) : 'Henüz yedek alınmadı',
-    `<p class="small mut" style="margin:0 0 10px">Kurum bilgileri, bütün turnuvalar, takımlar, oyuncular, fotoğraflar ve maç sonuçları tek dosyada saklanır.</p>
+    `<p class="small mut" style="margin:0 0 10px">Kurum bilgileri, bütün turnuvalar, takımlar, oyuncular, fotoğraflar, posterler ve maç sonuçları tek dosyada saklanır.</p>
      <div class="grid2"><button class="btn p" onclick="tamYedekIndir()">⬇️ Yedek al</button><label class="btn" style="cursor:pointer">⬆️ Geri yükle<input type="file" accept=".json,application/json" hidden onchange="yedekYukle(this)"></label></div>
      <p class="hint small mut" style="margin:8px 0 0">Geri yüklemede “birleştir” ya da “tümünü değiştir” seçilir. Tek turnuva yedekleri de buradan yüklenebilir.</p>`)}
-  ${ac('anaGizli', '🔒', 'Gizlilik', (k.fotoGoster ? 'Oyuncu fotoğrafları izleyicide görünür' : 'İzleyicide fotoğraf yerine avatar'),
-    kurumToggle('fotoGoster', 'İzleyicide oyuncu fotoğraflarını göster', 'Kapalıyken herkese açık sayfada fotoğraf yerine avatar görünür. Açmadan önce veli izni alınması önerilir.', false))}
+  ${ac('anaGizli', '🔒', 'Gizlilik', (k.fotoGoster ? 'Oyuncu fotoğrafları izleyicide görünür' : 'İzleyicide fotoğraf yerine avatar') + (k.posterGoster ? ' · posterler açık' : ' · posterler kapalı'),
+    kurumToggle('fotoGoster', 'İzleyicide oyuncu fotoğraflarını göster', 'Kapalıyken herkese açık sayfada fotoğraf yerine avatar görünür. Açmadan önce veli izni alınması önerilir.', false)
+    + kurumToggle('posterGoster', 'İzleyicide takım posterlerini göster', 'Posterlerde öğrenci yüzleri olduğu için kapalı gelir. Kapalıyken posterleri yalnızca yönetici görür. Açmadan önce veli izni alınması önerilir.', false))}
   ${kur ? ac('anaUyg', '📲', 'Uygulama olarak ekle', 'Ana ekrana ya da masaüstüne kısayol', kur) : ''}
   ${Store.mod==='bulut' ? ac('anaHesap', '👤', 'Hesap', Store.user ? esc(Store.user.email) : 'Giriş yapılmadı',
     Store.user ? `<p class="small mut" style="margin:0 0 10px">Yönetici olarak giriş yaptınız. Veri girişi ve ayarlar bu hesapla yapılır.</p><button class="btn r blk" onclick="cikis()">Çıkış yap</button>` : `<button class="btn p blk" onclick="girisAc()">Giriş yap</button>`) : ''}
