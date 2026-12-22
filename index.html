@@ -1747,6 +1747,15 @@ body:has(#kutla.ac) #bgmBtn{display:none}
 .pstyok{background:#fff;border:2px dashed #c3d0c8;box-shadow:none;align-items:center;justify-content:center;gap:10px;padding:12px;min-height:230px;text-align:center}
 .pstyok b{font-family:var(--fd);font-size:18px;line-height:1.1}
 .pstyok em{font-style:normal;font-weight:700;font-size:13.5px;color:var(--pri2)}
+.pstw{display:flex;flex-direction:column;border-radius:14px;overflow:hidden;background:#fff;box-shadow:var(--sh)}
+.pstw .pstk{flex:1;border-radius:0;box-shadow:none}
+.pstw .pstk:hover{transform:none;box-shadow:none}
+.pstw .pstk:focus-visible{outline-offset:-3px}
+.psi{display:flex;border-top:1px solid var(--line)}
+.psi>*{flex:1;display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 4px;background:none;font-weight:700;font-size:14px;line-height:1.1;cursor:pointer;white-space:nowrap}
+.psi>*+*{border-left:1px solid var(--line)}
+.psi>*:hover,.psi>*:focus-within{background:var(--soft)}
+.psi .r{color:var(--red)}
 .thposter{flex:none;margin-left:auto;padding:0;width:74px;aspect-ratio:2/3;border-radius:9px;overflow:hidden;border:2px solid rgba(255,255,255,.75);background:#101a15;cursor:zoom-in;position:relative;z-index:1;transition:transform .15s}
 .thposter:hover{transform:scale(1.05)}
 .thposter img{width:100%;height:100%;object-fit:contain;display:block}
@@ -1760,16 +1769,26 @@ body:has(#kutla.ac) #bgmBtn{display:none}
 #poster .pu b{flex:1;min-width:0;font-family:var(--fd);font-size:21px;line-height:1.1}
 #poster .pu small{opacity:.7;font-size:13px;font-weight:600;font-family:Barlow}
 #poster .pu button{height:40px;min-width:40px;padding:0 12px;border-radius:11px;background:rgba(255,255,255,.15);font-weight:700;font-size:14px}
-#poster .pu button:hover,#poster .py:hover{background:rgba(255,255,255,.28)}
+#poster .pu label{display:flex;align-items:center;height:40px;padding:0 12px;border-radius:11px;background:rgba(255,255,255,.15);font-weight:700;font-size:14px;cursor:pointer;white-space:nowrap}
+#poster .pu button{white-space:nowrap}
+#poster .pu .r{background:rgba(214,60,60,.75)}
+#poster .pu .r:hover{background:rgb(214,60,60)}
+#poster .pu label:hover,#poster .pu button:not(.r):hover,#poster .py:hover{background:rgba(255,255,255,.28)}
 #poster .po{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:0 14px calc(14px + env(safe-area-inset-bottom))}
 #poster .po img{width:100%;height:100%;object-fit:contain;min-width:0}
 #poster .py{position:absolute;top:50%;transform:translateY(-50%);width:52px;height:64px;border-radius:14px;background:rgba(255,255,255,.15);font-size:34px;line-height:1}
 #poster .py.s{left:14px}#poster .py.g{right:14px}
+body:has(#poster.ac) #toast{z-index:210}
 body:has(#poster.ac) #bgmBtn{display:none}
 @media(max-width:600px){
   .pstg{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
   .pstk .psa{font-size:15px}
   .thposter{width:56px}
+  .psi>*{font-size:13px}
+  #poster .pu{flex-wrap:wrap;gap:6px}
+  #poster .pu.yn b{flex:1 0 calc(100% - 50px);order:-2}
+  #poster .pu.yn .kp{order:-1}
+  #poster .pu.yn label,#poster .pu.yn button:not(.kp){flex:1;justify-content:center;padding:0 6px}
   #poster .py{width:40px;height:54px;font-size:28px;background:rgba(0,0,0,.45)}
   #poster .py.s{left:6px}#poster .py.g{right:6px}
 }
@@ -2992,14 +3011,30 @@ async function posterSec(inp){
 }
 async function posterHizli(inp, tk){
   const f = inp.files[0]; if(!f) return; inp.value = ''; inp.blur();
+  const tid = S.tid, vardi = !!(takim(tk) || {}).poster;
   let p; try{ p = await posterHazirla(f); }catch(e){ toast('Görsel okunamadı'); return; }
-  try{ await Store.update(posterKayit(tk, p)); toast(takim(tk).ad + ' posteri eklendi'); }catch(e){}
+  if(S.tid !== tid || !S.T || !S.T.takimlar[tk]) return;
+  try{ await Store.update(posterKayit(tk, p)); }catch(e){ return; }
+  toast(takim(tk).ad + (vardi ? ' posteri değiştirildi' : ' posteri eklendi'));
+  if(PST.id === tk) posterAc(tk);
+}
+async function posterSil(tk){
+  const t = takim(tk); if(!yonetici() || !t.poster) return;
+  if(!confirm(`${t.ad} takımının posteri silinsin mi?`)) return;
+  try{ await Store.update(posterKayit(tk, null)); }catch(e){ return; }
+  if(PST.id === tk) posterKapat();
+  toast(t.ad + ' posteri silindi');
+}
+const posterDegisDugme = tk => `<label>🔄 Değiştir<input type="file" accept="image/*" hidden onchange="posterHizli(this,'${tk}')"></label>`;
+function posterKart(t){
+  const k = `<button class="pstk" onclick="posterAc('${t.id}')"><img src="${t.poster.k}" alt=""><span class="psa">${esc(t.ad)}</span></button>`;
+  return yonetici() ? `<div class="pstw">${k}<div class="psi">${posterDegisDugme(t.id)}<button class="r" onclick="posterSil('${t.id}')">🗑 Sil</button></div></div>` : k;
 }
 function posterlerHtml(ts, seg){
   const ad = yonetici(), n = posterliler().length, gizli = ad && n && !(S.kurum||{}).posterGoster;
   return `<div class="sec" style="margin-top:4px"><h2>Posterler</h2><div class="row"><span class="mut small">${ad ? n + ' / ' + ts.length : n + ' poster'}</span>${seg}</div></div>
     ${gizli ? `<div class="uyari">Posterleri şu anda yalnızca siz görüyorsunuz. Herkese açmak için: Ayarlar → Gizlilik.</div>` : ''}
-    <div class="pstg">${ts.map(t=> posterGorunur(t) ? `<button class="pstk" onclick="posterAc('${t.id}')"><img src="${t.poster.k}" alt=""><span class="psa">${esc(t.ad)}</span></button>`
+    <div class="pstg">${ts.map(t=> posterGorunur(t) ? posterKart(t)
       : ad ? `<label class="pstk pstyok">${logo(t,54)}<b>${esc(t.ad)}</b><em>＋ Poster yükle</em><input type="file" accept="image/*" hidden onchange="posterHizli(this,'${t.id}')"></label>` : '').join('')}</div>`;
 }
 const PST = {id:null, bellek:{}};
@@ -3013,7 +3048,7 @@ function posterAc(tk){
     el.addEventListener('touchend', e=>{ if(x0===null) return; const f = e.changedTouches[0].clientX - x0; x0 = null; if(Math.abs(f) > 60 && !(window.visualViewport && visualViewport.scale > 1.05)) posterGit(f < 0 ? 1 : -1); }, {passive:true});
   }
   PST.id = tk; const l = posterliler(), i = l.findIndex(x=>x.id===tk), an = S.tid + '/' + tk + '/' + t.poster.v;
-  el.innerHTML = `<div class="pu"><b>${esc(t.ad)} <small>${l.length > 1 ? (i+1) + ' / ' + l.length : ''}</small></b><button onclick="posterIndir()">⬇️ İndir</button><button onclick="posterKapat()" aria-label="Kapat">✕</button></div>
+  el.innerHTML = `<div class="pu${yonetici() ? ' yn' : ''}"><b>${esc(t.ad)} <small>${l.length > 1 ? (i+1) + ' / ' + l.length : ''}</small></b>${yonetici() ? posterDegisDugme(tk) + `<button class="r" onclick="posterSil('${tk}')">🗑 Sil</button>` : ''}<button onclick="posterIndir()">⬇️ İndir</button><button class="kp" onclick="posterKapat()" aria-label="Kapat">✕</button></div>
     <div class="po"><img src="${PST.bellek[an] || t.poster.k}" alt="${esc(t.ad)} posteri"></div>
     ${l.length > 1 ? `<button class="py s" onclick="posterGit(-1)" aria-label="Önceki poster">‹</button><button class="py g" onclick="posterGit(1)" aria-label="Sonraki poster">›</button>` : ''}`;
   el.classList.add('ac'); document.body.style.overflow = 'hidden';
