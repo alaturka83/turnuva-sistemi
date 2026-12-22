@@ -1781,10 +1781,17 @@ body:has(#kutla.ac) #bgmBtn{display:none}
 body:has(#poster.ac) #toast{z-index:210}
 body:has(#poster.ac) #bgmBtn{display:none}
 @media(max-width:600px){
-  .pstg{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-  .pstk .psa{font-size:15px}
+  .pstg{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+  .pstk,.pstw{border-radius:10px}
+  .pstk .psa{min-height:32px;padding:3px 3px;font-size:12px;line-height:1.05;min-width:0;overflow-wrap:anywhere}
+  .psi .pyz{display:none}
+  .psi>*{min-height:34px;padding:0}
+  .pstyok{min-height:0;gap:5px;padding:6px 3px}
+  .pstyok .lg{width:36px!important;height:36px!important;font-size:30px!important}
+  .pstyok b{font-size:12px;line-height:1.05;max-width:100%;overflow-wrap:anywhere}
+  .pstyok em{font-size:11px;line-height:1.15}
   .thposter{width:56px}
-  .psi>*{font-size:13px}
+  .psi>*{font-size:14px}
   #poster .pu{flex-wrap:wrap;gap:6px}
   #poster .pu.yn b{flex:1 0 calc(100% - 50px);order:-2}
   #poster .pu.yn .kp{order:-1}
