@@ -1813,6 +1813,11 @@ body:has(#poster.ac) #bgmBtn{display:none}
   .pstg.kck .pstyok b{font-size:14px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .pstg.kck .pstyok em{font-size:12px}
 }
+#surum{position:fixed;z-index:55;left:50%;transform:translateX(-50%);bottom:calc(86px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:8px;padding:7px 7px 7px 16px;border-radius:14px;background:#0b3d2a;color:#fff;font-weight:600;font-size:15px;white-space:nowrap;box-shadow:0 8px 28px rgba(0,0,0,.35)}
+#surum button{height:40px;padding:0 14px;border-radius:10px;font-weight:700;font-size:15px;color:#fff;background:rgba(255,255,255,.15)}
+#surum .yn{background:#fff;color:#0b3d2a}
+#surum .kp{padding:0;width:40px}
+@media(min-width:900px){#surum{bottom:22px}}
 .uyari.pstu{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .uyari.pstu span{flex:1;min-width:180px}
 @media(max-width:600px){.btn.pstgz{display:none}}
@@ -5135,6 +5140,36 @@ render();
   addEventListener('resize', iste);
   if(document.fonts && document.fonts.ready) document.fonts.ready.then(iste);
   iste();
+})();
+
+/* Yeni sürüm uyarısı: açık kalan sayfa, sunucudaki index.html ile kendi kodunu karşılaştırır.
+   Sürüm numarası yazmak gerekmez; dosya değişince uyarı kendiliğinden çıkar. Sayfayı kendisi yenilemez. */
+(function(){
+  if(!/^https?:$/.test(location.protocol) || !document.currentScript) return;
+  const duz = t => t.replace(/\r\n?/g, '\n');
+  const kod = [duz(document.currentScript.textContent), duz([...document.querySelectorAll('style')].reduce((a, e)=> e.textContent.length > a.length ? e.textContent : a, ''))];
+  let son = 0, gizle = '';
+  async function bak(){
+    if(document.hidden || !navigator.onLine || Date.now() - son < 60000) return;
+    son = Date.now();
+    try{
+      const y = await fetch('./index.html', {cache:'no-cache'}); if(!y.ok) return;
+      const t = duz(await y.text());
+      if(!t.includes('id="toast"') || t === gizle || kod.every(k=>t.includes(k))) return;   // hata sayfası, kapatılmış uyarı ya da aynı sürüm
+      goster(t);
+    }catch(e){}
+  }
+  function goster(t){
+    let el = document.getElementById('surum');
+    if(!el){ el = document.createElement('div'); el.id = 'surum'; el.setAttribute('role', 'status'); document.body.appendChild(el); }
+    el.innerHTML = '<span>🔄 Yeni sürüm var</span><button class="yn">Yenile</button><button class="kp" aria-label="Kapat">✕</button>';
+    el.querySelector('.yn').onclick = () => location.reload();
+    el.querySelector('.kp').onclick = () => { gizle = t; el.remove(); };
+  }
+  document.addEventListener('visibilitychange', bak);
+  addEventListener('pageshow', e=>{ if(e.persisted) bak(); });
+  addEventListener('online', bak);
+  setTimeout(bak, 4000); setInterval(bak, 10 * 60000);
 })();
 </script>
 </body>
