@@ -1792,6 +1792,30 @@ body:has(#poster.ac) #bgmBtn{display:none}
   #poster .py{width:40px;height:54px;font-size:28px;background:rgba(0,0,0,.45)}
   #poster .py.s{left:6px}#poster .py.g{right:6px}
 }
+/* Tablet ve masaüstü: bütün posterler tek ekrana sığar (ölçüleri posterSigdir verir) */
+@media(min-width:601px){
+  .pstg.sig{grid-template-columns:repeat(var(--c),var(--w));gap:12px;justify-content:center}
+  .pstg.sig>*{height:var(--h);min-height:0}
+  .pstg.sig .pstk{min-height:0}
+  .pstg.sig .pstk>img{flex:1;min-height:0;aspect-ratio:auto}
+  .pstg.sig .psa{flex:none;height:var(--pn);min-height:0;padding:0 8px;overflow:hidden}
+  .pstg.sig .psi{flex:none;height:var(--pa)}
+  .pstg.sig .psi>*{min-height:0}
+  .pstg.kck .psa{display:block;line-height:var(--pn);font-size:14px;padding:0 5px;white-space:nowrap;text-overflow:ellipsis}
+  .pstg.kck .pstw{position:relative}
+  .pstg.kck .psi{position:absolute;top:5px;right:5px;height:auto;border:0;gap:4px}
+  .pstg.kck .psi>*{flex:none;width:30px;height:30px;padding:0;border:0;border-radius:9px;font-size:14px;background:rgba(255,255,255,.92);box-shadow:0 1px 4px rgba(0,0,0,.35)}
+  .pstg.kck .psi>*:hover{background:#fff}
+  .uyari.pstu{display:none!important}
+  .pstg.kck .psi .pyz{display:none}
+  .pstg.kck .pstyok{gap:3px;padding:5px}
+  .pstg.kck .pstyok .lg{width:30px!important;height:30px!important;font-size:25px!important}
+  .pstg.kck .pstyok b{font-size:14px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .pstg.kck .pstyok em{font-size:12px}
+}
+.uyari.pstu{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.uyari.pstu span{flex:1;min-width:180px}
+@media(max-width:600px){.btn.pstgz{display:none}}
 </style>
 </head>
 <body>
@@ -2763,7 +2787,28 @@ function istSigdir(){
   tl.style.setProperty('--rh', rh + 'px');
   tl.style.setProperty('--rf', Math.max(9.5, Math.min(12.5, rh * .52)).toFixed(1) + 'px');
 }
+/* Posterler: takım sayısı ve ekrana göre posterin en büyük göründüğü sütun sayısı seçilir */
+function posterSigdir(){
+  const g = document.querySelector('.pstg'); if(!g) return;
+  const n = g.children.length; if(!n || window.innerWidth <= 600){ g.removeAttribute('style'); g.classList.remove('sig', 'kck'); return; }
+  const G = 12, W = g.clientWidth, ust = g.getBoundingClientRect().top + window.scrollY, ad = yonetici();
+  const alt = window.innerWidth >= 900 ? window.innerHeight - 14 : $('#nav').getBoundingClientRect().top - 24;
+  const H = Math.max(200, alt - ust);
+  const sec = (pn, pa, wMin) => { let o = null;
+    for(let c=1; c<=n; c++){
+      const sat = Math.ceil(n / c), w = (W - (c-1)*G) / c, h = Math.floor((H - (sat-1)*G) / sat);
+      if(w < wMin && c > 1) break;
+      const im = Math.min(h - pn - pa, w * 1.5);
+      if(!o || im > o.im + .5) o = {c, im, w:Math.floor(Math.min(w, Math.max(im / 1.5, wMin))), pn, pa};
+    } return o; };
+  let o = sec(42, ad ? 40 : 0, ad ? 176 : 130), kck = false;
+  if(o.im < 200){ o = sec(24, 0, 92); kck = true; }
+  o.im = Math.max(60, o.im);
+  g.setAttribute('style', `--c:${o.c};--w:${o.w}px;--h:${Math.floor(o.im + o.pn + o.pa)}px;--pn:${o.pn}px;--pa:${o.pa}px`);
+  g.classList.add('sig'); g.classList.toggle('kck', kck);
+}
 function takimSigdir(){
+  posterSigdir();
   const g = document.querySelector('.tgrid.tgv'); if(!g) return;
   if(window.innerWidth > 600){ takimSigdirGenis(g); return; }
   const nav = $('#nav'), kartlar = g.querySelectorAll('.tcard'); if(!kartlar.length) return;
@@ -3025,15 +3070,16 @@ async function posterSil(tk){
   if(PST.id === tk) posterKapat();
   toast(t.ad + ' posteri silindi');
 }
-const posterDegisDugme = tk => `<label>🔄 Değiştir<input type="file" accept="image/*" hidden onchange="posterHizli(this,'${tk}')"></label>`;
+const posterDegisDugme = tk => `<label title="Posteri değiştir" aria-label="Posteri değiştir">🔄<span class="pyz">&nbsp;Değiştir</span><input type="file" accept="image/*" hidden onchange="posterHizli(this,'${tk}')"></label>`;
 function posterKart(t){
   const k = `<button class="pstk" onclick="posterAc('${t.id}')"><img src="${t.poster.k}" alt=""><span class="psa">${esc(t.ad)}</span></button>`;
-  return yonetici() ? `<div class="pstw">${k}<div class="psi">${posterDegisDugme(t.id)}<button class="r" onclick="posterSil('${t.id}')">🗑 Sil</button></div></div>` : k;
+  return yonetici() ? `<div class="pstw">${k}<div class="psi">${posterDegisDugme(t.id)}<button class="r" title="Posteri sil" aria-label="Posteri sil" onclick="posterSil('${t.id}')">🗑<span class="pyz">&nbsp;Sil</span></button></div></div>` : k;
 }
+function gizlilikAc(){ S.acik = {...(S.acik || {}), anaGizli:true}; git('ayarlar'); const e = document.querySelector('#main details[open]'); if(e) e.scrollIntoView({block:'center'}); }
 function posterlerHtml(ts, seg){
   const ad = yonetici(), n = posterliler().length, gizli = ad && n && !(S.kurum||{}).posterGoster;
-  return `<div class="sec" style="margin-top:4px"><h2>Posterler</h2><div class="row"><span class="mut small">${ad ? n + ' / ' + ts.length : n + ' poster'}</span>${seg}</div></div>
-    ${gizli ? `<div class="uyari">Posterleri şu anda yalnızca siz görüyorsunuz. Herkese açmak için: Ayarlar → Gizlilik.</div>` : ''}
+  return `<div class="sec" style="margin-top:4px"><h2>Posterler</h2><div class="row">${gizli ? `<button class="btn sm pstgz" title="Giriş yapmayanlar posterleri göremez. Değiştirmek için tıklayın." onclick="gizlilikAc()">🔒 Yalnızca siz görüyorsunuz</button>` : ''}<span class="mut small">${ad ? n + ' / ' + ts.length : n + ' poster'}</span>${seg}</div></div>
+    ${gizli ? `<div class="uyari pstu"><span>Posterleri yalnızca siz görüyorsunuz. Giriş yapılmamış telefonlarda “Posterler” düğmesi çıkmaz.</span><button class="btn sm" onclick="gizlilikAc()">🔒 Gizlilik ayarı</button></div>` : ''}
     <div class="pstg">${ts.map(t=> posterGorunur(t) ? posterKart(t)
       : ad ? `<label class="pstk pstyok">${logo(t,54)}<b>${esc(t.ad)}</b><em>＋ Poster yükle</em><input type="file" accept="image/*" hidden onchange="posterHizli(this,'${t.id}')"></label>` : '').join('')}</div>`;
 }
