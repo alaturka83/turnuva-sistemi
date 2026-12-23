@@ -2261,13 +2261,14 @@ const ikon = k => `<svg class="i" viewBox="0 0 24 24">${IKON[k]}</svg>`;
 const Store = {
   mod:'yerel', db:null, auth:null, user:null, dinle:{},
   init(){
+    if(FIREBASE_CONFIG && !window.firebase) this.mod = 'hata';   // bulut kurulu ama kütüphane yüklenemedi: yerel moda düşme
     if(FIREBASE_CONFIG && window.firebase){
       try{
         firebase.initializeApp(FIREBASE_CONFIG);
         this.db = firebase.database(); this.auth = firebase.auth(); this.mod = 'bulut';
         this.auth.onAuthStateChanged(u=>{ this.user = u; render(); });
         this.db.ref('.info/serverTimeOffset').on('value', sn=>{ sunucuFark = sn.val() || 0; });
-      }catch(e){ console.error(e); this.mod = 'yerel'; }
+      }catch(e){ console.error(e); this.mod = 'hata'; }
     }
   },
   _ld(){ try{ return JSON.parse(localStorage.getItem('tm_veri') || '{}'); }catch(e){ return {}; } },
@@ -2280,6 +2281,7 @@ const Store = {
   _yay(){ const d = this._ld(); Object.values(this.dinle).forEach(x=>{ if(x.p!==undefined) x.cb(this._get(d,x.p) ?? null); }); },
   on(p, cb){
     const id = uid();
+    if(this.mod==='hata') return ()=>{};
     if(this.mod==='bulut'){
       const ref = this.db.ref(KOK+'/'+p), f = s=>cb(s.val());
       ref.on('value', f, e=>{ console.error(e); toast('Veri okunamadı: '+e.message); });
@@ -2291,6 +2293,7 @@ const Store = {
     return ()=>{ const x = this.dinle[id]; if(x && x.off) x.off(); delete this.dinle[id]; };
   },
   async update(obj){
+    if(this.mod==='hata'){ toast('Bağlantı yok, kaydedilmedi'); throw new Error('Bağlantı yok'); }
     if(this.mod==='bulut'){
       const o = {}; for(const k in obj) o[k] = obj[k]==null ? null : kopya(obj[k]);
       try{ await this.db.ref(KOK).update(o); }
@@ -2303,6 +2306,7 @@ const Store = {
   },
   set(p, v){ return this.update({[p]:v}); },
   async oku(p){
+    if(this.mod==='hata') throw new Error('Bağlantı yok');
     if(this.mod==='bulut'){ const sn = await this.db.ref(KOK + (p ? '/'+p : '')).once('value'); return sn.val(); }
     const d = this._ld(); return p ? (this._get(d, p) ?? null) : d;
   }
@@ -2515,7 +2519,7 @@ function renderHeader(){
     <button class="tsec" onclick="turnuvaSecici()">
       <span class="tl">${l ? tSim(l) : '🏆'}</span>
       <span class="tt"><b>${l ? esc(l.ad) : esc(k.ad || 'Turnuva Merkezi')}</b>
-      <small><span class="dot ${bulut?'':'yerel'}"></span>${k.ad && l ? esc(k.ad) : (bulut?'Bulut':'Yerel mod')} ▾</small></span>
+      <small><span class="dot ${bulut?'':'yerel'}"></span>${k.ad && l ? esc(k.ad) : (bulut?'Bulut':Store.mod==='hata'?'Bağlantı yok':'Yerel mod')} ▾</small></span>
     </button>
     <div class="hsag">
       ${T ? `<button class="hbtn" title="TV modu" onclick="tvAc()">${ikon('tv')}</button>` : ''}
@@ -2534,6 +2538,7 @@ function git(v){
   S.view = v; window.scrollTo(0,0); render();
 }
 function bosHtml(){
+  if(Store.mod==='hata') return `<div class="card empty"><div class="big">📡</div><b>Sunucuya bağlanılamadı</b><p>İnternet bağlantınızı kontrol edin. Okul ağı bağlantıyı engelliyor olabilir; mobil internetle deneyin.</p><button class="btn p" onclick="location.reload()">🔄 Yeniden dene</button></div>`;
   if(S.tid && !S.T) return `<div class="empty"><div class="big">⏳</div>Yükleniyor…</div>`;
   if(!S.listeGeldi) return `<div class="empty"><div class="big">⏳</div>Bağlanıyor…</div>`;
   return `<div class="hero"><h1>Turnuva Merkezi</h1><p style="position:relative;opacity:.85;margin:6px 0 0">Lig usulü turnuvalar için fikstür, otomatik takvim, canlı skor, puan tablosu ve istatistik.</p></div>
@@ -3280,7 +3285,7 @@ function macDetayRender(ilk){
     ${ad && bos ? `<div class="bilgi">Bu eşleşmenin takımları önceki sonuçlara göre belli olacak. Takımlar belli olunca skor girilebilir.</div><div class="acts"><button class="btn" onclick="detayPanel=detayPanel==='tarih'?'':'tarih';macDetayRender()">📅 Tarih/saat</button></div>${panel}` : ''}
     ${ad && !bos ? `${m.durum==='canli' ? `<button class="btn a blk" style="height:52px;font-size:17px;margin-bottom:8px" onclick="canliAc('${m.id}')">🔴 Canlı maça dön</button>` : ''}
       <div class="mchips">
-        ${m.durum!=='canli' && !kzMod() ? `<button onclick="canliAc('${m.id}')">${oynandi(m) ? '✏️ Golcüleri düzenle' : '▶ Canlı maç'}</button>` : ''}
+        ${m.durum!=='canli' && m.durum!=='hukmen' && !kzMod() ? `<button onclick="canliAc('${m.id}')">${oynandi(m) ? '✏️ Golcüleri düzenle' : '▶ Canlı maç'}</button>` : ''}
         <button class="${detayPanel==='tarih'?'on':''}" onclick="detayPanel=detayPanel==='tarih'?'':'tarih';macDetayRender()">📅 Tarih</button>
         <button onclick="ertele()">⏸ Ertele</button>
         <button class="${detayPanel==='hukmen'?'on':''}" onclick="detayPanel=detayPanel==='hukmen'?'':'hukmen';macDetayRender()">⚖️ Hükmen</button>
@@ -3290,19 +3295,35 @@ function macDetayRender(ilk){
   sheet(html, ilk ? null : true);
 }
 function hsD(k, d){ HS[k] = Math.max(0, HS[k]+d); $('#hs'+k).value = HS[k]; }
+/* Sonucu değiştiren bütün işlemler buradan geçer: geçersiz kalan "tur atlayan" seçimi temizlenir,
+   sonraki turların girilmiş sonuçları silinecekse önce sorulur. Vazgeçilirse false döner. */
+async function macYaz(id, al){
+  const T = {...S.T, maclar:kopya(S.T.maclar)}, up = {}, m = T.maclar[id];
+  Object.assign(m, al); Object.keys(al).forEach(k=>{ up[mp(id, k)] = al[k]; });
+  if(m.es){
+    const e = esSonuclari(T)[m.es], son = e.ms[e.ms.length-1];
+    if((son.kazanan || son.kNot) && !(e.ms.every(oynandi) && e.a===e.b)){
+      son.kazanan = null; son.kNot = null; up[mp(son.id,'kazanan')] = null; up[mp(son.id,'kNot')] = null;
+    }
+  }
+  const etki = new Set(Object.keys(elemeIlerlet(T)).filter(k=>/\/(ev|dep)$/.test(k)).map(k=>k.split('/')[1]).filter(x=>oynandi(S.T.maclar[x]) || S.T.maclar[x].durum==='canli'));
+  if(etki.size && !confirm(`Dikkat: Bu değişiklik sonraki turlardaki eşleşmeleri değiştiriyor. Sonucu girilmiş ya da oynanmakta olan ${etki.size} maç etkilenecek, girilmiş sonuçlar silinecek.\n\nDevam edilsin mi?`)) return false;
+  await Store.update(up); return true;
+}
 async function kazananSec(id){
   const m = S.T.maclar[detayId], not = ($('#kNot') && $('#kNot').value.trim()) || null;
-  await Store.update({[mp(m.id,'kazanan')]:id, [mp(m.id,'kNot')]:not}); toast(takim(id).ad + ' tur atladı'); sheetKapat();
+  if(!await macYaz(m.id, {kazanan:id, kNot:not})) return; toast(takim(id).ad + ' tur atladı'); sheetKapat();
 }
 async function kazananKaydet(k){
   const m = S.T.maclar[detayId];
-  await Store.update({[mp(m.id,'evGol')]:k==='ev'?1:0, [mp(m.id,'depGol')]:k==='dep'?1:0, [mp(m.id,'durum')]:'bitti', [mp(m.id,'olaylar')]:null, [mp(m.id,'mvp')]:null, [mp(m.id,'kazanan')]:null, [mp(m.id,'tarih')]:m.tarih||bugun()});
+  if(!await macYaz(m.id, {evGol:k==='ev'?1:0, depGol:k==='dep'?1:0, durum:'bitti', olaylar:null, mvp:null, kazanan:null, tarih:m.tarih||bugun()})) return;
   toast(k==='ber' ? 'Berabere kaydedildi' : (k==='ev' ? mTk(m,'ev').ad : mTk(m,'dep').ad) + ' kazandı'); sheetKapat();
 }
 async function hizliKaydet(){
   const m = S.T.maclar[detayId];
-  await Store.update({[mp(m.id,'evGol')]:HS.ev, [mp(m.id,'depGol')]:HS.dep, [mp(m.id,'durum')]:'bitti', [mp(m.id,'tarih')]:m.tarih||bugun()});
-  detayPanel = ''; toast('Sonuç kaydedildi'); const id = m.id; sheetKapat();
+  const fazla = golcuSay(m, m.ev) > HS.ev || golcuSay(m, m.dep) > HS.dep;
+  if(!await macYaz(m.id, {evGol:HS.ev, depGol:HS.dep, durum:'bitti', tarih:m.tarih||bugun()})) return;
+  detayPanel = ''; toast(fazla ? 'Sonuç kaydedildi. Golcü sayısı skordan fazla, golcüleri düzenleyin' : 'Sonuç kaydedildi'); const id = m.id; sheetKapat();
   setTimeout(()=>{ const x = S.T && S.T.maclar[id], r = x && esKarari(x); if(r && r.berabere && !x.kazanan) macDetay(id); }, 450);
 }
 async function tarihKaydet(){
@@ -3315,27 +3336,29 @@ async function tarihKaydet(){
 async function ertele(){
   const m = S.T.maclar[detayId];
   if(oynandi(m) && !confirm('Bu maçın sonucu silinip ertelenecek. Emin misiniz?')) return;
-  await Store.update({[mp(m.id,'durum')]:'ertelendi', [mp(m.id,'tarih')]:null, [mp(m.id,'saat')]:null, [mp(m.id,'saha')]:null, [mp(m.id,'evGol')]:0, [mp(m.id,'depGol')]:0, [mp(m.id,'olaylar')]:null, [mp(m.id,'mvp')]:null});
+  if(!await macYaz(m.id, {durum:'ertelendi', tarih:null, saat:null, saha:null, evGol:0, depGol:0, olaylar:null, mvp:null})) return;
   toast('Maç ertelendi');
 }
 async function hukmen(k){
   const m = S.T.maclar[detayId], hs = +(S.T.ayar.hukmenSkor ?? 3);
-  await Store.update({[mp(m.id,'durum')]:'hukmen', [mp(m.id,'evGol')]:k==='ev'?hs:0, [mp(m.id,'depGol')]:k==='dep'?hs:0, [mp(m.id,'olaylar')]:null, [mp(m.id,'mvp')]:null, [mp(m.id,'tarih')]:m.tarih||bugun()});
+  if(!await macYaz(m.id, {durum:'hukmen', evGol:k==='ev'?hs:0, depGol:k==='dep'?hs:0, olaylar:null, mvp:null, tarih:m.tarih||bugun()})) return;
   detayPanel = ''; toast('Hükmen sonuç işlendi'); sheetKapat();
 }
 async function sonucSifirla(){
   if(!confirm('Skor, goller ve maçın oyuncusu silinecek. Emin misiniz?')) return;
   const m = S.T.maclar[detayId];
-  await Store.update({[mp(m.id,'durum')]:m.tarih?'planli':'ertelendi', [mp(m.id,'evGol')]:0, [mp(m.id,'depGol')]:0, [mp(m.id,'olaylar')]:null, [mp(m.id,'mvp')]:null});
+  if(!await macYaz(m.id, {durum:m.tarih?'planli':'ertelendi', evGol:0, depGol:0, olaylar:null, mvp:null})) return;
   localStorage.removeItem('tm_kr_'+m.id);
 }
 
 /* ===================== CANLI MAÇ ===================== */
 let canliId = null, krTick = null;
+/* Bitmiş maç bu ekranda yalnızca golcü/maçın oyuncusu düzenlemek için açılır: durum ve skor değişmez */
+const golcuSay = (m, tk) => m.olaylar.filter(o=>o.t==='g' && o.tk===tk).length;
 function canliAc(mid){
   sheetKapat(); canliId = mid;
   const m = S.T.maclar[mid];
-  if(m.durum!=='canli') Store.update({[mp(mid,'durum')]:'canli', [mp(mid,'tarih')]:m.tarih||bugun()});
+  if(m.durum!=='canli' && !oynandi(m)) Store.update({[mp(mid,'durum')]:'canli', [mp(mid,'tarih')]:m.tarih||bugun()});
   $('#canli').classList.add('ac'); document.body.style.overflow = 'hidden';
   canliRender(); clearInterval(krTick); krTick = setInterval(krYaz, 500);
 }
@@ -3355,23 +3378,27 @@ function krSifir(){ if(!confirm('Süre sıfırlansın mı?')) return; krKaydet(c
 function canliDk(){ const k = kr(canliId); return Math.floor(krMs(k)/60000)+1 + (k.devre-1)*(+S.T.ayar.sure||0); }
 function canliRender(){
   if(!canliId || !S.T) return; const m = S.T.maclar[canliId]; if(!m){ canliKapat(); return; }
-  const e = mTk(m,'ev'), d = mTk(m,'dep'), k = kr(canliId), maxD = +S.T.ayar.macDevre||1, sa = skorAd();
+  const e = mTk(m,'ev'), d = mTk(m,'dep'), k = kr(canliId), maxD = +S.T.ayar.macDevre||1, sa = skorAd(), duz = oynandi(m);
+  const gs = tk => duz ? `<small style="opacity:.75;font-weight:600;font-size:13px">Golcü ${golcuSay(m, tk)} / ${tk===m.ev ? +m.evGol||0 : +m.depGol||0}</small>`.replace('Golcü', esc(sa)==='Gol' ? 'Golcü' : 'Girilen') : '';
   const ol = m.olaylar.map((o,i)=>({o,i})).filter(x=>x.o.t==='g').reverse().map(({o,i})=>{ const p = oyuncu(o.tk,o.p), dep = o.tk===m.dep;
     return `<div class="olay ${dep?'dep':''}"><span>⚽</span><span>${o.dk?o.dk+"' ":''}<b>${esc(p?oyuncuAd(p):'Belirtilmemiş')}</b> <span style="opacity:.6">${esc(takim(o.tk).kisa||takim(o.tk).ad)}</span></span><button onclick="olaySil(${i})">✕</button></div>`; }).join('');
   $('#canli').innerHTML = `
-    <div class="ct"><button class="x" onclick="canliKapat()">← Geri</button><span class="badge live">Canlı</span><span class="small" style="opacity:.7">${m.tur}. Tur</span></div>
-    ${+S.T.ayar.sure ? `<div class="krono"><button onclick="krSifir()">↺</button><b id="krono">00:00</b><button onclick="krBas()">${k.bas?'⏸':'▶'}</button></div>
+    <div class="ct"><button class="x" onclick="canliKapat()">← Geri</button>${duz ? '<span class="badge">Bitmiş maç</span>' : '<span class="badge live">Canlı</span>'}<span class="small" style="opacity:.7">${m.tur}. Tur</span></div>
+    ${duz ? `<div class="ldv">Skor ve maçın durumu değişmez, yalnızca golcüler düzenlenir.</div>`.replace('golcüler', sa==='Gol' ? 'golcüler' : 'oyuncular') : +S.T.ayar.sure ? `<div class="krono"><button onclick="krSifir()">↺</button><b id="krono">00:00</b><button onclick="krBas()">${k.bas?'⏸':'▶'}</button></div>
     <div class="ldv">${maxD>1?`${k.devre}. devre / ${maxD} · `:''}${S.T.ayar.sure} dk ${maxD>1&&k.devre<maxD?` · <button style="color:var(--acc);font-weight:700" onclick="krDevre()">Sonraki devre →</button>`:''}</div>` : ''}
     <div class="lsk">
-      <div class="t">${logo(e,62)}${esc(e.ad)}<button class="golb" style="background:${esc(e.renk)}" onclick="golSec('${m.ev}')">+ ${esc(sa.toLocaleUpperCase('tr'))}</button></div>
+      <div class="t">${logo(e,62)}${esc(e.ad)}${gs(m.ev)}<button class="golb" style="background:${esc(e.renk)}" onclick="golSec('${m.ev}')">+ ${esc(sa.toLocaleUpperCase('tr'))}</button></div>
       <div class="s">${m.evGol||0}<span style="opacity:.4">:</span>${m.depGol||0}</div>
-      <div class="t">${logo(d,62)}${esc(d.ad)}<button class="golb" style="background:${esc(d.renk)}" onclick="golSec('${m.dep}')">+ ${esc(sa.toLocaleUpperCase('tr'))}</button></div>
+      <div class="t">${logo(d,62)}${esc(d.ad)}${gs(m.dep)}<button class="golb" style="background:${esc(d.renk)}" onclick="golSec('${m.dep}')">+ ${esc(sa.toLocaleUpperCase('tr'))}</button></div>
     </div>
     <div class="lolay">${ol || `<div class="olay" style="opacity:.6;justify-content:center;border:0">Henüz ${esc(sa.toLowerCase())} yok</div>`}</div>
-    <button class="btn a blk" style="height:58px;font-size:19px;margin-top:12px" onclick="macBitir()">🏁 Maçı bitir</button>`;
+    ${duz ? `<div class="grid2" style="margin-top:12px"><button class="btn" style="height:54px;color:#0b3d2a" onclick="macBitir()">⭐ Maçın oyuncusu</button><button class="btn a" style="height:54px;font-size:17px" onclick="canliKapat()">✓ Tamam</button></div>`
+      : `<button class="btn a blk" style="height:58px;font-size:19px;margin-top:12px" onclick="macBitir()">🏁 Maçı bitir</button>`}`;
   krYaz();
 }
 function golSec(tk){
+  const m = S.T.maclar[canliId];
+  if(oynandi(m) && golcuSay(m, tk) >= (tk===m.ev ? +m.evGol||0 : +m.depGol||0)){ toast('Bu takımın skoru kadar oyuncu girilmiş. Skor yanlışsa önce maç ekranından skoru düzeltin'); return; }
   const t = takim(tk), oy = Object.values(t.oyuncular).sort((a,b)=>(+a.no||99)-(+b.no||99));
   if(!oy.length){ golEkle(tk, null); return; }
   sheet(`<div class="sh"><h2>${logo(t,28)} ${esc(skorAd())} kimden?</h2><button class="x" onclick="sheetKapat()">✕</button></div>
@@ -3380,6 +3407,10 @@ function golSec(tk){
 }
 async function golEkle(tk, pid){
   sheetKapat();
+  if(oynandi(S.T.maclar[canliId])){
+    const b = S.T.maclar[canliId]; if(golcuSay(b, tk) >= (tk===b.ev ? +b.evGol||0 : +b.depGol||0)) return;
+    await Store.set(mp(b.id,'olaylar'), [...b.olaylar, {t:'g', tk, p:pid||null, dk:null}]); return;
+  }
   const m = S.T.maclar[canliId], ol = [...m.olaylar, {t:'g', tk, p:pid||null, dk:+S.T.ayar.sure ? canliDk() : null}];
   const evG = (+m.evGol||0) + (tk===m.ev?1:0), depG = (+m.depGol||0) + (tk===m.dep?1:0);
   if(navigator.vibrate) navigator.vibrate(60);
@@ -3387,19 +3418,21 @@ async function golEkle(tk, pid){
 }
 async function olaySil(i){
   const m = S.T.maclar[canliId], o = m.olaylar[i]; if(!o) return;
-  if(!confirm('Bu '+skorAd().toLowerCase()+' silinsin mi?')) return;
+  if(!confirm(oynandi(m) ? 'Bu kayıt silinsin mi? Skor değişmez.' : 'Bu '+skorAd().toLowerCase()+' silinsin mi?')) return;
   const ol = m.olaylar.filter((_,j)=>j!==i);
+  if(oynandi(m)){ await Store.set(mp(m.id,'olaylar'), ol.length ? ol : null); return; }
   await Store.update({[mp(m.id,'olaylar')]:ol.length?ol:null, [mp(m.id,'evGol')]:Math.max(0,(+m.evGol||0)-(o.tk===m.ev?1:0)), [mp(m.id,'depGol')]:Math.max(0,(+m.depGol||0)-(o.tk===m.dep?1:0))});
 }
 function macBitir(){
   const m = S.T.maclar[canliId], e = mTk(m,'ev'), d = mTk(m,'dep');
   const oy = [...Object.values(e.oyuncular).map(p=>({p,tk:m.ev})), ...Object.values(d.oyuncular).map(p=>({p,tk:m.dep}))];
-  sheet(`<div class="sh"><h2>🏁 Maçı bitir · ${m.evGol||0}-${m.depGol||0}</h2><button class="x" onclick="sheetKapat()">✕</button></div>
+  sheet(`<div class="sh"><h2>${oynandi(m) ? '⭐ Maçın oyuncusu' : `🏁 Maçı bitir · ${m.evGol||0}-${m.depGol||0}`}</h2><button class="x" onclick="sheetKapat()">✕</button></div>
     ${oy.length ? `<p class="mut small" style="margin-top:0">⭐ Maçın oyuncusunu seçin:</p><div class="pbtns">${oy.map(x=>`<button onclick="bitirKaydet('${x.tk}','${x.p.id}')"><span class="a">${oyuncuGorsel(x.p,36)}</span><span>${esc(oyuncuAd(x.p))}<small>${esc(takim(x.tk).ad)}</small></span></button>`).join('')}</div>` : ''}
-    <button class="btn p blk" style="margin-top:12px" onclick="bitirKaydet()">${oy.length?'Seçmeden bitir':'Maçı bitir'}</button>`);
+    <button class="btn p blk" style="margin-top:12px" onclick="bitirKaydet()">${oynandi(m) ? 'Seçimi kaldır' : oy.length?'Seçmeden bitir':'Maçı bitir'}</button>`);
 }
 async function bitirKaydet(tk, pid){
   const m = S.T.maclar[canliId];
+  if(oynandi(m)){ await Store.set(mp(m.id,'mvp'), pid ? {tk, p:pid} : null); sheetKapat(); toast(pid ? 'Maçın oyuncusu kaydedildi' : 'Seçim kaldırıldı'); return; }
   await Store.update({[mp(m.id,'durum')]:'bitti', [mp(m.id,'mvp')]:pid?{tk,p:pid}:null});
   const k = kr(m.id); if(k.bas){ k.gecen += Date.now()-k.bas; k.bas = null; krKaydet(m.id,k); }
   sheetKapat(); canliKapat(); toast('Maç sonucu kaydedildi');
@@ -5226,6 +5259,7 @@ if('serviceWorker' in navigator && location.protocol==='https:') window.addEvent
 
 /* ===================== BAŞLAT ===================== */
 Store.init();
+if(Store.mod==='hata') addEventListener('online', ()=>location.reload());
 Store.on('liste', v=>{ S.liste = v || {}; S.listeGeldi = true; secimYap(); yenile(); });
 Store.on('aktif', v=>{ S.aktif = v || null; secimYap(); });
 Store.on('kurum', v=>{ S.kurum = v || {}; yenile(); });
