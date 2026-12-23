@@ -841,18 +841,48 @@ details.acc .ab{padding:14px}
 .kartb{display:flex;gap:6px;justify-content:center}.kartb button{width:40px;height:36px;border-radius:10px;background:rgba(255,255,255,.12);font-size:18px}
 .kr-t{font-variant-numeric:tabular-nums;margin-left:4px}
 .kural-k{width:100%;height:230px;font-family:monospace;font-size:12px;line-height:1.35;white-space:pre;overflow:auto}
-.belge{position:relative;width:1047px;height:690px;margin-top:4px;box-sizing:border-box;padding:46px 70px;text-align:center;border:10px solid #13693f;background:#fffdf6;overflow:hidden;page-break-inside:avoid}
-.belge .b-c{position:absolute;inset:9px;border:2.5px solid #d9a92e}
-.belge .b-k{display:flex;align-items:center;justify-content:center;gap:16px;font-size:19px;font-weight:700;color:#33443b}
-.belge .b-k img{width:70px;height:70px;object-fit:contain}
-.belge h1{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:60px;letter-spacing:3px;color:#0b3d2a;margin:20px 0 2px;line-height:1}
-.belge .b-t{font-size:19px;font-weight:700;color:#a87a10;letter-spacing:1px}
-.belge .b-ad{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:54px;color:#13693f;margin:30px auto 4px;line-height:1.05;border-bottom:2px solid #d9a92e;display:inline-block;padding:0 40px 8px}
-.belge .b-tk{font-size:20px;font-weight:700;color:#33443b;margin-top:6px}
-.belge p{font-size:20px;line-height:1.5;color:#33443b;margin:20px auto 0;max-width:800px}
-.belge .b-i{position:absolute;left:80px;right:80px;bottom:48px;display:flex;justify-content:space-between;align-items:flex-end;font-size:16px;color:#33443b}
-.belge .b-i div{width:240px;border-top:1.5px solid #33443b;padding-top:6px;font-weight:700}.belge .b-i small{display:block;font-weight:500;font-size:14px}
-.belge .b-i span{font-weight:700}
+.bl{position:relative;width:1123px;height:794px;box-sizing:border-box;overflow:hidden;background:#fff;color:#26302b;font-family:Montserrat,'Segoe UI',Arial,sans-serif;text-align:center;line-height:1.2}
+.bl *{box-sizing:border-box}
+.bl .z{position:absolute;left:0;top:0;width:1123px;height:794px;display:block}
+.bl .ic{position:absolute;display:flex;flex-direction:column;align-items:center}
+.bl .ok{display:flex;align-items:center;justify-content:center;gap:14px;font-size:18px;font-weight:700;letter-spacing:.5px}
+.bl .ok img{width:62px;height:62px;object-fit:contain;display:block}
+.bl .bs{white-space:nowrap;line-height:1.05}
+.bl .tr{font-size:17px;font-weight:700;letter-spacing:1px}
+.bl .sn{font-size:15px;font-weight:500;letter-spacing:.5px;opacity:.8}
+.bl .ad{white-space:nowrap;line-height:1.15}
+.bl .tk{display:flex;align-items:center;justify-content:center;gap:10px;font-size:19px;font-weight:700}
+.bl .tk .lg{display:inline-grid}
+.bl .mt{font-size:18px;line-height:1.55;font-weight:500}
+.bl .fo{border-radius:50%;object-fit:cover;display:block}
+.bl .im{position:absolute;display:flex;justify-content:space-between;align-items:flex-end}
+.bl .im div{width:230px;text-align:center;font-size:15px;font-weight:700;border-top:1.5px solid currentColor;padding-top:7px}
+.bl .im div.b0{border:0}.bl .im small{display:block;font-size:13px;font-weight:500;opacity:.8;margin-top:2px}
+/* Klasik */
+.bl.klasik{color:#3a3428}.bl.klasik .bs{font-family:'Playfair Display',Georgia,serif;font-weight:900;font-size:56px;letter-spacing:3px}
+.bl.klasik .ad{font-family:'Great Vibes','Playfair Display',Georgia,serif;font-size:78px}
+.bl.klasik .mt{font-family:'Playfair Display',Georgia,serif;font-size:20px}
+/* Modern */
+.bl.modern .ic{align-items:flex-start;text-align:left}.bl.modern .bs{font-weight:800;font-size:52px;letter-spacing:-.5px}
+.bl.modern .ad{font-weight:800;font-size:50px}.bl.modern .ok,.bl.modern .tk{justify-content:flex-start}
+/* Gala */
+.bl.gala{color:#f3ead2}.bl.gala .bs{font-family:'Playfair Display',Georgia,serif;font-weight:900;font-size:50px;letter-spacing:5px;color:#f0c75e}
+.bl.gala .ad{font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:58px;color:#fff}
+/* Şenlik */
+.bl.senlik,.bl.senlik .mt{font-family:'Baloo 2','Trebuchet MS',Arial,sans-serif}.bl.senlik .bs{font-weight:800;font-size:62px}
+.bl.senlik .ad{font-weight:800;font-size:60px}.bl.senlik .mt{font-size:21px;line-height:1.4}
+/* Sade */
+.bl.sade .bs{font-weight:300;font-size:44px;letter-spacing:10px}.bl.sade .ad{font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:56px}
+.bl-ts{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.bl-ts button{padding:4px;border-radius:12px;border:2px solid var(--line);background:#fff;font-size:12.5px;font-weight:700;color:inherit;min-width:0}
+.bl-ts button.on{border-color:var(--pri2);box-shadow:0 0 0 3px rgba(31,138,85,.18)}
+.bl-ts img{width:100%;aspect-ratio:1123/794;border-radius:7px;display:block;margin-bottom:4px;border:1px solid var(--line)}
+.bl-rk{display:flex;gap:8px;flex-wrap:wrap}.bl-rk button{width:38px;height:38px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1.5px var(--line);font-size:16px}
+.bl-rk button.on{box-shadow:0 0 0 3px var(--pri2)}
+.bl-on{position:relative;width:100%;aspect-ratio:1123/794;overflow:hidden;border-radius:10px;border:1px solid var(--line);background:#fff;margin:10px 0}
+.bl-on .bl{transform-origin:0 0;position:absolute;left:0;top:0}
+.bl-ch{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+@media(max-width:480px){.bl-ts{grid-template-columns:repeat(3,1fr)}}
 .zipb{background:#eef4ff;border-color:#c7d8f8;color:#1d4ed8}
 .gi-l{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin-top:12px}
 .gi-k{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0;padding:10px;border:1px solid var(--line);border-radius:14px;background:#fff;color:inherit;text-align:center;cursor:pointer}
@@ -4634,7 +4664,7 @@ const CIKTILAR = {
   kartlar:{ik:'🃏', ad:'Oyuncu kartları', acik:'Basılabilir kartlar, yatay A4, sayfada 15 kart', f:['pdf']},
   foy:{ik:'📝', ad:'Maç föyleri', acik:'Hakem skor föyü, seçilen günün her maçı ayrı sayfada', f:['pdf'], tarih:true},
   rapor:{ik:'📘', ad:'Turnuva raporu', acik:'Kapak, tablo, istatistik ve fikstür tek dosyada', f:['pdf','xls']},
-  belge:{ik:'🎖️', ad:'Belgeler', acik:'Derece, gol kralı, maçın oyuncusu ve katılım belgeleri', f:['pdf'], ozel:'belgeSec()'},
+  belge:{ik:'🎖️', ad:'Belgeler', acik:'5 tasarım: derece, gol kralı, maçın oyuncusu, katılım', f:['pdf'], ozel:'belgeSec()'},
   kadroT:{ik:'👥', ad:'Takım kadrosu', acik:'Bu takımın oyuncu listesi', f:['pdf','xls'], tip:'kadro', takim:true},
   kartT:{ik:'🃏', ad:'Oyuncu kartları', acik:'Bu takımın basılabilir kartları', f:['pdf'], tip:'kartlar', takim:true}
 };
@@ -4751,36 +4781,209 @@ function dereceler(){
   const es = esSonuclari(T), fin = Object.values(T.maclar).filter(m=>m.asama==='eleme' && m.es!=='u3').sort((a,b)=>b.tur-a.tur)[0], r = es[fin.es], o = [[sp, 1]];
   if(r && r.kyb) o.push([r.kyb, 2]); if(es.u3 && es.u3.kaz) o.push([es.u3.kaz, 3]); return o;
 }
-function belgeSec(){
-  if(!S.T) return; let im = {}; try{ im = JSON.parse(localStorage.getItem('tm_belge')) || {}; }catch(e){}
-  const d = dereceler(), g = golcuListesi(), mv = mvpListesi(), oy = Object.values(S.T.takimlar).reduce((n, t)=>n + Object.keys(t.oyuncular).length, 0);
-  const sat = (tip, ik, ad, acik, var_) => `<div class="cikti"><span class="ci">${ik}</span><div class="cm"><b>${ad}</b><div class="small mut">${acik}</div></div><div class="cb"><button class="btn sm pdfb" ${var_ ? '' : 'disabled'} onclick="belgeAl('${tip}')">PDF</button></div></div>`;
+/* Tasarım, renk, metin ve imzalar bu cihazda hatırlanır */
+const B_TAS = {klasik:'Klasik', modern:'Modern', gala:'Gala', senlik:'Şenlik', sade:'Sade'};
+const B_RENK = {lacivert:['#10254a','#2456a6'], yesil:['#0b3d2a','#1f7a4d'], bordo:['#4c0f1e','#a3283f'], mor:['#32195c','#6d3bb8'], turkuaz:['#0b3f4a','#12879a']};
+const B_TIP = {derece:['🏆','Derece'], kral:['👑','Kral'], mvp:['⭐','Maçın oyuncusu'], katilim:['🎖️','Katılım']};
+const B_METIN = {
+  derece1:'Turnuvayı {takım} takımıyla {derece} olarak tamamlamış; gösterdiği üstün başarı, takım ruhu ve centilmenlik için bu belgeyle ödüllendirilmiştir.',
+  derece:'Turnuvayı {takım} takımıyla {derece} tamamlamış; gösterdiği başarı, azim ve centilmenlik için bu belgeyle ödüllendirilmiştir.',
+  kral:'Turnuvanın {birim} kralı olmuş, attığı {sayı} {birim} ile bu belgeyi almaya hak kazanmıştır.',
+  mvp:'Turnuvada {sayı} kez maçın oyuncusu seçilmiş ve bu belgeyi almaya hak kazanmıştır.',
+  katilim:'Turnuvaya katılarak gösterdiği gayret, takım ruhu ve centilmenlik için bu belgeyi almaya hak kazanmıştır.'
+};
+let BG = null;
+function bgAyar(){
+  if(BG) return BG; let k = {}; try{ k = JSON.parse(localStorage.getItem('tm_belge')) || {}; }catch(e){}
+  return BG = Object.assign({tas:'klasik', renk:'lacivert', logo:true, foto:false, metin:{}, a1:'', u1:'', a2:'', u2:'Okul Müdürü'}, k, {tip:'katilim', takim:'', tarih:bugun(), no:0, metin:k.metin || {}});
+}
+function bgSakla(){ const {tas, renk, logo:l, foto, metin, a1, u1, a2, u2} = BG; try{ localStorage.setItem('tm_belge', JSON.stringify({tas, renk, logo:l, foto, metin, a1, u1, a2, u2})); }catch(e){} }
+function belgeFont(){
+  if(!document.getElementById('bFont')){ const l = document.createElement('link'); l.id = 'bFont'; l.rel = 'stylesheet';
+    l.href = 'https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Great+Vibes&family=Montserrat:wght@300;500;700;800&family=Playfair+Display:wght@500;700;900&display=swap'; l.onload = ()=>belgeOnizle(); document.head.appendChild(l); }
+  const bek = Promise.all(["400 40px 'Great Vibes'", "500 20px 'Playfair Display'", "700 40px 'Playfair Display'", "900 40px 'Playfair Display'", "300 20px Montserrat", "500 20px Montserrat", "700 20px Montserrat", "800 20px Montserrat", "500 20px 'Baloo 2'", "700 20px 'Baloo 2'", "800 20px 'Baloo 2'"].map(f=>document.fonts.load(f, 'ŞşĞğİıÇçÖöÜüAa').catch(()=>{})));
+  return Promise.race([bek, new Promise(res=>setTimeout(res, 5000))]);
+}
+/* Seçilen türün belge listesi */
+function belgeListe(tip, tkF){
+  const kisi = id => oyuncuSirali(takim(id)).map(p=>({ad:adBicim(p.ad), t:takim(id), p})), l = [], uy = id => !tkF || id === tkF;
+  if(tip==='derece') dereceler().filter(([id])=>uy(id)).forEach(([id, n])=>{ const o = kisi(id); (o.length ? o : [{ad:takim(id).ad, t:null, lt:takim(id)}]).forEach(x=>l.push({...x, n, ik:n===1 ? 'kupa' : 'no', b:n===1 ? 'ŞAMPİYONLUK BELGESİ' : 'BAŞARI BELGESİ', mk:n===1 ? 'derece1' : 'derece', derece:n===1 ? 'ŞAMPİYON' : n + '. sırada'})); });
+  const kisisel = (g, al, ek) => g.filter(x=>al(x) === al(g[0]) && uy(x.tk)).forEach(x=>{ const p = oyuncu(x.tk, x.p); l.push({ad:adBicim(p.ad), t:takim(x.tk), p, n:1, sayi:al(x), ...ek}); });
+  if(tip==='kral') kisisel(golcuListesi(), x=>x.gol, {ik:'tac', b:skorAd().toLocaleUpperCase('tr') + ' KRALI', mk:'kral'});
+  if(tip==='mvp') kisisel(mvpListesi(), x=>x.n, {ik:'yildiz', b:'YILDIZ OYUNCU', mk:'mvp'});
+  if(tip==='katilim') Object.values(S.T.takimlar).sort((x,y)=>(x.sira||0)-(y.sira||0)).filter(t=>uy(t.id)).forEach(t=>kisi(t.id).forEach(x=>l.push({...x, n:0, ik:'yildiz', b:'KATILIM BELGESİ', mk:'katilim'})));
+  return l;
+}
+/* ---------- Belge çizimleri (hepsi bu uygulama için çizildi) ---------- */
+function bRenk(t){
+  if(BG.renk !== 'takim') return B_RENK[BG.renk] || B_RENK.lacivert;
+  const h = /^#[0-9a-f]{6}$/i.test((t || {}).renk || '') ? t.renk : '#2456a6', c = [1,3,5].map(i=>parseInt(h.slice(i, i+2), 16)), k = f => '#' + c.map(v=>Math.round(v*f).toString(16).padStart(2, '0')).join('');
+  const isik = (c[0]*.299 + c[1]*.587 + c[2]*.114) / 255; return isik > .55 ? [k(.32), k(.62)] : [k(.45), h];
+}
+const B_MET = {0:['#ffe9a3','#e0a92e','#9a6a0c'], 1:['#fff0b3','#e6b033','#97650a'], 2:['#ffffff','#b9c2cc','#6d7884'], 3:['#ffd9b8','#cd8246','#7d431a']};
+const bRast = tohum => () => (tohum = (tohum * 16807) % 2147483647) / 2147483647;
+const bYol = (n, f) => Array.from({length:n+1}, (_, i)=>{ const [x, y] = f(i / n); return (i ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1); }).join('');
+const bYildiz = (cx, cy, R, r, n = 5) => 'M' + Array.from({length:n*2}, (_, i)=>{ const a = Math.PI*i/n - Math.PI/2, q = i%2 ? r : R; return (cx + q*Math.cos(a)).toFixed(1) + ' ' + (cy + q*Math.sin(a)).toFixed(1); }).join('L') + 'Z';
+/* Defne dalı: iki yanda yukarı kıvrılan yapraklar */
+function bDefne(cx, cy, R, renk, n = 11, boy = 1){
+  let o = ''; for(const y of [-1, 1]) for(let i=0; i<n; i++){ const a = Math.PI/2 + y*(.22 + i*2.35/n), x = cx + R*Math.cos(a), z = cy + R*Math.sin(a), d = a*180/Math.PI + y*90, L = (R*.27*(1 - i*.035)*boy).toFixed(1), w = (R*.075*boy).toFixed(1);
+    for(const s of [-1, 1]) o += `<path d="M0 0Q${L/2} ${-w*1.7} ${L} 0Q${L/2} ${w*.9} 0 0Z" transform="translate(${x.toFixed(1)} ${z.toFixed(1)}) rotate(${(d + s*30).toFixed(1)})" fill="${renk}"/>`; }
+  return o + [-1, 1].map(y=>`<path d="${bYol(24, t=>{ const a = Math.PI/2 + y*(.1 + t*2.35); return [cx + R*Math.cos(a), cy + R*Math.sin(a)]; })}" fill="none" stroke="${renk}" stroke-width="${(R*.022).toFixed(1)}"/>`).join('');
+}
+function bKupa(cx, cy, k, id){
+  return `<g transform="translate(${cx} ${cy}) scale(${k})"><path d="M-34 -44H-58Q-60 -4 -26 4M34 -44H58Q60 -4 26 4" fill="none" stroke="url(#${id})" stroke-width="8"/><path d="M-38 -56H38Q38 -8 18 10Q8 18 7 34H-7Q-8 18 -18 10Q-38 -8 -38 -56Z" fill="url(#${id})"/><path d="M-26 -50Q-25 -14 -12 2" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="5" stroke-linecap="round"/><rect x="-42" y="-62" width="84" height="9" rx="4" fill="url(#${id})"/><path d="M-20 34H20L26 48H-26Z" fill="url(#${id})"/><rect x="-34" y="48" width="68" height="13" rx="3" fill="#4a3410"/><path d="${bYildiz(0, -28, 13, 5.5)}" fill="#fff" fill-opacity=".85"/></g>`;
+}
+/* Madalya: içinde sıra numarası, taç, yıldız ya da kupa */
+function bMadalya(cx, cy, k, x, kurdele, id){
+  const m = B_MET[x.n] || B_MET[0], tirtil = 'M' + Array.from({length:72}, (_, i)=>{ const a = Math.PI*i/36, q = i%2 ? 62 : 69; return (q*Math.cos(a)).toFixed(1) + ' ' + (q*Math.sin(a)).toFixed(1); }).join('L') + 'Z';
+  const ic = x.ik==='no' ? `<text y="21" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="62" fill="${m[2]}">${x.n}</text>`
+    : x.ik==='tac' ? `<path d="M-32 20L-38 -18L-17 0L0 -30L17 0L38 -18L32 20Z" fill="${m[2]}"/><rect x="-32" y="25" width="64" height="7" rx="2" fill="${m[2]}"/>`
+    : x.ik==='kupa' ? `<path d="M-19 -30H19Q19 -4 5 6V17H15V25H-15V17H-5V6Q-19 -4 -19 -30Z" fill="${m[2]}"/><path d="M-18 -24H-31Q-30 -4 -12 -3M18 -24H31Q30 -4 12 -3" fill="none" stroke="${m[2]}" stroke-width="5"/>`
+    : `<path d="${bYildiz(0, 2, 37, 15.5)}" fill="${m[2]}"/>`;
+  return `<defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${m[0]}"/><stop offset=".55" stop-color="${m[1]}"/><stop offset="1" stop-color="${m[2]}"/></linearGradient></defs>
+    <g transform="translate(${cx} ${cy}) scale(${k})">${kurdele ? `<path d="M-40 38L-58 138L-34 122L-18 142L-4 50Z" fill="${kurdele[0]}"/><path d="M40 38L58 138L34 122L18 142L4 50Z" fill="${kurdele[1]}"/>` : ''}
+    <path d="${tirtil}" fill="url(#${id})"/><circle r="54" fill="${m[0]}"/><circle r="54" fill="none" stroke="${m[2]}" stroke-width="2"/><circle r="47" fill="${m[1]}" fill-opacity=".42"/><circle r="47" fill="none" stroke="${m[2]}" stroke-width="1" stroke-dasharray="2 3"/>${ic}</g>`;
+}
+const bKonfeti = (n, renkler, alan, toh, boy = 1) => { const q = bRast(toh); let o = ''; for(let i=0, d=0; i<n && d<n*20; d++){ const x = q()*1123, y = q()*794; if(!alan(x, y)) continue; const c = renkler[i%renkler.length], b = (5 + q()*8)*boy, a = (q()*360).toFixed(0), t = i%4; i++;
+  o += t===0 ? `<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${(b*.5).toFixed(1)}" fill="${c}"/>` : t===1 ? `<path d="${bYildiz(0,0,b,b*.42)}" transform="translate(${x.toFixed(0)} ${y.toFixed(0)}) rotate(${a})" fill="${c}"/>` : t===2 ? `<rect x="${(-b*.35).toFixed(1)}" y="${(-b*.9).toFixed(1)}" width="${(b*.7).toFixed(1)}" height="${(b*1.8).toFixed(1)}" rx="1.5" transform="translate(${x.toFixed(0)} ${y.toFixed(0)}) rotate(${a})" fill="${c}"/>` : `<path d="M${-b} 0Q${-b/2} ${-b} 0 0T${b} 0" transform="translate(${x.toFixed(0)} ${y.toFixed(0)}) rotate(${a})" fill="none" stroke="${c}" stroke-width="3" stroke-linecap="round"/>`; } return o; };
+function bZemin(tas, x, R){
+  const W = 1123, H = 794, [A, B] = R, AL = '#c9992e';
+  const alt = `<linearGradient id="al" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7dd8b"/><stop offset=".5" stop-color="#c9992e"/><stop offset="1" stop-color="#8f650f"/></linearGradient>`;
+  let g = '';
+  if(tas==='klasik'){
+    const bant = (renk, f, faz, op) => ['u','a','s','g'].map(k=>{ const yat = k==='u' || k==='a', L = yat ? W-112 : H-112; return `<path d="${bYol(Math.round(L/3), t=>{ const u = 56 + t*L, v = 45 + 11*Math.sin(t*L*f + faz)*Math.cos(t*L*f/7 + faz*2); return k==='u' ? [u, v] : k==='a' ? [u, H-v] : k==='s' ? [v, u] : [W-v, u]; })}" fill="none" stroke="${renk}" stroke-width=".9" stroke-opacity="${op}"/>`; }).join('');
+    const rozet = (cx, cy, r, renk, op, w) => [0,1,2,3,4,5].map(j=>`<path d="${bYol(360, t=>{ const a = t*Math.PI*2, q = r*(.66 + .32*Math.cos(12*a + j*Math.PI/6*1.7)*Math.cos(j*.35)); return [cx + q*Math.cos(a), cy + q*Math.sin(a)]; })}Z" fill="none" stroke="${renk}" stroke-width="${w}" stroke-opacity="${op}"/>`).join('');
+    g = `<defs>${alt}<radialGradient id="kr" cx=".5" cy=".45" r=".75"><stop offset="0" stop-color="#fffefa"/><stop offset="1" stop-color="#f6edd6"/></radialGradient></defs><rect width="${W}" height="${H}" fill="url(#kr)"/>
+      ${rozet(W/2, 400, 330, B, .075, 1.1)}<rect x="24" y="24" width="${W-48}" height="${H-48}" fill="none" stroke="${A}" stroke-width="5"/>
+      ${[0,1,2,3,4,5].map(i=>bant(i%2 ? AL : B, .055, i*Math.PI/6, .75)).join('')}
+      <rect x="62" y="62" width="${W-124}" height="${H-124}" fill="none" stroke="url(#al)" stroke-width="3"/><rect x="69" y="69" width="${W-138}" height="${H-138}" fill="none" stroke="${A}" stroke-width="1"/>
+      ${[[47,47],[W-47,47],[47,H-47],[W-47,H-47]].map(([a,b])=>`<circle cx="${a}" cy="${b}" r="31" fill="#fbf5e4" stroke="${A}" stroke-width="2.5"/>${rozet(a, b, 27, B, .9, .8)}<circle cx="${a}" cy="${b}" r="8" fill="url(#al)"/>`).join('')}
+      <path d="M330 236H500M623 236H793" stroke="url(#al)" stroke-width="2"/><path d="${bYildiz(561.5, 236, 13, 5, 4)}" fill="${AL}"/><circle cx="530" cy="236" r="3.5" fill="${AL}"/><circle cx="593" cy="236" r="3.5" fill="${AL}"/>
+      ${bMadalya(W/2, 620, .74, x, [B, A], 'md')}`;
+  }
+  if(tas==='modern'){
+    let nokta = ''; for(let i=0; i<7; i++) for(let j=0; j<5; j++) nokta += `<circle cx="${952+i*20}" cy="${52+j*20}" r="2.6" fill="${B}" fill-opacity="${(.12+i*.07).toFixed(2)}"/>`;
+    g = `<defs>${alt}<linearGradient id="mo" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="${B}"/><stop offset="1" stop-color="${A}"/></linearGradient></defs><rect width="${W}" height="${H}" fill="#fff"/>
+      <path d="M0 0H392L282 ${H}H0Z" fill="${B}" fill-opacity=".14"/><path d="M0 0H362L252 ${H}H0Z" fill="url(#al)"/><path d="M0 0H350L240 ${H}H0Z" fill="url(#mo)"/>
+      <path d="M0 520L190 ${H}H0Z" fill="#fff" fill-opacity=".07"/><path d="M0 0H350L322 200L0 120Z" fill="#fff" fill-opacity=".06"/><path d="M0 380L300 330L282 470L0 620Z" fill="#000" fill-opacity=".08"/>
+      <path d="M${W} ${H}V640L960 ${H}Z" fill="${A}"/><path d="M${W} 640V612L930 ${H}H960Z" fill="url(#al)"/>${nokta}
+      ${bDefne(150, 330, 118, '#ffffff', 11, 1).replace(/<path/g, '<path opacity=".34"')}${bMadalya(150, 322, 1.12, x, null, 'md')}`;
+  }
+  if(tas==='gala'){
+    const isin = Array.from({length:28}, (_, i)=>{ const a = Math.PI*2*i/28, b = a + Math.PI/28, L = 1100; return `<path d="M561 190L${(561+L*Math.cos(a)).toFixed(0)} ${(190+L*Math.sin(a)).toFixed(0)}L${(561+L*Math.cos(b)).toFixed(0)} ${(190+L*Math.sin(b)).toFixed(0)}Z" fill="#f0c75e" fill-opacity=".055"/>`; }).join('');
+    const kose = (a, b, sx, sy) => `<g transform="translate(${a} ${b}) scale(${sx} ${sy})" fill="none" stroke="url(#al)"><path d="M0 120V0H120" stroke-width="5"/><path d="M14 92V14H92" stroke-width="2"/><path d="M14 58Q58 58 58 14" stroke-width="2"/><path d="M14 40Q40 40 40 14" stroke-width="2"/><circle cx="26" cy="26" r="4" fill="#f0c75e"/></g>`;
+    g = `<defs>${alt}<radialGradient id="ga" cx=".5" cy=".24" r=".95"><stop offset="0" stop-color="${B}"/><stop offset=".42" stop-color="${A}"/><stop offset="1" stop-color="#080b12"/></radialGradient></defs><rect width="${W}" height="${H}" fill="url(#ga)"/>${isin}
+      ${bKonfeti(64, ['#f0c75e','#fff3c9','#c9992e'], (a, b)=>b < 330 && b > 50 && a > 70 && a < 1053 && Math.abs(a-561) > 150 && !(b > 225 && Math.abs(a-561) < 420) && !(b > 62 && b < 180 && (a > 745 || (a > 160 && a < 305))), 77, .62)}
+      <rect x="30" y="30" width="${W-60}" height="${H-60}" fill="none" stroke="url(#al)" stroke-width="1.5"/>${kose(30,30,1,1)}${kose(W-30,30,-1,1)}${kose(30,H-30,1,-1)}${kose(W-30,H-30,-1,-1)}
+      ${bDefne(561, 148, 92, '#e2b64a', 11, 1)}${x.ik==='kupa' ? bKupa(561, 148, 1, 'al') : bMadalya(561, 146, .92, x, null, 'md')}`;
+  }
+  if(tas==='senlik'){
+    const c = ['#ff5a5f','#ffb400','#2ec4b6','#3a86ff','#8f5bff','#ff7ab6'];
+    const bayrak = Array.from({length:19}, (_, i)=>{ const t = (i+.5)/19, a = t*W, b = 14 + 74*Math.sin(Math.PI*((t*3)%1)); return `<path d="M${(a-23).toFixed(0)} ${(b-3).toFixed(0)}H${(a+23).toFixed(0)}L${a.toFixed(0)} ${(b+46).toFixed(0)}Z" fill="${c[i%6]}"/>`; }).join('');
+    const balon = (a, b, k, r, e) => `<g transform="translate(${a} ${b}) rotate(${e}) scale(${k})"><path d="M0 62Q14 108 -4 178" fill="none" stroke="#8a97a6" stroke-width="2"/><path d="M0 60C-60 24 -50 -58 0 -58C50 -58 60 24 0 60Z" fill="${r}"/><path d="M-8 68L0 58L8 68Z" fill="${r}"/><path d="M-26 -14Q-24 -36 -8 -42" stroke="#fff" stroke-opacity=".7" stroke-width="7" fill="none" stroke-linecap="round"/></g>`;
+    g = `<defs>${alt}<linearGradient id="se" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffdf5"/><stop offset="1" stop-color="#eaf6ff"/></linearGradient></defs><rect width="${W}" height="${H}" fill="url(#se)"/>
+      <path d="${bYol(160, t=>[t*W, 10 + 74*Math.sin(Math.PI*((t*3)%1))])}" fill="none" stroke="${A}" stroke-width="3"/>${bayrak}
+      ${bKonfeti(76, c, (a, b)=>b > 130 && b < 690 && (a < 172 || a > 951) && !(b > 596 && a > 100 && a < 1023), 41, 1.05)}
+      <path d="M0 ${H}V716Q140 676 281 712T561 712T842 712T${W} 700V${H}Z" fill="${B}" fill-opacity=".28"/><path d="M0 ${H}V742Q140 704 281 738T561 738T842 738T${W} 728V${H}Z" fill="${B}"/>
+      ${balon(86, 238, .95, c[0], -7)}${balon(150, 318, .72, c[3], 8)}${balon(1037, 238, .95, c[4], 7)}${balon(973, 318, .72, c[1], -8)}
+      ${bMadalya(561, 640, .72, x, [c[0], c[3]], 'md')}`;
+  }
+  if(tas==='sade'){
+    g = `<defs>${alt}</defs><rect width="${W}" height="${H}" fill="#fff"/><rect x="40" y="40" width="${W-80}" height="${H-80}" fill="none" stroke="${A}" stroke-width="1.2"/>
+      <rect x="452" y="30" width="219" height="20" fill="#fff"/><path d="M470 40H653" stroke="${B}" stroke-width="5"/><rect x="452" y="${H-50}" width="219" height="20" fill="#fff"/><path d="M470 ${H-40}H653" stroke="${B}" stroke-width="5"/>
+      ${bDefne(561, 152, 62, B, 10, 1)}${x.ik==='no' || x.ik==='kupa' ? `<text x="561" y="172" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="60" fill="${A}">${x.n}</text>` : x.ik==='tac' ? `<path d="M-32 20L-38 -18L-17 0L0 -30L17 0L38 -18L32 20Z" transform="translate(561 152) scale(.85)" fill="${A}"/>` : `<path d="${bYildiz(561, 154, 34, 14)}" fill="${A}"/>`}`;
+  }
+  return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${g}</svg>`);
+}
+function belgeMetin(x){
+  let m = BG.metin[x.mk] || B_METIN[x.mk]; if(!x.t) m = m.replace(/\{takım\}\s*takımıyla\s*/g, '');
+  const y = {'takım':x.t ? x.t.ad : '', 'derece':x.derece || '', 'sayı':x.sayi ?? '', 'birim':skorAd().toLocaleLowerCase('tr'), 'ad':x.ad, 'turnuva':S.T.ayar.ad};
+  return esc(m).replace(/\{([^{}]+)\}/g, (h, k)=>k in y ? `<b>${esc(y[k])}</b>` : h);
+}
+function belgeHtml(x){
+  const k = S.kurum || {}, a = S.T.ayar, tas = BG.tas, R = bRenk(x.t || x.lt), lg = k.logoImg || a.logoImg, koyu = tas==='gala';
+  const okul = (st = '') => k.ad || lg ? `<div class="ok" style="${st}">${lg ? `<img src="${lg}">` : ''}<span>${esc(k.ad || '')}</span></div>` : '';
+  const bas = (r, w, st = '') => `<div class="bs" data-w="${w}" style="color:${r};${st}">${esc(x.b)}</div>`, tur = (st = '') => `<div class="tr" style="${st}">${esc(a.ad)}</div>`;
+  const ad = (r, w, st = '') => `<div class="ad" data-w="${w}" style="color:${r};${st}">${esc(x.ad)}</div>`;
+  const tk = (st = '') => x.t ? `<div class="tk" style="${st}">${BG.logo ? logo(x.t, 38) : ''}<span>${esc(x.t.ad)}</span></div>` : x.lt && BG.logo ? `<div class="tk" style="${st}">${logo(x.lt, 46)}</div>` : '';
+  const mt = (st = '') => `<div class="mt" style="${st}">${belgeMetin(x)}</div>`;
+  const foto = (b, r) => BG.foto && x.p && x.p.foto ? `<img class="fo" src="${x.p.foto}" style="width:${b}px;height:${b}px;border:4px solid ${r};margin:4px 0">` : '';
+  const f = !!(BG.foto && x.p && x.p.foto), tar = `<div class="b0" style="width:auto">${BG.tarih ? parseD(BG.tarih).toLocaleDateString('tr-TR', {day:'numeric', month:'long', year:'numeric'}) : ''}</div>`;
+  const iz = (n, u) => n || u ? `<div>${esc(n) || '&nbsp;'}<small>${esc(u)}</small></div>` : '<div class="b0"></div>';
+  const im = (st, orta = tar) => `<div class="im" style="${st}">${iz(BG.a1, BG.u1)}${orta}${iz(BG.a2, BG.u2)}</div>`;
+  let g = '';
+  if(tas==='klasik') g = `<div class="ic" style="left:100px;right:100px;top:${f ? 84 : 92}px">${okul('height:62px')}${bas(R[0], 880, 'margin-top:8px')}</div><div class="ic" style="left:120px;right:120px;top:254px">${tur(`color:${R[1]}`)}${f ? foto(84, '#c9992e') : ''}${ad(R[0], 800, f ? 'font-size:62px' : 'margin-top:8px')}${tk(`margin-top:${f ? 2 : 10}px`)}${mt(`margin-top:${f ? 4 : 10}px;width:790px`)}</div>
+      ${im(`left:120px;right:120px;bottom:96px;color:${R[0]}`, '<div class="b0"></div>')}<div style="position:absolute;left:0;right:0;top:538px;font-size:14px;font-weight:700;color:${R[1]}">${BG.tarih ? parseD(BG.tarih).toLocaleDateString('tr-TR', {day:'numeric', month:'long', year:'numeric'}) : ''}</div>`;
+  if(tas==='modern') g = `<div class="ic" style="left:404px;width:640px;top:74px">${okul(`color:${R[0]};height:62px`)}${bas(R[0], 640, 'margin-top:44px')}<div style="width:96px;height:6px;background:#c9992e;margin:14px 0 14px"></div>${tur(`color:${R[1]}`)}<div style="display:flex;align-items:center;gap:18px;margin-top:34px">${foto(104, R[1])}<div>${ad(R[1], f ? 500 : 640)}${tk('margin-top:6px')}</div></div>${mt('margin-top:22px;width:630px;color:#46524c')}</div>${im(`left:372px;right:190px;bottom:62px;color:${R[0]};gap:24px`, '')}
+      <div style="position:absolute;left:18px;width:236px;bottom:60px;color:#fff;font-size:15px;font-weight:700">${BG.tarih ? parseD(BG.tarih).toLocaleDateString('tr-TR', {day:'numeric', month:'long', year:'numeric'}) : ''}</div>`;
+  if(tas==='gala') g = `<div class="ic" style="left:80px;right:80px;top:262px">${bas('#f0c75e', 900)}${tur('margin-top:12px;color:#f3ead2')}${foto(82, '#e2b64a')}${ad('#ffffff', 820, f ? 'font-size:48px' : 'margin-top:20px')}<div style="width:420px;height:2px;background:#c9992e;margin:8px 0 10px"></div>${tk('color:#f0c75e')}${mt(`margin-top:${f ? 8 : 14}px;width:800px;color:#efe6cf`)}</div>${im('left:110px;right:110px;bottom:72px;color:#f3ead2')}<div class="ic" style="left:80px;width:300px;top:78px">${lg ? `<img src="${lg}" style="width:70px;height:70px;object-fit:contain;margin-bottom:8px">` : ''}</div><div class="ic" style="right:80px;width:300px;top:90px"><div style="font-size:16px;font-weight:700;line-height:1.35;color:#f3ead2">${esc(k.ad || '')}</div></div>`;
+  if(tas==='senlik') g = `<div class="ic" style="left:180px;right:180px;top:122px">${okul(`color:${R[0]};height:62px`)}${bas('#ff5a5f', 740, 'margin-top:4px')}${tur(`color:${R[1]};font-size:21px;margin-top:6px`)}${foto(92, '#ffb400')}${ad(R[1], 720, f ? 'font-size:50px' : 'margin-top:16px')}${tk('margin-top:2px;font-size:21px')}${mt(`margin-top:${f ? 6 : 14}px;width:700px`)}</div>${im(`left:120px;right:120px;bottom:112px;color:${R[0]}`, '<div class="b0"></div>')}<div style="position:absolute;left:0;right:0;bottom:16px;color:#fff;font-size:17px;font-weight:700">${BG.tarih ? parseD(BG.tarih).toLocaleDateString('tr-TR', {day:'numeric', month:'long', year:'numeric'}) : ''}</div>`;
+  if(tas==='sade') g = `<div class="ic" style="left:80px;right:80px;top:246px">${bas(R[0], 940)}${tur(`margin-top:12px;color:${R[1]}`)}${foto(84, R[1])}${ad(R[0], 820, f ? 'font-size:46px' : 'margin-top:30px')}<div style="width:120px;height:2px;background:${R[1]};margin:12px 0"></div>${tk()}${mt(`margin-top:${f ? 6 : 16}px;width:760px;color:#46524c`)}</div>${im(`left:110px;right:110px;bottom:84px;color:${R[0]}`)}<div class="ic" style="left:70px;top:74px;width:330px;align-items:flex-start">${okul(`color:${R[0]};font-size:15px;text-align:left`)}</div>`;
+  return `<div class="bl ${tas}"><img class="z" src="${bZemin(tas, x, R)}">${g}</div>`;
+}
+/* Uzun ad ve başlıklar tek satıra sığana kadar küçülür */
+function belgeSigdir(kok){ kok.querySelectorAll('.bl [data-w]').forEach(el=>{ let f = parseFloat(getComputedStyle(el).fontSize); el.style.display = 'inline-block'; while(el.offsetWidth > +el.dataset.w && f > 20) el.style.fontSize = (f -= 1) + 'px'; });
+  kok.querySelectorAll('.bl .mt').forEach(el=>{ const b = el.closest('.bl'), son = {klasik:530, modern:640, gala:636, senlik:566, sade:624}[BG.tas]; let f = parseFloat(getComputedStyle(el).fontSize);
+    const alt = () => { let y = el.offsetHeight, e = el; while(e && e !== b){ y += e.offsetTop; e = e.offsetParent; } return y; };
+    while(alt() > son && f > 12) el.style.fontSize = (f -= .5) + 'px'; }); }
+function belgeSec(tip){
+  if(!S.T) return;
+  if(Object.values((S.ham || {}).takimlar || {}).some(t=>Object.values(t.oyuncular || {}).some(p=>p.k === 1)) && !S.adlar){ toast('Adlar yükleniyor, birazdan yeniden deneyin'); return; }
+  bgAyar(); if(tip){ BG.tip = tip; BG.takim = ''; } else if(!belgeListe(BG.tip, '').length) BG.tip = Object.keys(B_TIP).find(t=>belgeListe(t, '').length) || 'katilim';
+  BG.no = 0; belgeFont(); belgeCiz();
+}
+const bgUygun = t => belgeListe(t, '').length > 0;
+function belgeCiz(koru){
+  const l = belgeListe(BG.tip, BG.takim), x = l[0] || {ad:'Örnek Öğrenci', t:Object.values(S.T.takimlar)[0], n:0, ik:'yildiz', b:'KATILIM BELGESİ', mk:'katilim'}, R = bRenk(x.t || x.lt);
+  const mk = [...new Set(l.map(y=>y.mk))], bos = {derece:'Derece belgeleri turnuva bitince hazırlanır.', kral:'Henüz golcü girilmemiş.', mvp:'Henüz maçın oyuncusu seçilmemiş.', katilim:'Önce takımlara oyuncu ekleyin.'}[BG.tip];
+  const tks = BG.tip==='derece' ? dereceler().map(([id])=>takim(id)) : BG.tip==='katilim' ? Object.values(S.T.takimlar).sort((a,b)=>(a.sira||0)-(b.sira||0)) : [];
+  const gir = (k, et, ph = '') => `<div class="fld"><label>${et}</label><input class="inp" value="${esc(BG[k])}" placeholder="${ph}" oninput="BG.${k}=this.value.trim();bgSakla();belgeOnizle()"></div>`;
+  const tog = (k, et, ip) => `<div class="tog"><div><b style="font-size:15px">${et}</b><div class="hint small mut">${ip}</div></div><label class="sw"><input type="checkbox" ${BG[k] ? 'checked' : ''} onchange="BG.${k}=this.checked;bgSakla();belgeOnizle()"><i></i></label></div>`;
   sheet(`<div class="sh"><h2>🎖️ Belgeler</h2><button class="x" onclick="sheetKapat()">✕</button></div>
-    <div class="grid2"><div class="fld"><label>Sol imza: ad soyad</label><input class="inp" id="bA1" value="${esc(im.a1||'')}"></div><div class="fld"><label>Unvanı</label><input class="inp" id="bU1" value="${esc(im.u1||'')}" placeholder="Örn. Turnuva Sorumlusu"></div>
-      <div class="fld"><label>Sağ imza: ad soyad</label><input class="inp" id="bA2" value="${esc(im.a2||'')}"></div><div class="fld"><label>Unvanı</label><input class="inp" id="bU2" value="${esc(im.u2||'Okul Müdürü')}"></div></div>
-    <div class="fld"><label>Belge tarihi</label><input class="inp" type="date" id="bT" value="${bugun()}"></div>
-    <div class="card">${sat('derece', '🏆', 'Derece belgeleri', d.length ? d.map(([id, n])=>`${n}. ${esc(takim(id).ad)}`).join(', ') + ' · her oyuncuya ayrı' : 'Turnuva bitince hazırlanır', d.length)}
-      ${sat('kral', '👑', esc(skorAd()) + ' kralı', g[0] ? g.filter(x=>x.gol===g[0].gol).map(x=>`${esc(oyuncuAd(oyuncu(x.tk,x.p)))} (${x.gol})`).join(', ') : 'Henüz veri yok', g[0])}
-      ${sat('mvp', '⭐', 'Maçın oyuncusu (en çok seçilen)', mv[0] ? mv.filter(x=>x.n===mv[0].n).map(x=>`${esc(oyuncuAd(oyuncu(x.tk,x.p)))} (${x.n})`).join(', ') : 'Henüz veri yok', mv[0])}
-      ${sat('katilim', '🎖️', 'Katılım belgesi', oy ? `${oy} oyuncu, her biri ayrı sayfada` : 'Henüz oyuncu eklenmemiş', oy)}</div>`);
+    <div class="bl-ch">${Object.entries(B_TIP).map(([t, [ik, ad]])=>`<button class="chip ${t===BG.tip ? 'on' : ''}" onclick="BG.tip='${t}';BG.takim='';BG.no=0;belgeCiz(1)">${ik} ${ad}</button>`).join('')}</div>
+    <div class="fld"><label>Tasarım</label><div class="bl-ts">${Object.entries(B_TAS).map(([t, ad])=>`<button class="${t===BG.tas ? 'on' : ''}" onclick="BG.tas='${t}';bgSakla();belgeCiz(1)"><img src="${bZemin(t, x, R)}" alt="">${ad}</button>`).join('')}</div>${BG.tas==='gala' ? '<div class="hint">Koyu zeminlidir, çok mürekkep harcar. Yazıcı için Sade ya da Klasik daha uygundur.</div>' : ''}</div>
+    <div class="fld"><label>Renk</label><div class="bl-rk">${Object.entries(B_RENK).map(([k, [a, b]])=>`<button class="${k===BG.renk ? 'on' : ''}" style="background:linear-gradient(135deg,${b},${a})" aria-label="${k}" onclick="BG.renk='${k}';bgSakla();belgeCiz(1)"></button>`).join('')}<button class="${BG.renk==='takim' ? 'on' : ''}" style="width:auto;border-radius:19px;padding:0 14px;font-size:13px;font-weight:700;background:#fff" onclick="BG.renk='takim';bgSakla();belgeCiz(1)">Takım rengi</button></div></div>
+    ${l.length ? '' : `<div class="uyari small">${bos} Aşağıda örnek görünüyor.</div>`}
+    <div class="bl-on" id="bOn"></div>
+    <div class="row" style="justify-content:space-between;margin-bottom:12px"><button class="btn sm" onclick="BG.no--;belgeOnizle()">‹ Önceki</button><span class="small mut" id="bNo"></span><button class="btn sm" onclick="BG.no++;belgeOnizle()">Sonraki ›</button></div>
+    ${tks.length > 1 ? `<div class="fld"><label>Kimlere?</label><select class="inp" onchange="BG.takim=this.value;BG.no=0;belgeCiz(1)"><option value="">Tüm takımlar</option>${tks.map(t=>`<option value="${t.id}" ${BG.takim===t.id ? 'selected' : ''}>${esc(t.ad)}</option>`).join('')}</select></div>` : ''}
+    <button class="btn p blk" style="height:50px;margin-bottom:14px" ${l.length ? '' : 'disabled'} onclick="belgeAl()">⬇️ ${l.length} belgeyi PDF indir</button>
+    <details class="wdet" ${BG.ac1 ? 'open' : ''} ontoggle="BG.ac1=this.open"><summary><b>İmzalar ve tarih</b><small>Boş bırakılan imza yeri görünmez</small></summary><div class="grid2" style="margin-top:8px">${gir('a1','Sol imza')}${gir('u1','Unvanı','Örn. Turnuva Sorumlusu')}${gir('a2','Sağ imza')}${gir('u2','Unvanı')}</div>
+      <div class="fld"><label>Belge tarihi</label><input class="inp" type="date" value="${BG.tarih}" onchange="BG.tarih=this.value;belgeOnizle()"></div></details>
+    <details class="wdet" ${BG.ac2 ? 'open' : ''} ontoggle="BG.ac2=this.open"><summary><b>Belge metni</b><small>Kendi cümlenizi yazabilirsiniz</small></summary>${(mk.length ? mk : [x.mk]).map(k=>`<div class="fld" style="margin-top:8px"><label>${{derece1:'Şampiyon', derece:'İkinci ve üçüncü'}[k] || 'Metin'}</label><textarea class="inp" rows="4" maxlength="260" oninput="BG.metin['${k}']=this.value;bgSakla();belgeOnizle()">${esc(BG.metin[k] || B_METIN[k])}</textarea></div>`).join('')}
+      <div class="hint">Süslü parantezli yerler kendiliğinden dolar: {ad}, {takım}, {turnuva}${BG.tip==='derece' ? ', {derece}' : BG.tip==='katilim' ? '' : ', {sayı}, {birim}'}</div><button class="btn sm" style="margin-top:8px" onclick="${(mk.length ? mk : [x.mk]).map(k=>`delete BG.metin['${k}']`).join(';')};bgSakla();belgeCiz(1)">Hazır metne dön</button></details>
+    <div class="card" style="margin-top:12px">${tog('logo','Takım logosu','Takım adının yanında görünür.')}${tog('foto','Öğrenci fotoğrafı','Fotoğrafı yüklü öğrencilerin belgesine eklenir.')}</div>`, koru);
+  belgeOnizle();
 }
-function belgeAl(tip){
-  const v = id => $('#'+id).value.trim(), im = {a1:v('bA1'), u1:v('bU1'), a2:v('bA2'), u2:v('bU2')};
-  if(Object.values(S.ham.takimlar || {}).some(t=>Object.values(t.oyuncular || {}).some(p=>p.k === 1)) && !S.adlar){ toast('Adlar yükleniyor, birazdan yeniden deneyin'); return; }
-  try{ localStorage.setItem('tm_belge', JSON.stringify(im)); }catch(e){}
-  cikti('belge', 'pdf', {tip, im, tarih:v('bT') || bugun()});
+let _bRsz = null;
+window.addEventListener('resize', ()=>{ clearTimeout(_bRsz); _bRsz = setTimeout(belgeOnizle, 150); });
+function belgeOnizle(){
+  const k = document.getElementById('bOn'); if(!k || !BG || !S.T) return;
+  const l = belgeListe(BG.tip, BG.takim), n = l.length; if(n) BG.no = (BG.no % n + n) % n;
+  const x = l[BG.no] || {ad:'Örnek Öğrenci', t:Object.values(S.T.takimlar)[0], n:0, ik:'yildiz', b:'KATILIM BELGESİ', mk:'katilim'};
+  k.innerHTML = belgeHtml(x); belgeSigdir(k); k.firstElementChild.style.transform = `scale(${k.clientWidth / 1123})`;
+  const no = document.getElementById('bNo'); if(no) no.textContent = n ? `${BG.no+1} / ${n}` : 'Örnek';
 }
-function pBelge({tip, im, tarih}){
-  const k = S.kurum || {}, a = S.T.ayar, sk = skorAd().toLocaleLowerCase('tr'), lg = k.logoImg || a.logoImg, l = [];
-  const oyn = id => oyuncuSirali(takim(id)).map(p=>[adBicim(p.ad), takim(id).ad]);
-  if(tip==='derece') dereceler().forEach(([id, n])=>{ const kisi = oyn(id); (kisi.length ? kisi : [[takim(id).ad, '']]).forEach(([ad, tk])=>l.push({b:n===1 ? 'ŞAMPİYONLUK BELGESİ' : 'BAŞARI BELGESİ', ad, tk, m:`${tk ? 'takımıyla ' : ''}turnuvayı <b>${n===1 ? 'ŞAMPİYON' : n + '. sırada'}</b> tamamlayarak bu belgeyi almaya hak kazanmıştır.`})); });
-  if(tip==='kral'){ const g = golcuListesi(); g.filter(x=>x.gol===g[0].gol).forEach(x=>l.push({b:skorAd().toLocaleUpperCase('tr') + ' KRALI', ad:adBicim(oyuncu(x.tk,x.p).ad), tk:takim(x.tk).ad, m:`turnuvada <b>${x.gol} ${esc(sk)}</b> ile ${esc(sk)} kralı olarak bu belgeyi almaya hak kazanmıştır.`})); }
-  if(tip==='mvp'){ const g = mvpListesi(); g.filter(x=>x.n===g[0].n).forEach(x=>l.push({b:'YILDIZ OYUNCU', ad:adBicim(oyuncu(x.tk,x.p).ad), tk:takim(x.tk).ad, m:`turnuvada <b>${x.n} kez</b> maçın oyuncusu seçilerek bu belgeyi almaya hak kazanmıştır.`})); }
-  if(tip==='katilim') Object.values(S.T.takimlar).sort((x,y)=>(x.sira||0)-(y.sira||0)).forEach(t=>oyn(t.id).forEach(([ad, tk])=>l.push({b:'KATILIM BELGESİ', ad, tk, m:'turnuvaya katılarak gösterdiği gayret ve centilmenlik için bu belgeyi almaya hak kazanmıştır.'})));
-  const imza = (ad, un) => ad || un ? `<div>${esc(ad) || '&nbsp;'}<small>${esc(un)}</small></div>` : '<i style="width:240px"></i>';
-  return l.map((x, i)=>`${i ? '<div class="pb"></div>' : ''}<div class="belge"><div class="b-c"></div><div class="b-k">${lg ? `<img src="${lg}">` : ''}<span>${esc(k.ad || '')}</span></div>
-    <h1>${esc(x.b)}</h1><div class="b-t">${esc(a.ad)}</div><div><div class="b-ad">${esc(x.ad)}</div></div>${x.tk ? `<div class="b-tk">${esc(x.tk)}</div>` : ''}<p>${x.m}</p>
-    <div class="b-i">${imza(im.a1, im.u1)}<span>${parseD(tarih).toLocaleDateString('tr-TR')}</span>${imza(im.a2, im.u2)}</div></div>`).join('');
+/* Her belge ayrı ayrı çizilir: yüzlerce sayfada da bellek sınırına takılmaz */
+async function belgeAl(){
+  const l = belgeListe(BG.tip, BG.takim); if(!l.length) return;
+  const yk = $('#yukleniyor'), yz = yk.querySelector('b'), ad = dosyaAdi('belgeler_' + BG.tip + (BG.takim ? '_' + takim(BG.takim).ad : '')); yk.classList.add('ac'); yz.textContent = 'Belgeler hazırlanıyor…';
+  const kap = document.createElement('div'); kap.className = 'pdfkap'; kap.style.width = '1123px';
+  try{
+    await Promise.all([kutuphane('pdf'), belgeFont()]); document.body.appendChild(kap); let pdf = null;
+    for(let i=0; i<l.length; i++){
+      yz.textContent = `Belgeler hazırlanıyor… ${i+1} / ${l.length}`;
+      kap.innerHTML = belgeHtml(l[i]); belgeSigdir(kap); const el = kap.firstElementChild;
+      await Promise.all([...el.querySelectorAll('img')].map(m=>m.decode().catch(()=>{})));
+      const is = html2pdf().set({margin:0, image:{type:'jpeg', quality:.92}, html2canvas:{scale:2, useCORS:true, backgroundColor:'#ffffff', width:1123, height:794, windowWidth:Math.max(1123, innerWidth), scrollX:0, scrollY:0, x:0, y:0}, jsPDF:{unit:'mm', format:'a4', orientation:'landscape'}, pagebreak:{mode:[]}}).from(el);
+      const cv = await is.toCanvas().get('canvas');
+      if(!pdf){ pdf = await is.toPdf().get('pdf'); while(pdf.internal.getNumberOfPages() > 1) pdf.deletePage(pdf.internal.getNumberOfPages()); pdf.setPage(1); } else pdf.addPage('a4', 'landscape');
+      pdf.addImage(cv.toDataURL('image/jpeg', .92), 'JPEG', 0, 0, 297, 210); cv.width = cv.height = 0;
+      await new Promise(res=>setTimeout(res));
+    }
+    pdf.save(ad + '.pdf'); toast(`${l.length} belge indirildi`);
+  }catch(e){ console.error(e); toast('Belgeler hazırlanamadı: ' + (e.message || e)); }
+  finally{ kap.remove(); yk.classList.remove('ac'); }
 }
 function indirMenu(tip){
   const keys = {tablo:['tablo','rapor'], fikstur:['fikstur','gunluk'], istatistik:['istatistik','rapor'], takim:['kadroT','kartT']}[tip] || [tip];
@@ -4820,7 +5023,6 @@ async function cikti(tip, fmt, arg){
         kadro:()=>['TAKIM KADROLARI', pKadro(arg), {tek:1}, arg ? takim(arg).ad+'_kadro' : 'kadrolar'],
         kartlar:()=>[null, pKartlar(arg), {yatay:1}, arg ? takim(arg).ad+'_kartlar' : 'oyuncu_kartlari'],
         foy:()=>[null, pFoy(arg), {}, 'mac_foyleri'],
-        belge:()=>[null, pBelge(arg), {yatay:1, sayfasiz:1}, 'belgeler_' + arg.tip],
         rapor:()=>['TURNUVA RAPORU', pRapor(), {imza:1}, 'turnuva_raporu']
       }[tip]();
       if(tip==='foy' && !P[1]){ toast('Seçilen günde maç yok'); return; }
@@ -4973,7 +5175,7 @@ async function pdfYaz(baslik, govde, opt, dosya){
       pagebreak:opt.tek ? {mode:[]} : {mode:['css', 'legacy'], avoid:['tr', '.pc', '.blok', 'h3', '.ozet', '.imza']}
     }).from(el).toPdf().get('pdf').then(pdf=>{
       const n = pdf.internal.getNumberOfPages(), w = pdf.internal.pageSize.getWidth(), h = pdf.internal.pageSize.getHeight();
-      if(!opt.sayfasiz) for(let i=1; i<=n; i++){ pdf.setPage(i); pdf.setFontSize(8); pdf.setTextColor(130); pdf.text('Sayfa ' + i + ' / ' + n, w - 10, h - 6, {align:'right'}); }
+      for(let i=1; i<=n; i++){ pdf.setPage(i); pdf.setFontSize(8); pdf.setTextColor(130); pdf.text('Sayfa ' + i + ' / ' + n, w - 10, h - 6, {align:'right'}); }
     }).save();
   } finally { kap.remove(); }
 }
