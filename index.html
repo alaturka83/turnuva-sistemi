@@ -833,6 +833,15 @@ details.acc .ab{padding:14px}
 .cikti .cm{flex:1;min-width:0}
 .cikti .cm b{font-size:15px}
 .cikti .cb{display:flex;gap:6px;flex:none}
+.zipb{background:#eef4ff;border-color:#c7d8f8;color:#1d4ed8}
+.gi-l{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin-top:12px}
+.gi-k{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0;padding:10px;border:1px solid var(--line);border-radius:14px;background:#fff;color:inherit;text-align:center;cursor:pointer}
+.gi-k:hover{border-color:var(--pri2)}
+.gi-k .gi-o{width:100%;height:96px;display:grid;place-items:center;font-size:62px;line-height:1}
+.gi-k .gi-o img{max-width:100%;max-height:96px;object-fit:contain;display:block}
+.gi-k.ps .gi-o,.gi-k.ps .gi-o img{height:180px;max-height:180px}
+.gi-k b{font-size:14px;line-height:1.2;max-width:100%;overflow-wrap:anywhere}
+.gi-k em{font-style:normal;font-weight:700;font-size:13px;color:#1d4ed8}
 .pdfb{background:#fff1f1;border-color:#f3c9c9;color:#b42318}
 .xlsb{background:#ecf8f0;border-color:#bfe3cb;color:#13693f}
 @media(max-width:420px){.cikti{flex-wrap:wrap}.cikti .cb{width:100%;padding-left:50px}.cikti .cb .btn{flex:1}}
@@ -3794,7 +3803,7 @@ function ayarlarHtml(){
       <div class="grid2"><button class="btn a" onclick="turnuvaSifirla('canli')">🎬 Canlı kurayla</button><button class="btn" onclick="turnuvaSifirla('hemen')">🎲 Hemen çek</button></div></div>`}
     <button class="btn r blk" style="margin-top:10px" onclick="turnuvaSil()">Turnuvayı sil</button>
   </div></details>
-  <details class="card acc" ${accAcik('rapor')} ontoggle="accTog('rapor',this)"><summary><span class="ai">📄</span><span class="at"><b>Raporlar ve çıktılar</b><small>PDF ve Excel</small></span></summary><div class="ab">${ciktiSatirlari(['tablo','fikstur','gunluk','istatistik','kadro','kartlar','foy','rapor'])}</div></details>`;
+  <details class="card acc" ${accAcik('rapor')} ontoggle="accTog('rapor',this)"><summary><span class="ai">📄</span><span class="at"><b>Raporlar ve çıktılar</b><small>PDF, Excel, posterler ve logolar</small></span></summary><div class="ab">${ciktiSatirlari(['tablo','fikstur','gunluk','istatistik','kadro','kartlar','foy','rapor'])}${gorselSatirlari()}</div></details>`;
 }
 async function ayarKaydet(bolum){
   const alan = {genel:['ad','aciklama','logo','logoImg'], kural:['puanG','puanB','puanM','hukmenSkor','skorAd','sonucTip','kadro','sahada','sure','macDevre','kriterler','soyadKisalt'], takvim:['gunler','slotlar','sahaSayisi','gunlukMacMax','bitis','tatiller']}[bolum];
@@ -3967,7 +3976,7 @@ function ayarAnaHtml(){
     return ac('anaTur', tSim(c), `${ks.length} turnuva`, 'Açık olan: ' + esc(c.ad || '—'), `<div class="ay-tl ay-tla">${liste}</div>`); })()}
 
   <div class="sec"><h2>Genel</h2></div>
-  ${S.T ? ac('anaRapor', '📄', 'Raporlar ve çıktılar', esc(S.T.ayar.ad) + ' · PDF ve Excel', ciktiSatirlari(['tablo','fikstur','gunluk','istatistik','kadro','kartlar','foy','rapor'])) : ''}
+  ${S.T ? ac('anaRapor', '📄', 'Raporlar ve çıktılar', esc(S.T.ayar.ad) + ' · PDF, Excel, posterler ve logolar', ciktiSatirlari(['tablo','fikstur','gunluk','istatistik','kadro','kartlar','foy','rapor']) + gorselSatirlari()) : ''}
   ${ac('anaYedek', '💾', 'Yedekleme', sonYedek() ? 'Son yedek: ' + esc(sonYedek()) : 'Henüz yedek alınmadı',
     `<p class="small mut" style="margin:0 0 10px">Kurum bilgileri, bütün turnuvalar, takımlar, oyuncular, fotoğraflar, posterler ve maç sonuçları tek dosyada saklanır.</p>
      <div class="grid2"><button class="btn p" onclick="tamYedekIndir()">⬇️ Yedek al</button><label class="btn" style="cursor:pointer">⬆️ Geri yükle<input type="file" accept=".json,application/json" hidden onchange="yedekYukle(this)"></label></div>
@@ -4144,6 +4153,104 @@ function ciktiSatirlari(keys){
       : `<button class="btn sm ${f==='pdf'?'pdfb':'xlsb'}" onclick="cikti('${tip}','${f}',${arg})">${f==='pdf'?'PDF':'Excel'}</button>`).join('');
     return `<div class="cikti"><span class="ci">${d.ik}</span><div class="cm"><b>${d.ad}</b><div class="small mut">${d.acik}</div></div><div class="cb">${btn}</div></div>`;
   }).join('');
+}
+/* ---------- Poster ve logo indirme (yalnızca yönetici) ---------- */
+const GORSEL = {
+  poster:{ik:'🖼️', ad:'Takım posterleri', bos:'Henüz poster yüklenmemiş', ek:'posterler'},
+  logo:{ik:'🛡️', ad:'Logolar', bos:'Logo yok', ek:'logolar'}
+};
+function gorselListe(tur){
+  if(!S.T) return [];
+  if(tur==='poster') return posterliler().map(t=>({id:t.id, ad:t.ad, on:t.poster.k, v:t.poster.v}));
+  const l = [], k = S.kurum || {}, a = S.T.ayar;
+  if(k.logoImg) l.push({ad:k.ad || 'Kurum', alt:'Kurum logosu', img:k.logoImg});
+  if(a.logoImg || a.logo) l.push({ad:a.ad || 'Turnuva', alt:'Turnuva logosu', img:a.logoImg, em:a.logo});
+  Object.values(S.T.takimlar).sort((x,y)=>(x.sira||0)-(y.sira||0)).forEach(t=>l.push({ad:t.ad, img:t.logoImg, em:t.logo || '⚽'}));
+  return l;
+}
+function gorselSatirlari(){
+  if(!yonetici() || !S.T) return '';
+  return ['poster','logo'].map(tur=>{
+    const g = GORSEL[tur], n = gorselListe(tur).length, d = n ? '' : ' disabled';
+    const acik = !n ? g.bos : tur==='poster' ? `${n} poster, JPG` : `${n} logo: kurum, turnuva ve takımlar, PNG`;
+    return `<div class="cikti"><span class="ci">${g.ik}</span><div class="cm"><b>${g.ad}</b><div class="small mut">${acik}</div></div><div class="cb"><button class="btn sm"${d} onclick="gorselSec('${tur}')">Tek tek</button><button class="btn sm zipb"${d} onclick="gorselZip('${tur}')">Tümü</button></div></div>`;
+  }).join('');
+}
+function gorselSec(tur){
+  const g = GORSEL[tur], l = gorselListe(tur);
+  sheet(`<div class="sh"><h2>${g.ik} ${g.ad}</h2><button class="x" onclick="sheetKapat()">✕</button></div>
+    <button class="btn p blk" onclick="gorselZip('${tur}')">⬇️ Tümünü indir (ZIP)</button>
+    <div class="gi-l">${l.map((o,i)=>{ const src = o.on || o.img;
+      return `<button class="gi-k${tur==='poster' ? ' ps' : ''}" onclick="gorselTek('${tur}',${i})"><span class="gi-o">${src ? `<img src="${src}" alt="">` : esc(o.em)}</span><b>${esc(o.ad)}</b>${o.alt ? `<span class="small mut">${o.alt}</span>` : ''}<em>⬇️ İndir</em></button>`; }).join('')}</div>`);
+  window._gl = l;
+}
+const gorselAd = t => String(t || '').replace(/[^\wçğıöşüÇĞİÖŞÜ-]+/g, '_').replace(/_+/g, '_').replace(/^_|_$/g, '') || 'gorsel';
+async function urlBayt(url){
+  const m = /^data:([^;,]+)[^,]*;base64,/.exec(url);
+  if(m){ const b = atob(url.slice(m[0].length)), u = new Uint8Array(b.length); for(let i=0;i<b.length;i++) u[i] = b.charCodeAt(i); return {u, tip:m[1]}; }
+  const y = await fetch(url); if(!y.ok) throw new Error('Görsel okunamadı');
+  const b = await y.blob(); return {u:new Uint8Array(await b.arrayBuffer()), tip:b.type};
+}
+function emojiPng(em){
+  const c = document.createElement('canvas'); c.width = c.height = 512; const x = c.getContext('2d');
+  x.font = '380px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif'; x.textAlign = 'center'; x.textBaseline = 'alphabetic';
+  const m = x.measureText(em), k = Math.min(1, 480 / Math.max(1, m.width));
+  x.translate(256, 256); x.scale(k, k); x.fillText(em, 0, (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2);
+  return c.toDataURL('image/png');
+}
+async function gorselDosya(tur, o, tid){
+  let url;
+  if(tur==='poster'){
+    const an = tid + '/' + o.id + '/' + o.v;
+    url = PST.bellek[an] || await Store.oku(`posterler/${tid}/${o.id}`);
+    if(!url) throw new Error(o.ad + ' posteri bulunamadı');
+  } else url = o.img || emojiPng(o.em);
+  const d = await urlBayt(url), uz = {'image/png':'png','image/webp':'webp','image/svg+xml':'svg','image/gif':'gif'}[d.tip] || 'jpg';
+  return {ad:gorselAd(o.ad) + (tur==='poster' ? '_poster' : '_logo'), uz, ...d};
+}
+function blobIndir(b, ad){
+  const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = ad; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href), 10000);
+}
+async function gorselTek(tur, i){
+  const o = (window._gl || [])[i]; if(!o || !yonetici()) return;
+  try{ const f = await gorselDosya(tur, o, S.tid); blobIndir(new Blob([f.u], {type:f.tip}), f.ad + '.' + f.uz); toast(o.ad + ' indirildi'); }
+  catch(e){ console.error(e); toast('İndirilemedi: ' + (e.message || e)); }
+}
+async function gorselZip(tur){
+  const l = gorselListe(tur), tid = S.tid; if(!l.length || !yonetici()) return;
+  const zipAd = dosyaAdi(GORSEL[tur].ek) + '.zip', yk = $('#yukleniyor'), yz = yk.querySelector('b');
+  sheetKapat(); yk.classList.add('ac');
+  try{
+    const ds = [], adlar = new Set(); let hata = 0;
+    for(let i=0;i<l.length;i++){
+      yz.textContent = `${GORSEL[tur].ad} hazırlanıyor… ${i+1} / ${l.length}`;
+      try{
+        const f = await gorselDosya(tur, l[i], tid); let ad = f.ad, n = 2;
+        while(adlar.has((ad + '.' + f.uz).toLocaleLowerCase('tr'))) ad = f.ad + '_' + n++;
+        ad += '.' + f.uz; adlar.add(ad.toLocaleLowerCase('tr')); ds.push({ad, u:f.u});
+      }catch(e){ console.error(e); hata++; }
+    }
+    if(!ds.length) throw new Error('görseller okunamadı');
+    blobIndir(zipYap(ds), zipAd);
+    toast(`${ds.length} ${tur} indirildi` + (hata ? `, ${hata} tanesi okunamadı` : ''));
+  }catch(e){ toast('İndirilemedi: ' + (e.message || e)); }
+  finally{ yk.classList.remove('ac'); }
+}
+/* Sıkıştırmasız ZIP: görseller zaten sıkışık olduğu için dış kütüphane gerekmez */
+function zipYap(ds){
+  const tb = zipYap.tb = zipYap.tb || Uint32Array.from({length:256}, (_, n)=>{ for(let k=0;k<8;k++) n = n & 1 ? 0xEDB88320 ^ (n >>> 1) : n >>> 1; return n; });
+  const crc = u => { let c = -1; for(let i=0;i<u.length;i++) c = tb[(c ^ u[i]) & 255] ^ (c >>> 8); return (c ^ -1) >>> 0; };
+  const t = new Date(), sa = t.getHours()<<11 | t.getMinutes()<<5 | t.getSeconds()>>1, gn = (t.getFullYear()-1980)<<9 | (t.getMonth()+1)<<5 | t.getDate();
+  const yaz = (boy, al) => { const v = new DataView(new ArrayBuffer(boy)); al.forEach(([y, b, d])=> b===4 ? v.setUint32(y, d, true) : v.setUint16(y, d, true)); return new Uint8Array(v.buffer); };
+  const govde = [], dizin = []; let yer = 0, db = 0;
+  ds.forEach(f=>{
+    const ad = new TextEncoder().encode(f.ad), c = crc(f.u), n = f.u.length;
+    const b = yaz(30, [[0,4,0x04034b50],[4,2,20],[6,2,0x800],[10,2,sa],[12,2,gn],[14,4,c],[18,4,n],[22,4,n],[26,2,ad.length]]);
+    dizin.push(yaz(46, [[0,4,0x02014b50],[4,2,20],[6,2,20],[8,2,0x800],[12,2,sa],[14,2,gn],[16,4,c],[20,4,n],[24,4,n],[28,2,ad.length],[42,4,yer]]), ad);
+    govde.push(b, ad, f.u); yer += 30 + ad.length + n; db += 46 + ad.length;
+  });
+  return new Blob([...govde, ...dizin, yaz(22, [[0,4,0x06054b50],[8,2,ds.length],[10,2,ds.length],[12,4,db],[16,4,yer]])], {type:'application/zip'});
 }
 function indirMenu(tip){
   const keys = {tablo:['tablo','rapor'], fikstur:['fikstur','gunluk'], istatistik:['istatistik','rapor'], takim:['kadroT','kartT']}[tip] || [tip];
