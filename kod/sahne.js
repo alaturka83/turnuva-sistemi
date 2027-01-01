@@ -67,14 +67,14 @@ const Sahne = (() => {
 
   /* ---------- Gol: top kaleye gider, file esner ---------- */
   function golSim(cv, A, B, vurus){
-    const w = cv.width = 1120, h = cv.height = 630, g = cv.getContext('2d'), zemin = statCiz(w, h, A, B); let raf = 0, dur = false, t0 = 0, on = 0, zaman = 0, vurdu = false, sars = 0;
+    const w = cv.width = 1120, h = cv.height = 630, g = cv.getContext('2d'); let raf = 0, dur = false, t0 = 0, on = 0, zaman = 0, vurdu = false, sars = 0, tv = 0;
     const NX = 30, NY = 13, GW = 3.66, GH = 2.44, N = [], ix = (i, j) => j*(NX+1) + i, hx = (Math.random() < .5 ? -1 : 1)*(1.5 + Math.random()*.9), hy = 1.35 + Math.random()*.55;
     for(let j = 0; j <= NY; j++) for(let i = 0; i <= NX; i++){ const v = j/NY, x = -GW + 2*GW*i/NX, y = GH*(1-v), z = .95 + v*1.25; N.push({x, y, z, px:x, py:y, pz:z, s:j===0 || j===NY || i===0 || i===NX, x0:x, y0:y, z0:z}); }
-    const LX = 2*GW/NX*1.03, LY = Math.hypot(GH, 1.25)/NY*1.03, top = {x:-hx*.5, y:.11, z:-9.6, vx:0, vy:0, vz:0, a:0, hal:0}, UC = .62, R = .2;
+    const LX = 2*GW/NX*1.03, LY = Math.hypot(GH, 1.25)/NY*1.03, top = {x:-hx*.5, y:.11, z:-9.6, vx:0, vy:0, vz:0, a:0, hal:0}, UC = .55, R = .2;
     const AZ = top.z, AX = top.x, yama = []; { const f = (1 + Math.sqrt(5))/2, n = Math.hypot(1, f); for(const a of [-1, 1]) for(const b of [-f, f]) yama.push([0, a/n, b/n], [a/n, b/n, 0], [b/n, 0, a/n]); }
     const kam = {x:0, y:1.45, z:-13}; const pr = (x, y, z) => { const d = z - kam.z, f = 1150/d; return [w/2 + (x - kam.x)*f, h*.53 - (y - kam.y)*f, f]; };
     const adim = d => {
-      if(top.hal === 0){ const u = Math.min(1, Math.max(0, (zaman - .5)/UC)), ue = 1.35; top.z = AZ + (ue - AZ)*u; top.x = AX + (hx - AX)*u + Math.sin(u*Math.PI)*-hx*.28; top.y = .2 + (hy - .2)*u + Math.sin(u*Math.PI)*.75; top.a += d*(u > 0 ? 13 : 0); if(u >= 1){ top.hal = 1; top.vx = hx*.5; top.vy = -.6; top.vz = 15; } }
+      if(top.hal === 0){ const u = Math.min(1, Math.max(0, (zaman - .25)/UC)), ue = 1.35; top.z = AZ + (ue - AZ)*u; top.x = AX + (hx - AX)*u + Math.sin(u*Math.PI)*-hx*.28; top.y = .2 + (hy - .2)*u + Math.sin(u*Math.PI)*.75; top.a += d*(u > 0 ? 13 : 0); if(u >= 1){ top.hal = 1; top.vx = hx*.5; top.vy = -.6; top.vz = 15; } }
       else { top.vy -= 9.8*d; top.x += top.vx*d; top.y += top.vy*d; top.z += top.vz*d; top.a += d*5; if(top.y < R){ top.y = R; top.vy *= -.42; top.vx *= .8; top.vz *= .8; } }
       for(const n of N){ if(n.s) continue; const vx = (n.x - n.px)*.985, vy = (n.y - n.py)*.985, vz = (n.z - n.pz)*.985; n.px = n.x; n.py = n.y; n.pz = n.z; n.x += vx + (n.x0 - n.x)*.012; n.y += vy - 2.2*d*d + (n.y0 - n.y)*.012; n.z += vz + (n.z0 - n.z)*.012; }
       if(top.hal){ let it = 0; for(const n of N){ if(n.s) continue; const dx = n.x - top.x, dy = n.y - top.y, dd = Math.hypot(dx, dy); if(dd < R*1.9){ const on_ = top.z + R*Math.sqrt(Math.max(0, 1 - Math.pow(Math.min(1, dd/(R*1.9)), 2))); if(n.z < on_){ it += Math.max(0, n.z0 + .0 - n.z + (on_ - n.z)); n.z = on_; } } }
@@ -83,14 +83,13 @@ const Sahne = (() => {
     };
     const bag = (a, b, L) => { const dx = b.x - a.x, dy = b.y - a.y, dz = b.z - a.z, d = Math.sqrt(dx*dx + dy*dy + dz*dz) || 1; if(d <= L) return; const k = (d - L)/d*(a.s || b.s ? 1 : .5); if(a.s && b.s) return; if(!a.s){ a.x += dx*k; a.y += dy*k; a.z += dz*k; } if(!b.s){ b.x -= dx*k; b.y -= dy*k; b.z -= dz*k; } };
     const topCiz = () => { const [x, y, f] = pr(top.x, top.y, top.z), r = R*f, [gx, gy] = pr(top.x, 0, top.z); g.fillStyle = 'rgba(0,0,0,.35)'; g.beginPath(); g.ellipse(gx, gy, r*1.1, r*.28, 0, 0, TAU); g.fill();
-      if(top.hal === 0 && zaman > .56){ for(let i = 1; i < 6; i++){ const u = Math.max(0, (zaman - .5 - i*.018)/UC), z = AZ + (1.35 - AZ)*u, q = pr(AX + (hx - AX)*u + Math.sin(u*Math.PI)*-hx*.28, .2 + (hy - .2)*u + Math.sin(u*Math.PI)*.75, z); g.fillStyle = `rgba(255,255,255,${.17 - i*.028})`; g.beginPath(); g.arc(q[0], q[1], R*q[2], 0, TAU); g.fill(); } }
+      if(top.hal === 0 && zaman > .31){ for(let i = 1; i < 6; i++){ const u = Math.max(0, (zaman - .25 - i*.018)/UC), z = AZ + (1.35 - AZ)*u, q = pr(AX + (hx - AX)*u + Math.sin(u*Math.PI)*-hx*.28, .2 + (hy - .2)*u + Math.sin(u*Math.PI)*.75, z); g.fillStyle = `rgba(255,255,255,${.17 - i*.028})`; g.beginPath(); g.arc(q[0], q[1], R*q[2], 0, TAU); g.fill(); } }
       const s = g.createRadialGradient(x - r*.35, y - r*.4, r*.1, x, y, r); s.addColorStop(0, '#fff'); s.addColorStop(.65, '#e6ecef'); s.addColorStop(1, '#8d9aa3'); g.save(); g.beginPath(); g.arc(x, y, r, 0, TAU); g.fillStyle = s; g.fill(); g.clip(); g.fillStyle = '#182229';
       const ca = Math.cos(top.a), sa = Math.sin(top.a); yama.forEach(([a, b, c]) => { const Y = b*ca - c*sa, Z = b*sa + c*ca, X = a*.8 + Z*.6, Z2 = Z*.8 - a*.6; if(Z2 > -.05) return; const k = Math.max(.12, -Z2); g.save(); g.translate(x + X*r, y - Y*r); g.rotate(Math.atan2(-Y, X)); g.scale(k, 1); g.beginPath(); for(let i = 0; i < 5; i++) g.lineTo(Math.cos(i*TAU/5)*r*.34, Math.sin(i*TAU/5)*r*.34); g.fill(); g.restore(); }); g.restore(); };
     const ciz = t => {
-      if(dur) return; raf = requestAnimationFrame(ciz); if(!t0){ t0 = on = t; } const gercek = Math.min(.05, (t - on)/1000); on = t; const yavas = vurdu && zaman < UC + .5 + .38 ? .34 : 1, d = gercek*yavas; zaman += d; const n = Math.max(1, Math.round(d/.008)); for(let i = 0; i < n; i++) adim(d/n);
-      const ue = Math.min(1, Math.max(0, (zaman - .45)/1.5)), e = 1 - Math.pow(1 - ue, 3); kam.z = -13 + e*4.3; kam.x = e*hx*.35; kam.y = 1.45 + e*.15; sars *= .9; const ox = (Math.random()-.5)*26*sars, oy = (Math.random()-.5)*20*sars;
-      g.setTransform(1, 0, 0, 1, ox, oy); const bz = 1.06 + e*.1; g.drawImage(zemin, w/2 - w*bz/2 - kam.x*18, h*.56 - h*.56*bz, w*bz, h*bz);
-      g.fillStyle = 'rgba(2,16,12,.3)'; g.fillRect(-40, -40, w + 80, h + 80); const top_ = top.z > .05; if(top_) topCiz();
+      if(dur) return; raf = requestAnimationFrame(ciz); if(!t0){ t0 = on = t; } const gercek = Math.min(.05, (t - on)/1000); on = t; const yavas = vurdu && zaman < UC + .25 + .3 ? .42 : 1, d = gercek*yavas; zaman += d; const n = Math.max(1, Math.round(d/.008)); for(let i = 0; i < n; i++) adim(d/n);
+      const ue = Math.min(1, Math.max(0, (zaman - .2)/1.2)), e = 1 - Math.pow(1 - ue, 3); kam.z = -13 + e*3.4; kam.x = e*hx*.12; kam.y = 1.45 + e*.15; sars *= .9; const ox = (Math.random()-.5)*26*sars, oy = (Math.random()-.5)*20*sars;
+      g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, w, h); g.setTransform(1, 0, 0, 1, ox, oy); const top_ = top.z > .05; if(top_) topCiz();
       // file
       g.lineWidth = 1.15; g.strokeStyle = 'rgba(240,248,250,.62)'; g.beginPath(); const Q = N.map(n => pr(n.x, n.y, n.z));
       for(let j = 0; j <= NY; j++) for(let i = 0; i <= NX; i++){ const a = Q[ix(i, j)]; if(i < NX){ const b = Q[ix(i+1, j)]; g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); } if(j < NY){ const b = Q[ix(i, j+1)]; g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); } } g.stroke();
@@ -99,7 +98,7 @@ const Sahne = (() => {
       // direkler
       const d1 = pr(-GW, 0, 0), d2 = pr(-GW, GH, 0), d3 = pr(GW, GH, 0), d4 = pr(GW, 0, 0), yol = () => { g.beginPath(); g.moveTo(d1[0], d1[1]); g.lineTo(d2[0], d2[1]); g.lineTo(d3[0], d3[1]); g.lineTo(d4[0], d4[1]); g.stroke(); }; g.lineJoin = 'round'; g.lineWidth = d1[2]*.13; g.strokeStyle = '#98a7ad'; yol(); g.lineWidth = d1[2]*.085; g.strokeStyle = '#fff'; yol();
       if(!top_) topCiz();
-      if(vurdu){ const q = Math.max(0, 1 - (zaman - 1.12)*2.2); if(q > 0){ g.fillStyle = `rgba(255,255,255,${q*.5})`; g.fillRect(-40, -40, w + 80, h + 80); } const k = Math.min(.62, (zaman - 1.12)*.55); if(k > 0){ const v = g.createLinearGradient(0, 0, 0, h); v.addColorStop(0, yaz(A, k*.55)); v.addColorStop(1, `rgba(1,12,9,${k*1.25})`); g.fillStyle = v; g.fillRect(-40, -40, w + 80, h + 80); } }
+      if(vurdu){ if(!tv) tv = zaman; const q = Math.max(0, 1 - (zaman - tv)*4); if(q > 0){ g.fillStyle = `rgba(255,255,255,${q*.32})`; g.fillRect(-40, -40, w + 80, h + 80); } }
       if(zaman > 6.5){ cancelAnimationFrame(raf); dur = true; }
     };
     raf = requestAnimationFrame(ciz); return () => { dur = true; cancelAnimationFrame(raf); };
@@ -108,23 +107,26 @@ const Sahne = (() => {
   /* ---------- Sahneler ---------- */
   const el = (k, ic) => { const e = document.createElement('div'); e.className = k; if(ic !== undefined) e.innerHTML = ic; return e; }, vh = v => Math.round(Math.min(innerHeight, innerWidth*.62)*v/100);
   /* Geçiş: takım renginde eğik şeritler ekranı kapatır, tam kapanınca sahne değişir */
-  function gecis(kok, renk, orta, kapaninca){
-    const e = el('sg-gec', `<i></i><i></i><i></i><i></i><div>${orta}</div>`); e.style.setProperty('--r', renk); e.style.setProperty('--r2', ton(renk, -.45)); kok.append(e); setTimeout(kapaninca, sakin ? 0 : 470); setTimeout(() => e.remove(), sakin ? 60 : 1150);
+  function gecis(kok, renk, orta, kapaninca, uzun){
+    const e = el('sg-gec' + (uzun ? ' uz' : ''), `<i></i><i></i><i></i><i></i><div>${orta}</div>`); e.style.setProperty('--r', renk); e.style.setProperty('--r2', ton(renk, -.45)); kok.append(e); setTimeout(kapaninca, sakin ? 0 : uzun ? 700 : 470); setTimeout(() => e.remove(), sakin ? 60 : uzun ? 2650 : 1150);
   }
   const plaka = (ust, alt) => `<div class="sg-pl"><b>${ust}</b>${alt ? `<span>${alt}</span>` : ''}</div>`;
   const form = l => l.length ? `<div class="sg-fr">${l.map(x => `<i class="${x}">${x.toUpperCase()}</i>`).join('')}</div>` : '';
+  const oyHtml = x => x.oy ? `<span>${x.oy.g}</span><b>${esc(x.oy.ad)}</b>${x.oy.no ? `<i>${esc(x.oy.no)}</i>` : ''}` : x.tek ? '<em>Oyuncu seçiliyor</em>' : '';
+  /* Oyuncu seçilince bütün sahne yeniden oynamasın, yalnız kartı değişsin */
+  function oyYaz(ym, d){ [['sol', d.ev], ['sag', d.dep]].forEach(([y, x]) => { const k = ym.querySelector(`.sg-t.${y} .sg-oy`), h = oyHtml(x); if(k && k._h !== h){ k._h = h; k.innerHTML = h; k.classList.remove('yn'); void k.offsetWidth; k.classList.add('yn'); } }); }
   function ilk(d){
-    const t = (x, yon) => `<div class="sg-t ${yon}" style="--r:${esc(x.t.renk)};--k:${ton(x.t.renk, -.62)}"><div class="sg-zm"></div><div class="sg-lg"><em></em>${logo(x.t, vh(25))}</div><h2>${esc(x.t.ad)}</h2><div class="sg-al">${x.sira ? `<span>${x.sira}</span>` : ''}${form(x.form)}</div>${x.kadro.length ? `<ul>${x.kadro.map((o, i) => `<li style="--i:${i}">${o.no ? `<b>${esc(o.no)}</b>` : ''}${esc(o.ad)}</li>`).join('')}</ul>` : ''}</div>`;
+    const t = (x, yon) => `<div class="sg-t ${yon}" style="--r:${esc(x.t.renk)};--k:${ton(x.t.renk, -.62)}"><div class="sg-zm"></div><div class="sg-lg"><em></em>${logo(x.t, vh(37))}</div><h2>${esc(x.t.ad)}</h2><div class="sg-al">${x.sira ? `<span>${x.sira}</span>` : ''}${form(x.form)}</div><div class="sg-oy">${oyHtml(x)}</div>${x.kadro.length ? `<ul>${x.kadro.map((o, i) => `<li style="--i:${i}">${o.no ? `<b>${esc(o.no)}</b>` : ''}${esc(o.ad)}</li>`).join('')}</ul>` : ''}</div>`;
     return `${t(d.ev, 'sol')}${t(d.dep, 'sag')}<div class="sg-bas">${d.logo}<div><b>${esc(d.ad)}</b><span>${esc(d.tur)}</span></div></div><div class="sg-vs"><b>VS</b></div><div class="sg-alt"><span>Maç birazdan başlıyor</span></div>`;
   }
-  function skorSerit(d){ return `<div class="sg-sk"><div style="--r:${esc(d.ev.t.renk)}"><span>${esc(d.ev.t.ad)}</span>${logo(d.ev.t, vh(11))}</div><b>${d.g[0]}<i>-</i>${d.g[1]}</b><div style="--r:${esc(d.dep.t.renk)}">${logo(d.dep.t, vh(11))}<span>${esc(d.dep.t.ad)}</span></div></div>`; }
+  function skorSerit(d){ return `<div class="sg-sk"><div style="--r:${esc(d.ev.t.renk)}"><span>${esc(d.ev.t.ad)}</span>${logo(d.ev.t, vh(13))}</div><b>${d.g[0]}<i>-</i>${d.g[1]}</b><div style="--r:${esc(d.dep.t.renk)}">${logo(d.dep.t, vh(13))}<span>${esc(d.dep.t.ad)}</span></div></div>`; }
   const goller = (l, c) => `<div class="sg-go ${c}">${l.slice(-6).map((o, i) => `<p style="--i:${i}">${o.dk ? `<b>${o.dk}'</b>` : ''}${esc(o.ad)}</p>`).join('')}</div>`;
   function ara(d){
     return `${plaka('Devre arası', esc(d.ad))}${skorSerit(d)}<div class="sg-iki">${goller(d.ev.goller, 's')}${goller(d.dep.goller, 'd')}</div>${d.tablo.length ? `<div class="sg-tb${d.tablo.length < 5 ? ' tek' : ''}"><h3>Puan durumu</h3><div>${d.tablo.map((x, i) => `<p class="${x.bu ? 'bu' : ''}" style="--i:${i}"><i>${x.s}</i>${logo(x.t, vh(3.6))}<span>${esc(x.t.ad)}</span><em>${x.o} maç</em><b>${x.p}</b></p>`).join('')}</div></div>` : ''}`;
   }
   function son(d){
     const k = d.g[0] === d.g[1] ? null : d.g[0] > d.g[1] ? d.ev : d.dep;
-    return `<canvas class="sg-kf"></canvas>${k ? `<div class="sg-kz" style="--r:${esc(k.t.renk)};--k:${ton(k.t.renk, -.5)}"><div class="sg-is"></div><div class="sg-lg"><em></em>${logo(k.t, vh(30))}</div></div>${plaka('Kazanan', '')}<h1>${esc(k.t.ad)}</h1>` : `${plaka('Maç sonu', '')}<h1>Dostluk kazandı</h1>`}${skorSerit(d)}<div class="sg-iki">${goller(d.ev.goller, 's')}${goller(d.dep.goller, 'd')}</div>${d.mvp ? `<div class="sg-mv">⭐ Maçın oyuncusu <b>${esc(d.mvp)}</b></div>` : ''}`;
+    return `<canvas class="sg-kf"></canvas>${k ? `<div class="sg-kz" style="--r:${esc(k.t.renk)};--k:${ton(k.t.renk, -.5)}"><div class="sg-is"></div><div class="sg-lg"><em></em>${logo(k.t, vh(34))}</div></div>${plaka('Kazanan', '')}<h1>${esc(k.t.ad)}</h1>` : `${plaka('Maç sonu', '')}<h1>Dostluk kazandı</h1>`}${skorSerit(d)}<div class="sg-iki">${goller(d.ev.goller, 's')}${goller(d.dep.goller, 'd')}</div>${d.mvp ? `<div class="sg-mv">⭐ Maçın oyuncusu <b>${esc(d.mvp)}</b></div>` : ''}`;
   }
   /* Gol sahnesi kendi kendine biter; yeni gol gelirse baştan başlar */
   let golBit = null;
@@ -132,14 +134,12 @@ const Sahne = (() => {
     if(golBit) golBit(true); const s = el('sg-gol'), zm = []; let bitti = false, durdur = [];
     s.style.setProperty('--r', d.t.renk); s.style.setProperty('--k', ton(d.t.renk, -.55)); const z = (ms, f) => zm.push(setTimeout(f, ms));
     golBit = hemen => { if(bitti) return; bitti = true; golBit = null; zm.forEach(clearTimeout); durdur.forEach(f => f()); if(hemen) s.remove(); };
-    gecis(kok, d.t.renk, logo(d.t, vh(24)), () => {
-      if(bitti) return; kok.append(s); s.innerHTML = `<canvas class="sg-sm"></canvas><canvas class="sg-kf"></canvas><div class="sg-yz" aria-label="${esc(d.yazi)}">${[...d.yazi].map((h, i) => `<b style="--i:${i}">${esc(h)}</b>`).join('')}</div>
-        <div class="sg-kt"><div class="sg-lg"><em></em>${logo(d.t, vh(17))}</div><div class="sg-ki"><small>${esc(d.t.ad)}${d.dk ? `<i>${d.dk}. dakika</i>` : ''}</small><strong>${esc(d.ad || d.t.ad)}</strong></div><div class="sg-sn"><span class="${d.yan ? '' : 'yn'}">${d.g[0]}</span><i>-</i><span class="${d.yan ? 'yn' : ''}">${d.g[1]}</span></div></div>`;
-      const patla = () => { if(bitti) return; s.classList.add('vur'); durdur.push(konfeti(s.querySelector('.sg-kf'), [d.t.renk, ton(d.t.renk, .45), '#f4c430', '#ffffff'], 5.4)); z(1250, () => s.classList.add('kart')); };
-      if(d.futbol && !sakin) { let bir = false; const v = () => { if(!bir){ bir = true; patla(); } }; durdur.push(golSim(s.querySelector('.sg-sm'), d.t.renk, d.t.renk, v)); z(1700, v); } else { const c = s.querySelector('.sg-sm'); c.width = 1120; c.height = 630; c.getContext('2d').drawImage(statCiz(1120, 630, d.t.renk, d.t.renk), 0, 0); z(300, patla); }
-    });
-    z(8600, () => gecis(kok, d.t.renk, logo(d.t, vh(24)), () => { s.remove(); if(golBit) golBit(true); bitince && bitince(); }));
+    kok.append(s); s.innerHTML = `<canvas class="sg-sm"></canvas><canvas class="sg-kf"></canvas><div class="sg-yz" aria-label="${esc(d.yazi)}">${[...d.yazi].map((h, i) => `<b style="--i:${i}">${esc(h)}</b>`).join('')}</div>
+      <div class="sg-kt"><div class="sg-lg"><em></em>${logo(d.t, vh(20))}</div><div class="sg-ki"><small>${esc(d.t.ad)}${d.dk ? `<i>${d.dk}. dakika</i>` : ''}</small><strong>${esc(d.ad || d.t.ad)}</strong></div><div class="sg-sn"><span class="${d.yan ? '' : 'yn'}">${d.g[0]}</span><i>-</i><span class="${d.yan ? 'yn' : ''}">${d.g[1]}</span></div></div>`;
+    let bir = false; const patla = () => { if(bitti || bir) return; bir = true; s.classList.add('vur'); durdur.push(konfeti(s.querySelector('.sg-kf'), [d.t.renk, ton(d.t.renk, .45), '#f4c430', '#ffffff'], 4)); z(650, () => s.classList.add('kart')); };
+    if(d.futbol && !sakin){ durdur.push(golSim(s.querySelector('.sg-sm'), d.t.renk, d.t.renk, patla)); z(1250, patla); } else z(150, patla);
+    z(5300, () => s.classList.add('git')); z(5800, () => { s.remove(); if(golBit) golBit(true); bitince && bitince(); });
   }
-  return {stat, ilk, ara, son, gol, gecis, konfeti, durGol:() => golBit && golBit(true), golVar:() => !!golBit, ton};
+  return {stat, oyYaz, ilk, ara, son, gol, gecis, konfeti, durGol:() => golBit && golBit(true), golVar:() => !!golBit, ton};
 })();
 window.Sahne = Sahne;
