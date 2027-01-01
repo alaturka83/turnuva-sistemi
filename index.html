@@ -1913,6 +1913,11 @@ html.yyy #sheet>.pn{left:50%;right:auto;top:50%;bottom:auto;transform:translate(
 .oys{display:grid;grid-template-columns:1fr 1fr;gap:12px}.oys section{min-width:0}.oys h3{display:flex;align-items:center;gap:7px;margin:0 0 8px;font-family:var(--fd);font-size:19px;line-height:1.05;border-bottom:4px solid var(--r);padding-bottom:6px}.oys section>div{display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:7px}.oys button{display:flex;align-items:center;gap:7px;min-height:48px;padding:5px 9px;border-radius:13px;border:2px solid var(--line);background:#fff;color:#13241b;text-align:left;font-weight:700;font-size:14.5px;line-height:1.1}.oys button small{display:block;font-weight:600;font-size:11.5px;color:var(--mut)}.oys button.oyx{border-color:var(--pri2);background:#dff3e7;box-shadow:inset 0 0 0 1px var(--pri2)}.oys .pav{line-height:1}
 .krt{display:grid;gap:12px}.krt canvas{width:min(100%,330px);height:auto;margin:0 auto;border-radius:14px;display:block;background:#04140f}.krf{display:flex;gap:9px;align-items:center;font-weight:600;min-height:44px}.krf input{width:22px;height:22px}@media(orientation:landscape) and (max-height:560px){.krt{grid-template-columns:auto 1fr;align-items:center}.krt canvas{width:auto;height:58vh}}
 .oyb{max-width:100%;padding:calc(5px*var(--b)) 12px;border-radius:10px;background:rgba(255,255,255,.14);color:#fff;font-family:var(--fb,inherit);font-size:14px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#canli.yy.tmz #canliIc{display:none}#canli.yy.tmz #yyNas{display:none!important}
+.ysn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(66%,560px);display:grid;gap:10px;padding:14px 18px;border-radius:20px;background:rgba(4,24,18,.9);text-align:center;pointer-events:auto}.ysn h2{margin:0;font-size:21px;color:var(--acc)}.ysn p{margin:4px 0}.yso{display:flex;align-items:center;justify-content:center;gap:9px;font-family:var(--fd);font-weight:800;font-size:20px;line-height:1.05}.yso>span:not(.lg){flex:1;min-width:0;overflow-wrap:anywhere}.yso>span:first-child{text-align:right}.yso>span:last-child{text-align:left}.yso b{font-size:38px;white-space:nowrap}
+.ysn .sr{display:grid;gap:2px;min-height:58px;align-content:center;padding:6px 12px;border-radius:15px;background:var(--acc);color:#14231c;text-shadow:none}.ysn .sr b{font-size:18px}.ysn .sr small{font-size:14px;font-weight:600}.ysd{display:flex;gap:7px}.ysd button{flex:1;min-width:0;min-height:46px;padding:0 6px;border-radius:13px;background:rgba(255,255,255,.14);color:#fff;font-weight:700;font-size:13.5px}
+html.yyy .krt{grid-template-columns:auto 1fr;align-items:center}html.yyy .krt canvas{width:auto;height:min(64vh,64vw)}
+.ysl{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px}.ysl button{display:grid;gap:3px;text-align:left;padding:10px 13px;min-height:54px;border-radius:13px;background:#fff;border:1px solid var(--line);color:#13241b}.ysl small{color:var(--mut)}
 #yyIz{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:16px;text-align:center;background:rgba(6,35,26,.95)}
 #yyIz p{margin:0;font-size:18px}#yyIz p b{display:block;font-family:var(--fd);font-size:76px;line-height:1.05;color:var(--acc)}#yyIz div{display:flex;gap:10px;width:100%;max-width:380px}#yyIz button{flex:1;height:56px;border-radius:14px;font-weight:700;font-size:17px;color:#fff;background:rgba(255,255,255,.16)}#yyIz .e{background:var(--acc);color:#2b2100}
 .yy-nas{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(54%,430px);margin:0;padding:10px 14px 10px 32px;border-radius:14px;background:rgba(6,35,26,.9);font-size:14px;line-height:1.4;z-index:1;pointer-events:none}
@@ -3862,6 +3867,7 @@ function canliAc(mid){
   const m = S.T.maclar[mid];
   if(m.durum!=='canli' && !oynandi(m)) Store.update({[mp(mid,'durum')]:'canli', [mp(mid,'tarih')]:m.tarih||bugun()});
   $('#canli').classList.add('ac'); document.body.style.overflow = 'hidden';
+  if(YY.id) Store.set(`t/${YY.tid}/yayin`, {m:mid, id:YY.id, z:Date.now()}).catch(()=>{});   // yayın açıksa tahta da bu maça geçer
   canliRender(); clearInterval(krTick); krTick = setInterval(krYaz, 500);
   if(oyEksik(m)) oyAc();
 }
@@ -3898,7 +3904,7 @@ function canliRender(){
     return `<div class="olay ${dep?'dep':''}"><span>${KART[o.t] || '⚽'}</span><span>${o.dk?o.dk+"' ":''}<b>${esc(p?oyuncuAd(p):'Belirtilmemiş')}</b> <span style="opacity:.6">${esc(takim(o.tk).kisa||takim(o.tk).ad)}</span></span><button onclick="olaySil(${i})">✕</button></div>`; }).join('');
   const krt = tk => kartVar() ? `<div class="kartb"><button onclick="golSec('${tk}','sk')" aria-label="Sarı kart">🟨</button><button onclick="golSec('${tk}','kk')" aria-label="Kırmızı kart">🟥</button></div>` : '';
   const oyb = tk => { if(duz || !tekOyun() || !Object.keys(takim(tk).oyuncular).length) return ''; const o = oynayan(m, tk); return `<button class="oyb" onclick="oyAc()">${o ? esc(oyuncuAd(o)) : 'Oyuncu seç'}</button>`; };
-  if(YY.akis && !duz){ $('#canliIc').innerHTML = YY.panel(m, e, d, k, maxD); YY.durum(); krYaz(); return; }
+  if(YY.akis){ $('#canliIc').innerHTML = duz ? YY.sonPanel(m, e, d) : YY.panel(m, e, d, k, maxD); YY.durum(); krYaz(); return; }
   $('#canliIc').innerHTML = `
     <div class="ct"><button class="x" onclick="canliGeri()">← Geri</button>${duz ? '<span class="badge">Bitmiş maç</span>' : '<span class="badge live">Canlı</span>'}<span class="small" style="opacity:.7">${m.tur}. Tur</span></div>
     ${duz || YY.akis ? '' : `<button class="yy-ac" onclick="YY.ac()"><span>📡</span> Tahtaya yansıt</button>`}
@@ -3983,8 +3989,8 @@ async function bitirKaydet(tk, pid){
   if(oynandi(m)){ await Store.set(mp(m.id,'mvp'), pid ? {tk, p:pid} : null); sheetKapat(); toast(pid ? 'Maçın oyuncusu kaydedildi' : 'Seçim kaldırıldı'); return; }
   if(!await macYaz(m.id, {durum:'bitti', oyT:bugun(), mvp:pid?{tk,p:pid}:null}, `maç bitti ${m.evGol||0}-${m.depGol||0}`)) return;
   const k = kr(m.id); if(k.bas){ k.gecen = krMs(k); k.bas = null; krKaydet(m.id,k); }
-  const yayinda = !!YY.akis; sheetKapat(); canliKapat(); toast('Maç sonucu kaydedildi');
-  setTimeout(()=>{ const x = S.T.maclar[m.id], r = x && esKarari(x); if(r && r.berabere && !x.kazanan) macDetay(m.id); else if(x && yayinda) kartAc(m.id); }, 600);
+  const yayinda = !!YY.akis; sheetKapat(); if(yayinda) canliRender(); else canliKapat(); toast('Maç sonucu kaydedildi');
+  setTimeout(()=>{ const x = S.T.maclar[m.id], r = x && esKarari(x); if(r && r.berabere && !x.kazanan) macDetay(m.id); }, 600);
 }
 
 /* ===================== SONUÇ KARTI (paylaşmak için resim) ===================== */
@@ -5514,7 +5520,7 @@ const BGM = {
   hazir(){ if(this.a) return this.a; const a = new Audio('sesler/fon-muzik.mp3'); a.loop = true; a.preload = 'none'; a.volume = this.ses; a.addEventListener('play', ()=>this.ciz()); a.addEventListener('pause', ()=>this.ciz()); this.a = a; return a; },
   caliyor(){ return !!(this.a && !this.a.paused); },
   baslat(){
-    if(!this.acik || (typeof KT!=='undefined' && KT.acik) || document.hidden) return;
+    if(!this.acik || this.tut || (typeof KT!=='undefined' && KT.acik) || document.hidden) return;   // tut: maç yayını kendi müziğini çalıyor
     const a = this.hazir(); clearInterval(a._f); a.volume = 0;
     const p = a.play(); if(p && p.catch) p.catch(()=>{});
     let v = 0; a._f = setInterval(()=>{ v = Math.min(this.ses, v + .02); a.volume = v; if(v >= this.ses) clearInterval(a._f); }, 120);
@@ -5569,7 +5575,7 @@ function yYer(v, kutu, z, r){
 }
 /* ---------- Yayın sesleri (yalnızca tahtada) ---------- */
 const YS = {
-  b:{}, acik:(()=>{ try{ return localStorage.getItem('tm_yses') !== '0'; }catch(e){ return true; } })(), tr:null, mz:0,
+  b:{}, acik:(()=>{ try{ return localStorage.getItem('tm_yses') !== '0'; }catch(e){ return true; } })(), tr:null, mz:0, ma:null, mt:null,
   SES:{'gol':1, 'gol-iptal':.7, 'baslama-dudugu':.75, 'devre-dudugu':.75, 'bitis-dudugu':.85, 'gecis':.55, 'sayim':.6, 'tribun':.2},
   hazirla(){ if(!Ses.hazir()) return; Object.keys(this.SES).forEach(k=>{ if(this.b[k]) return; this.b[k] = 'iner'; fetch(`sesler/${k}.mp3`).then(r=>{ if(!r.ok) throw 0; return r.arrayBuffer(); }).then(a=>new Promise((t, f)=>Ses.c.decodeAudioData(a, t, f))).then(x=>{ this.b[k] = x; }).catch(()=>{ this.b[k] = null; }); }); },
   hazirMi(k){ return this.acik && Ses.hazir() && this.b[k] && this.b[k] !== 'iner'; },
@@ -5580,17 +5586,20 @@ const YS = {
     if(a && !this.tr && this.hazirMi('tribun')){ const c = Ses.c, s = c.createBufferSource(), g = c.createGain(); s.buffer = this.b.tribun; s.loop = true; s.loopStart = .15; s.loopEnd = 10.15; g.gain.value = 0; g.gain.setTargetAtTime(this.SES.tribun, c.currentTime, .9); s.connect(g); g.connect(c.destination); s.start(); this.tr = {s, g}; }
     if((!a || !this.acik) && this.tr){ const t = this.tr; this.tr = null; t.g.gain.setTargetAtTime(0, Ses.c.currentTime, .5); t.s.stop(Ses.c.currentTime + 2.5); }
   },
-  /* Fon müziği: maç öncesi, devre arası ve maç sonunda öne çıkar, oyun sırasında susar. null: normale dön */
+  /* Yayının müziği sitenin müzik düğmesinden bağımsızdır, tahtadaki "Ses açık" düğmesine bağlıdır.
+     Maç öncesi, devre arası ve maç sonunda çalar, oyun sırasında susar. null: yayın bitti, sitenin kendi müziğine dön.
+     Sürekli çağrılır; tarayıcı çalmayı engellediyse yeniden dener. */
   muzik(v){
-    if(v !== null && !this.acik) v = 0; if(this.mz === v) return; this.mz = v; clearInterval(this.mt);
-    if(v === null){ if(BGM.a){ clearInterval(BGM.a._f); if(BGM.acik && !document.hidden){ BGM.a.volume = BGM.ses; if(BGM.a.paused) BGM.a.play().catch(()=>{}); } } return; }
-    if(!BGM.acik) return; const a = BGM.hazir(); clearInterval(a._f); if(v > 0 && a.paused){ a.volume = 0; a.play().catch(()=>{}); }
-    this.mt = setInterval(()=>{ clearInterval(a._f); const f = v - a.volume; if(Math.abs(f) < .012){ a.volume = v; clearInterval(this.mt); if(!v) a.pause(); } else a.volume = Math.max(0, Math.min(1, a.volume + Math.sign(f)*.011)); }, 60);
+    if(v === null){ if(!BGM.tut) return; BGM.tut = false; this.mz = 0; this.mzAyar(); BGM.baslat(); return; }
+    if(!BGM.tut){ BGM.tut = true; BGM.dur(); } this.mz = this.acik ? v : 0;
+    if(this.mz > 0){ const a = this.ma = this.ma || Object.assign(new Audio('sesler/fon-muzik.mp3'), {loop:true, volume:0}); if(a.paused && Date.now() - (this.mSon||0) > 1500){ this.mSon = Date.now(); a.play().catch(()=>{}); } }
+    this.mzAyar();
   },
-  tog(){ this.acik = !this.acik; try{ localStorage.setItem('tm_yses', this.acik ? '1' : '0'); }catch(e){} if(this.acik){ this.mz = undefined; this.cal('sayim'); } else { this.tribun(false); this.golSus(); this.mz = undefined; } YT.ciz(); }
+  mzAyar(){ const a = this.ma; if(!a || this.mt || Math.abs(a.volume - this.mz) < .001 && (this.mz || a.paused)) return; this.mt = setInterval(()=>{ const f = this.mz - a.volume; if(Math.abs(f) <= .016){ a.volume = this.mz; clearInterval(this.mt); this.mt = null; if(!this.mz) a.pause(); } else a.volume = Math.max(0, Math.min(1, a.volume + Math.sign(f)*.015)); }, 60); },
+  tog(){ this.acik = !this.acik; try{ localStorage.setItem('tm_yses', this.acik ? '1' : '0'); }catch(e){} if(this.acik) this.cal('sayim'); else { this.tribun(false); this.golSus(); if(BGM.tut) this.muzik(0); } YT.ciz(); }
 };
 /* ---------- Telefon ---------- */
-const YIK = {don:'<path d="M20 4v6h-6"/><path d="M19.4 10A8 8 0 1 0 20 14"/>', uz:'<circle cx="11" cy="11" r="7"/><path d="M16.2 16.2L21 21M8 11h6"/>', yk:'<circle cx="11" cy="11" r="7"/><path d="M16.2 16.2L21 21M8 11h6M11 8v6"/>', bt:'<path d="M5 21V4M5 4h13l-3 4 3 4H5"/>', bas:'<path d="M7 4.5v15l12-7.5z" fill="currentColor"/>', dur:'<path d="M8 5v14M16 5v14" stroke-width="4"/>', sf:'<path d="M4 4v6h6"/><path d="M4.6 10A8 8 0 1 1 4 14"/>'};
+const YIK = {tam:'<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>', don:'<path d="M20 4v6h-6"/><path d="M19.4 10A8 8 0 1 0 20 14"/>', uz:'<circle cx="11" cy="11" r="7"/><path d="M16.2 16.2L21 21M8 11h6"/>', yk:'<circle cx="11" cy="11" r="7"/><path d="M16.2 16.2L21 21M8 11h6M11 8v6"/>', bt:'<path d="M5 21V4M5 4h13l-3 4 3 4H5"/>', bas:'<path d="M7 4.5v15l12-7.5z" fill="currentColor"/>', dur:'<path d="M8 5v14M16 5v14" stroke-width="4"/>', sf:'<path d="M4 4v6h6"/><path d="M4.6 10A8 8 0 1 1 4 14"/>'};
 const YY = {
   r:0, tb:0, ters:false,
   akis:null, peer:null, id:null, tid:null, ekran:new Map(), izinli:new Set(), red:new Set(), sira:[], z:1, mercek:null, uy:null, t:null,
@@ -5649,10 +5658,21 @@ const YY = {
       <div class="yp sk"><span style="--r:${esc(e.renk)}"><em>${esc(e.ad)}${oa(m.ev)}</em>${logo(e,24)}</span><b>${m.evGol||0} - ${m.depGol||0}</b><span style="--r:${esc(d.renk)}">${logo(d,24)}<em>${esc(d.ad)}${oa(m.dep)}</em></span></div>
       <div class="yp ds" role="status"></div>
       <div class="yp sa"><button class="kap" onclick="YY.kapatSor()">✕ Kapat</button></div>
-      <div class="yp sa2"><button class="zu" onclick="YY.zoom(YY.z/1.3)" aria-label="Uzaklaştır">${ik('uz')}</button><button class="zy" onclick="YY.zoom(YY.z*1.3)" aria-label="Yakınlaştır">${ik('yk')}<span></span></button></div>
+      <div class="yp sa2"><button class="zu" onclick="YY.zoom(YY.z/1.3)" aria-label="Uzaklaştır">${ik('uz')}</button><button class="zy" onclick="YY.zoom(YY.z*1.3)" aria-label="Yakınlaştır">${ik('yk')}<span></span></button><button class="tme" onclick="YY.temiz(true)" aria-label="Tam ekran">${ik('tam')}</button></div>
       ${kose('ga', e, m.ev)}${kose('gb', d, m.dep)}
       <div class="yp al">${+S.T.ayar.sure ? `<button onclick="krSifir()" aria-label="Süreyi sıfırla">${ik('sf')}</button><b id="krono">00:00</b><button class="${k.bas ? 'drd' : 'bsl'}" onclick="krBas()" aria-label="${k.bas ? 'Durdur' : 'Başlat'}">${ik(k.bas ? 'dur' : 'bas')}<span class="uzn">${k.bas ? 'Durdur' : 'Başlat'}</span></button>${maxD > 1 ? `<button class="dvr" onclick="krDevre()" ${k.devre < maxD ? '' : 'disabled'}>${k.devre}. devre${k.devre < maxD ? ' ›' : ''}</button>` : ''}` : ''}<button class="bit" onclick="macBitir()">${ik('bt')}<span class="uzn">Maçı</span> bitir</button></div>`;
   },
+  siradaki(){ return macListe().filter(x=>!oynandi(x) && x.ev && x.dep && x.durum!=='ertelendi'); },
+  sonPanel(m, e, d){
+    const n = this.siradaki()[0], ad = n && `${mTk(n,'ev').ad} - ${mTk(n,'dep').ad}`;
+    return `<div class="yp su"><button onclick="canliGeri()" aria-label="Geri">←</button></div><div class="yp ds" role="status"></div><div class="yp sa"><button class="kap" onclick="YY.kapatSor()">✕ Kapat</button></div>
+      <div class="ysn"><h2>Maç bitti</h2><div class="yso"><span>${esc(e.ad)}</span>${logo(e,38)}<b>${m.evGol||0} - ${m.depGol||0}</b>${logo(d,38)}<span>${esc(d.ad)}</span></div>
+      ${n ? `<button class="sr" onclick="canliAc('${n.id}')"><b>▶ Sıradaki maça geç</b><small>${esc(ad)}</small></button>` : '<p>Oynanacak maç kalmadı.</p>'}
+      <div class="ysd">${n ? '<button onclick="YY.macSec()">📋 Başka maç</button>' : ''}<button onclick="kartAc(canliId)">🖼 Sonuç kartı</button><button onclick="macBitir()">⭐ Maçın oyuncusu</button></div></div>`;
+  },
+  macSec(){ sheet(`<div class="sh"><h2>Hangi maça geçilsin?</h2><button class="x" onclick="sheetKapat()">✕</button></div><div class="ysl">${this.siradaki().slice(0, 30).map(x=>`<button onclick="canliAc('${x.id}')"><b>${esc(mTk(x,'ev').ad)} - ${esc(mTk(x,'dep').ad)}</b><small>${esc([turEtiket(x), x.tarih && tarihYaz(x.tarih), x.saat].filter(Boolean).join(', '))}</small></button>`).join('')}</div>`, true); },
+  /* Tam ekran: bütün düğmeler gizlenir, görüntünün tamamı görünür. Ekrana dokununca geri gelir. */
+  temiz(v){ $('#canli').classList.toggle('tmz', v); if(v){ if(!document.fullscreenElement) this.yanKilit(); toast('Düğmeler için ekrana dokunun'); } setTimeout(()=>this.yer(), 60); },
   olaylar(){
     const m = S.T.maclar[canliId]; if(!m) return;
     const ol = m.olaylar.map((o, i)=>({o, i})).filter(x=>x.o.t==='g' || KART[x.o.t]).reverse().map(({o, i})=>{ const p = oyuncu(o.tk, o.p); return `<div class="olay"><span>${KART[o.t] || '⚽'}</span><span style="flex:1">${o.dk ? o.dk + "' " : ''}<b>${esc(p ? oyuncuAd(p) : 'Belirtilmemiş')}</b> <span class="mut">${esc(takim(o.tk).ad)}</span></span><button class="btn" style="min-height:40px" onclick="sheetKapat();olaySil(${i})">🗑 Sil</button></div>`; }).join('');
@@ -5721,6 +5741,7 @@ const YY = {
     clearInterval(this.t); if(this.peer){ this.ekran.forEach((x, c)=>{ try{ c.send({t:'son'}); }catch(e){} }); const p = this.peer; setTimeout(()=>p.destroy(), 300); }
     if(this.akis) this.yanBirak(); if(sorCev) sorCev(false); Object.assign(this, {akis:null, peer:null, id:null, tid:null, sira:[], mercek:null, z:1, onN:0}); this.ekran.clear(); this.izinli.clear(); this.red.clear(); yUyanik(this, false);
     this.ciz();
+    $('#canli').classList.remove('tmz'); if(vardi) setTimeout(sampiyonKontrol, 900);
     if(vardi && sil && !(S.tid===tid && S.T && S.T.yayin && S.T.yayin.id !== vardi)) Store.set(`t/${tid}/yayin`, null).catch(()=>{});
   },
   bak(){ if(this.id && S.tid===this.tid && S.T && S.T.yayin && S.T.yayin.id !== this.id && this.gordu){ this.gordu = false; this.kapat(false); if(canliId) canliRender(); toast('Yayını başka bir telefon devraldı'); } else if(this.id && S.T && S.T.yayin && S.T.yayin.id === this.id) this.gordu = true; }
@@ -5730,7 +5751,7 @@ const YY = {
   k.addEventListener('pointerdown', e=>{ if(e.target.closest('button')) return; q.set(e.pointerId, [e.clientX, e.clientY]); if(q.size===2){ d0 = ara(); z0 = YY.z; } });
   k.addEventListener('pointermove', e=>{ if(!q.has(e.pointerId)) return; q.set(e.pointerId, [e.clientX, e.clientY]); if(q.size===2 && d0 > 20) YY.zoom(z0*ara()/d0); });
   ['pointerup','pointercancel','pointerleave'].forEach(n=>k.addEventListener(n, e=>q.delete(e.pointerId)));
-  k.addEventListener('gesturestart', e=>e.preventDefault());
+  k.addEventListener('gesturestart', e=>e.preventDefault()); k.addEventListener('click', ()=>{ if($('#canli').classList.contains('tmz')) YY.temiz(false); });
   document.addEventListener('visibilitychange', ()=>{ if(document.hidden || !YY.akis) return; yUyanik(YY, true); const t = YY.akis.getVideoTracks()[0]; if(!t || t.readyState==='ended') YY.yenile(); else { const v = $('#yyKutu video'); if(v) v.play().catch(()=>{}); } });
   addEventListener('resize', ()=>YY.yer()); YY.yer(); new ResizeObserver(()=>{ if(YY.akis) yYer($('#yyKutu video'), k, YY.mercek ? 1 : YY.z, YY.yon()); }).observe(k);
   /* Arayüz çevrilmişken telefonun hangi yana yatırıldığını bul (Android; iPhone izin istediği için bakılmaz) */
@@ -5786,14 +5807,17 @@ const YT = {
   bak(){
     if(!$('#tv').classList.contains('ac')) return;
     const y = this.var() ? S.T.yayin : null;
-    if(y && y.id !== this.id){ this.birak(); clearTimeout(this.bt); this.id = y.id; this.mid = y.m; this.gol = null; this.an = null; this.gec = ''; this.z = 1; this.r = 0; this.den = 0; this.hal = this.hatir() ? 'baglan' : 'sor'; this.gizli = false; if(this.hal==='baglan') this.baglan(); }
+    if(y && y.id !== this.id){ this.birak(); clearTimeout(this.bt); this.id = y.id; this.mid = y.m; this.gol = null; this.an = null; this.gec = ''; this.z = 1; this.r = 0; this.den = 0; this.hal = this.hatir() ? 'baglan' : 'sor'; this.gizli = false; this.sonM = null; if(this.hal==='baglan') this.baglan(); }
+    else if(y && y.m !== this.mid){ clearTimeout(this.bt); this.mid = y.m; this.gol = null; this.an = null; this.gec = ''; this._sk = ''; TK.iptal(); if(window.Sahne) Sahne.durGol(); $('#tvY').querySelectorAll('.sg-gol,.ygol').forEach(x=>x.remove()); }   // telefon aynı yayında sıradaki maça geçti
     else if(!y && this.id){ this.bitti(); }
     this.ciz();
   },
   /* Maç bittiyse sonuç bir süre ekranda kalır, sonra tablolara dönülür */
   bitti(){
-    this.birak(); this.id = null; const m = S.T && S.T.maclar[this.mid];
-    if(m && oynandi(m) && !this.gizli && this.hal==='acik'){ this.hal = 'macsonu'; this.sonT = Date.now(); if(!(this.an && this.an.sonCaldi)) YS.cal('bitis-dudugu'); this.bt = setTimeout(()=>{ this.hal = ''; this.ciz(); if(this.ozetUygun()) this.ozet(); else sampiyonKontrol(); }, m.mvp ? 22500 : 13000); } else this.hal = '';
+    const m = S.T && S.T.maclar[this.mid], acikti = this.hal==='acik' && m && oynandi(m); this.birak(); this.id = null;
+    const son = ()=>{ this.hal = ''; this.ciz(); if(this.ozetUygun()) this.ozet(); else sampiyonKontrol(); };
+    if(acikti){ if(this.sonM !== m.id){ this.sonM = m.id; this.sonT = Date.now(); if(!(this.an && this.an.sonCaldi)) YS.cal('bitis-dudugu'); }
+      const kalan = (m.mvp ? 22500 : 13000) - (Date.now() - this.sonT); if(kalan > 500 && !this.gizli){ this.hal = 'macsonu'; this.bt = setTimeout(son, kalan); } else if(!this.gizli) this.bt = setTimeout(son, 50); else this.hal = ''; } else this.hal = '';
     if($('#tv').classList.contains('ac')) tvRender();
   },
   basla(){ YS.hazirla(); this.hatir(true); this.den = 0; this.hal = 'baglan'; this.baglan(); this.ciz(); },
@@ -5857,15 +5881,17 @@ const YT = {
       if(basladi && !onc.basladi && gec < 2500){ YS.cal('baslama-dudugu'); A.bsl = n; }
       if(A.bitik && !onc.bitik && basladi){ const s = k.devre >= mx; YS.cal(s ? 'bitis-dudugu' : 'devre-dudugu'); A.sonCaldi = s; }
     }
-    const golde = !!window.Sahne && Sahne.golVar(), son = ac && basladi && kal > 0 && kal <= 10000, sh = this.hal==='macsonu' ? '' : sure && m.krono && !bekler ? son ? String(Math.ceil(kal/1000)) : kronoMetin(m).replace(' ⏸', '') : '';
+    /* Maç bitti: telefon yayını açık tutsa da sonuç ekranı gelir, sıradaki maç seçilene kadar kalır */
+    const bitm = this.hal==='macsonu' || (this.hal==='acik' && oynandi(m)); if(bitm && this.sonM !== m.id){ this.sonM = m.id; this.sonT = Date.now(); TK.iptal(); if(onc && !onc.sonCaldi) YS.cal('bitis-dudugu'); } else if(!bitm && this.sonM === m.id) this.sonM = null;
+    const golde = !!window.Sahne && Sahne.golVar(), son = ac && basladi && kal > 0 && kal <= 10000, sh = bitm ? '' : sure && m.krono && !bekler ? son ? String(Math.ceil(kal/1000)) : kronoMetin(m).replace(' ⏸', '') : '';
     su.classList.toggle('son', son); if(su.textContent !== sh) su.textContent = sh;
     const yz = !ac ? '' : bekler ? k.bas - n > 3000 ? '' : String(Math.ceil((k.bas - n)/1000)) : A.bsl && n - A.bsl < 1100 ? 'Başla!' : '';
     sy.hidden = !yz; if(sy.dataset.y !== yz){ sy.dataset.y = yz; sy.classList.toggle('bs', yz==='Başla!'); sy.innerHTML = yz ? `<b>${yz}</b>` : ''; if(yz && yz!=='Başla!') YS.cal('sayim'); }
     const ilk = !gec && !k.bas && k.devre===1 && !(+m.evGol) && !(+m.depGol) && !m.olaylar.length, ara = !k.bas && k.devre <= mx && mx > 1 && ((k.devre > 1 && !gec) || (k.devre < mx && A.bitik));
-    let md = this.hal==='macsonu' ? m.mvp && Date.now() - this.sonT > 10500 ? 'mvp' : 'bit' : ac && !golde ? ilk ? 'ilk' : ara ? 'ara' : '' : ''; if(!md) this.gec = ''; else if(this.gec===md) md = ''; if(!window.Sahne) md = '';
+    let md = bitm ? m.mvp && Date.now() - this.sonT > 10500 ? 'mvp' : 'bit' : ac && !golde ? ilk ? 'ilk' : ara ? 'ara' : '' : ''; if(!md) this.gec = ''; else if(this.gec===md) md = ''; if(!window.Sahne) md = '';
     if(TK.oynuyor && (md || yz)) TK.iptal(); this.sahne(md, m, e, d); const ym = q.querySelector('.ym').dataset.m || '';
     q.querySelector('.ys').hidden = !!ym; su.hidden = !sh || !!ym;
-    YS.muzik(ym ? (ym==='bit' || ym==='mvp' ? .2 : .3) : this.hal==='acik' ? 0 : null); YS.tribun(this.hal==='acik' && !ym && !golde);
+    YS.muzik(md || ym ? (ym==='bit' || ym==='mvp' ? .3 : .42) : this.hal==='acik' ? 0 : null); YS.tribun(this.hal==='acik' && !ym && !golde);
   },
   veri(m, e, d){
     const sr = this.sira_(), ms = macListe().filter(x=>oynandi(x) && x.id !== m.id), adx = o => { const p = o.p && oyuncu(o.tk, o.p); return p ? oyuncuAd(p) : 'Belirtilmemiş'; };
@@ -5902,7 +5928,7 @@ const YT = {
   ozet(){ if(!this.bugunku().length){ toast('Bugün biten maç yok'); return; } sahneHazir().then(()=>{ if(!$('#tv').classList.contains('ac')) return; clearTimeout(this.bt); this.oz = {i:-1}; this.hal = ''; this.gizli = false; const k = $('#tvY'); k.hidden = false; k.innerHTML = this.kalip(); this._sk = ''; k.dataset.a = '1'; this.temaYaz(); k.querySelectorAll('.ys,.ysure,.yrz,.yo').forEach(x=>{ x.hidden = true; }); const st = k.querySelector('.ss'); st.textContent = YS.acik ? '🔊 Ses açık' : '🔇 Ses kapalı'; this.ozIleri(); }).catch(()=>toast('Özet açılamadı')); },
   ozIleri(){
     const o = this.oz; if(!o) return; clearTimeout(o.t); const l = this.ozetVeri(); if(!l.length){ this.ozBit(); return; } o.i = (o.i + 1) % l.length; const [ad, v] = l[o.i], k = $('#tvY'), sb = k.querySelector('.sb'), ym = k.querySelector('.ym');
-    YS.cal('gecis'); YS.muzik(.25); Sahne.gecis(k, (Sahne.TEMA[this.tema] || {}).gc || '#13693f', logo({logo:S.T.ayar.logo || '🏆', logoImg:S.T.ayar.logoImg}, Math.round(innerHeight*.26)), ()=>{ if(this.oz !== o) return; sb.hidden = ym.hidden = false; Sahne.stat.ac(sb, this.tema, '#13693f', '#13693f'); ym.className = 'ym oz ' + ad; ym.dataset.m = 'oz'; ym.innerHTML = Sahne[ad](v, skorAd(), S.T.ayar.ad); });
+    YS.cal('gecis'); YS.muzik(.32); Sahne.gecis(k, (Sahne.TEMA[this.tema] || {}).gc || '#13693f', logo({logo:S.T.ayar.logo || '🏆', logoImg:S.T.ayar.logoImg}, Math.round(innerHeight*.26)), ()=>{ if(this.oz !== o) return; sb.hidden = ym.hidden = false; Sahne.stat.ac(sb, this.tema, '#13693f', '#13693f'); ym.className = 'ym oz ' + ad; ym.dataset.m = 'oz'; ym.innerHTML = Sahne[ad](v, skorAd(), S.T.ayar.ad); });
     o.t = setTimeout(()=>this.ozIleri(), 11000);
   },
   ozBit(){ if(!this.oz) return; clearTimeout(this.oz.t); this.oz = null; this.ciz(); },
@@ -5931,7 +5957,7 @@ function sampiyonKontrol(){
   try{ es = localStorage.getItem(key); }catch(e){}
   if(!sp){ if(es){ try{ localStorage.removeItem(key); }catch(e){} } return; }
   if(es === sp) return;
-  if(!$('#tvY').hidden) return;   // maç yayını kapanınca yeniden bakılır
+  if(!$('#tvY').hidden || YY.akis) return;   // maç yayını kapanınca yeniden bakılır
   if((typeof KT!=='undefined' && KT.acik) || S.view==='wizard' || document.querySelector('#canli.ac')) return;
   try{ localStorage.setItem(key, sp); }catch(e){}
   setTimeout(kutlamaAc, 700);
