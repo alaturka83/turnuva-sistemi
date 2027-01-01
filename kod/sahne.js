@@ -120,6 +120,11 @@ const Sahne = (() => {
     const t = (x, yon) => `<div class="sg-t ${yon}" style="--r:${esc(x.t.renk)};--ra:${yaz(x.t.renk, .93)};--rb:${yaz(x.t.renk, .3)}"><div class="sg-zm"></div><div class="sg-lg"><em></em>${logo(x.t, vh(37))}</div><h2>${esc(x.t.ad)}</h2><div class="sg-al">${x.sira ? `<span>${x.sira}</span>` : ''}${form(x.form)}</div><div class="sg-oy">${oyHtml(x)}</div>${x.kadro.length ? `<ul>${x.kadro.map((o, i) => `<li style="--i:${i}">${o.no ? `<b>${esc(o.no)}</b>` : ''}${esc(o.ad)}</li>`).join('')}</ul>` : ''}</div>`;
     return `${t(d.ev, 'sol')}${t(d.dep, 'sag')}<div class="sg-bas">${d.logo}<div><b>${esc(d.ad)}</b><span>${esc(d.tur)}</span></div></div><div class="sg-vs"><b>VS</b></div><div class="sg-alt"><span>Maç birazdan başlıyor</span></div>`;
   }
+  /* Maç öncesi karşılaştırma: ortada sayılar, yanlarda son maçlar ve golcüler */
+  function kar(v){
+    const d = v.kar, yan = (x, y) => `<div class="sg-ky ${y}" style="--r:${esc(x.t.renk)}"><div class="sg-kb">${logo(x.t, vh(15))}<h2>${esc(x.t.ad)}</h2></div><h3>Son maçları</h3>${x.son.length ? x.son.map((s, i) => `<p style="--i:${i}"><i class="${s.s}">${s.s.toUpperCase()}</i>${logo(s.r, vh(4))}<span>${esc(s.r.ad)}</span>${d.kz ? '' : `<b>${s.a}-${s.b}</b>`}</p>`).join('') : '<p class="yk">Henüz maç oynamadı</p>'}${d.kz ? '' : `<h3>Golcüleri</h3>`.replace('Golcüleri', d.sa === 'Gol' ? 'Golcüleri' : 'En skorerleri') + (x.gol.length ? x.gol.map((g, i) => `<p style="--i:${i+3}"><span>${esc(g.ad)}</span><b>${g.n}</b></p>`).join('') : '<p class="yk">Henüz yok</p>')}</div>`;
+    return `<div class="sg-ku">${plaka('Karşılaştırma', esc(v.tur))}</div>${yan(d.ev, 's')}<div class="sg-ko">${d.st.map(([ad, a, b, y], i) => { const s = y === 0 ? (+a||99) < (+b||99) ? 1 : (+b||99) < (+a||99) ? -1 : 0 : y === 2 ? 0 : Math.sign(a - b)*y; return `<p style="--i:${i}"><b class="${s > 0 ? 'on' : ''}">${a}</b><span>${esc(ad)}</span><b class="${s < 0 ? 'on' : ''}">${b}</b></p>`; }).join('')}<div>${d.ar.length ? `Aralarındaki maçlar: ${d.kz ? d.ar.map(x => x[0] > x[1] ? esc(d.ev.t.ad) : x[1] > x[0] ? esc(d.dep.t.ad) : 'berabere').join(', ') : d.ar.map(x => `<b>${x[0]}-${x[1]}</b>`).join(' ')}` : 'İlk kez karşılaşıyorlar'}</div></div>${yan(d.dep, 'd')}`;
+  }
   function skorSerit(d){ return `<div class="sg-sk"><div style="--r:${esc(d.ev.t.renk)}"><span>${esc(d.ev.t.ad)}</span>${logo(d.ev.t, vh(13))}</div><b>${d.g[0]}<i>-</i>${d.g[1]}</b><div style="--r:${esc(d.dep.t.renk)}">${logo(d.dep.t, vh(13))}<span>${esc(d.dep.t.ad)}</span></div></div>`; }
   /* Her oyuncu bir kez yazılır: ad, gol sayısı, dakikalar (aynı dakikadakiler ×n) */
   const grup = l => { const m = new Map(); l.forEach(o => { const x = m.get(o.ad) || {ad:o.ad, n:0, dk:new Map()}; x.n++; if(o.dk) x.dk.set(o.dk, (x.dk.get(o.dk) || 0) + 1); m.set(o.ad, x); }); return [...m.values()].sort((a, b) => b.n - a.n); };
@@ -155,6 +160,6 @@ const Sahne = (() => {
     if(d.futbol && !sakin){ durdur.push(golSim(s.querySelector('.sg-sm'), d.t.renk, d.t.renk, patla)); z(1250, patla); } else z(150, patla);
     z(5300 + uz, () => s.classList.add('git')); z(5800 + uz, () => { s.remove(); if(golBit) golBit(true); bitince && bitince(); });
   }
-  return {stat, TEMA, oyYaz, ilk, ara, son, mvp, ozSonuc, ozGolcu, ozTablo, ozSira, gol, gecis, konfeti, durGol:() => golBit && golBit(true), golVar:() => !!golBit, ton};
+  return {stat, TEMA, oyYaz, ilk, kar, ara, son, mvp, ozSonuc, ozGolcu, ozTablo, ozSira, gol, gecis, konfeti, durGol:() => golBit && golBit(true), golVar:() => !!golBit, ton};
 })();
 window.Sahne = Sahne;
