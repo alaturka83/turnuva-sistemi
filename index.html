@@ -1662,8 +1662,9 @@ body:has(#tv.ac) #bgmBtn,body:has(#kuraT.ac) #bgmBtn{display:none}
 .kzb.ber span{background:transparent;color:var(--mut)}
 .kzb.on{border-color:var(--pri2);background:#eef8f2;box-shadow:0 0 0 3px rgba(31,138,85,.15)}
 .kzb.on span{background:var(--pri2);color:#fff}
-.mchips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:8px}
-.mchips button{height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line,#e3e8e5);background:#fff;font:inherit;font-size:13px;font-weight:700;color:inherit;cursor:pointer}
+.mana{display:grid;gap:8px;margin-bottom:8px}.mana.iki{grid-template-columns:1fr 1fr}.mana button{min-height:50px;padding:6px 8px;border-radius:13px;border:1px solid var(--line,#e3e8e5);background:#fff;font-size:15px;font-weight:700;line-height:1.15}.mana .cn{background:var(--acc);border-color:transparent;color:#14231c;font-size:17px}
+.mchips{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);margin-bottom:8px;background:#fff;border:1px solid var(--line,#e3e8e5);border-radius:13px;overflow:hidden}
+.mchips button{min-height:62px;padding:8px 2px;background:none;font-size:13px;font-weight:700;color:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}.mchips button+button{border-left:1px solid var(--line,#e3e8e5)}.mchips i{font-style:normal;font-size:20px;line-height:1}
 .mchips button.on{background:var(--pri2);border-color:var(--pri2);color:#fff}
 .mchips button.r{color:#c0392b}
 .mac .skor.kzs{font-size:.92em;letter-spacing:.5px}
@@ -1697,7 +1698,7 @@ body:has(#tv.ac) #bgmBtn,body:has(#kuraT.ac) #bgmBtn{display:none}
 .ku-p>span{font-size:24px}.ku-p small{display:block;font-size:10px;letter-spacing:1.5px;font-weight:800;opacity:.7}.ku-p b{font-size:14.5px}
 .ku-btn{margin-top:1.4vh;animation:kuGir .6s 2.3s backwards}.ku-btn .btn{height:48px;padding:0 28px;font-size:16px}
 body:has(#kutla.ac) #bgmBtn{display:none}
-.karar.bekl ~ .mchips{display:none}
+.karar.bekl ~ .mchips,.karar.bekl ~ .mana{display:none}
 
 /* v24: sihirbaz kompakt */
 .wz-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
@@ -1900,6 +1901,7 @@ html.tvac{overflow:hidden}html.tvac body{overflow:hidden}
 #canliIc>*{flex:none}#canliIc>.lolay{flex:1 1 0;min-height:calc(44px*var(--b));overflow-y:auto;overscroll-behavior:contain}
 #canli .krono{margin:calc(14px*var(--b)) 0 calc(6px*var(--b))}#canli .krono b{font-size:calc(42px*var(--b))}#canli .lsk{margin:calc(14px*var(--b)) 0}#canli .lsk .s{font-size:calc(76px*var(--b))}#canli .lsk .t{gap:calc(8px*var(--b));font-size:calc(20px*var(--b))}#canli .golb{min-height:calc(86px*var(--b))}
 .yy-ac{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:calc(48px*var(--b));margin-top:10px;border-radius:14px;background:var(--acc);color:#2b2100;font-weight:700;font-size:16.5px}
+#canli{--sk:min(env(safe-area-inset-left),env(safe-area-inset-right))}
 #yyKutu{position:relative;flex:1;min-height:0;overflow:hidden;background:#000;touch-action:none}
 #yyKutu video,#tvY video{position:absolute;left:50%;top:50%;width:100%;height:100%;object-fit:contain;transform:translate(-50%,-50%)}
 /* Yayın ekranı yalnızca yan kullanıma göre çizilir. Telefon dönmüyorsa (ekran kilidi, iPhone) bütün arayüz 90° çevrilir. */
@@ -1908,11 +1910,11 @@ html.yd #canli,html.yd #sheet{inset:auto;left:0;top:0;width:var(--yg);height:var
 html.yd #toast{left:72px;top:50%;bottom:auto;transform:translate(-50%,-50%) rotate(90deg)}html.yd.yt #toast{left:auto;right:72px;transform:translate(50%,-50%) rotate(-90deg)}
 html.yyy #sheet>.pn{left:50%;right:auto;top:50%;bottom:auto;transform:translate(-50%,-50%);width:min(94%,720px);max-height:94%;border-radius:18px;padding-bottom:14px;animation:none}html.yyy .pbtns{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}html.yyy .pbtns button{min-height:50px}
 .yp{position:absolute;display:flex;gap:7px;align-items:center}.yp button{height:44px;min-width:46px;padding:0 12px;border-radius:13px;background:rgba(4,24,18,.78);color:#fff;font-weight:700;font-size:14px;white-space:nowrap;display:flex;align-items:center;justify-content:center;gap:6px}.yp button svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.yp button:disabled{opacity:.38}
-.yp.su{left:calc(8px + env(safe-area-inset-left));top:8px}.yp.sa{right:calc(8px + env(safe-area-inset-right));top:8px}.yp.su2{left:calc(8px + env(safe-area-inset-left));top:59px}.yp.sa2{right:calc(8px + env(safe-area-inset-right));top:59px}.yp .kap{background:var(--live)}
-.yp.sk{left:50%;top:8px;transform:translateX(-50%);gap:0;max-width:calc(100% - 250px);height:44px;border-radius:13px;overflow:hidden;background:rgba(4,24,18,.84);font-family:var(--fd);font-weight:800}.yp.sk>span:not(.lg){font-size:17px;line-height:1;padding:0 9px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border-bottom:4px solid var(--r);height:100%;display:flex;align-items:center;gap:6px;min-width:0}.yp.sk>span small{display:block;font-size:12px;font-weight:600;opacity:.85;margin-top:2px}.yp.sk>span em{font-style:normal;overflow:hidden;text-overflow:ellipsis;min-width:0}.yp.sk>b{flex:none;height:100%;display:grid;place-items:center;padding:0 12px;background:var(--acc);color:#14231c;font-size:26px;text-shadow:none;white-space:nowrap}
+.yp.su{left:calc(12px + var(--sk));top:8px}.yp.sa{right:calc(12px + var(--sk));top:8px}.yp.su2{left:calc(12px + var(--sk));top:59px}.yp.sa2{right:calc(12px + var(--sk));top:59px}.yp .kap{background:var(--live)}
+.yp.sk{left:50%;top:8px;transform:translateX(-50%);gap:0;width:max-content;max-width:calc(100% - 262px);height:44px;border-radius:13px;overflow:hidden;background:rgba(4,24,18,.84);font-family:var(--fd);font-weight:800}.yp.sk>span:not(.lg){font-size:17px;line-height:1;padding:0 9px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border-bottom:4px solid var(--r);height:100%;display:flex;align-items:center;gap:6px;min-width:0}.yp.sk>span small{display:block;font-size:12px;font-weight:600;opacity:.85;margin-top:2px}.yp.sk>span em{font-style:normal;overflow:hidden;text-overflow:ellipsis;min-width:0}.yp.sk>b{flex:none;height:100%;display:grid;place-items:center;padding:0 12px;background:var(--acc);color:#14231c;font-size:26px;text-shadow:none;white-space:nowrap}
 .yp.ds{left:50%;top:58px;transform:translateX(-50%);padding:5px 12px;border-radius:10px;background:rgba(4,24,18,.78);font-size:13px;font-weight:600;white-space:nowrap}.yp.ds::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--acc)}.yp.ds.tm::before{background:#3ddc84}
-.yp.ga,.yp.gb{bottom:calc(8px + env(safe-area-inset-bottom));flex-direction:column;align-items:stretch;width:var(--gw)}.yp.ga{left:calc(8px + env(safe-area-inset-left))}.yp.gb{right:calc(8px + env(safe-area-inset-right))}.yp .golb{height:60px;min-width:0;padding:0 4px;min-height:0!important;margin:0;border-radius:16px;font-size:23px;letter-spacing:.3px;box-shadow:none}.yp .kartb{gap:7px}.yp .kartb button{flex:1;width:auto;min-width:0;height:40px;font-size:18px;background:rgba(4,24,18,.78)}
-.yp.al{left:calc(16px + var(--gw) + env(safe-area-inset-left));right:calc(16px + var(--gw) + env(safe-area-inset-right));bottom:calc(8px + env(safe-area-inset-bottom));height:60px;padding:5px;border-radius:16px;background:rgba(4,24,18,.84);gap:6px}.yp.al button{flex:1 1 auto;height:50px;background:rgba(255,255,255,.13);padding:0 10px;min-width:44px;font-size:16px}.yp.al button:first-child:not(.bit){flex:0 1 54px}.yp.al>b{flex:1 1 auto;font-family:var(--fd);font-size:36px;line-height:1;min-width:92px;text-align:center}.yp.al>b.bitti{color:#ff8a8a}.yp.al .bsl,.yp.al .bit{background:var(--acc);color:#14231c;text-shadow:none}
+.yp.ga,.yp.gb{bottom:calc(8px + env(safe-area-inset-bottom));flex-direction:column;align-items:stretch;width:var(--gw)}.yp.ga{left:calc(12px + var(--sk))}.yp.gb{right:calc(12px + var(--sk))}.yp .golb{height:60px;min-width:0;padding:0 4px;min-height:0!important;margin:0;border-radius:16px;font-size:23px;letter-spacing:.3px;box-shadow:none}.yp .kartb{gap:7px}.yp .kartb button{flex:1;width:auto;min-width:0;height:40px;font-size:18px;background:rgba(4,24,18,.78)}
+.yp.al{left:calc(20px + var(--gw) + var(--sk));right:calc(20px + var(--gw) + var(--sk));bottom:calc(8px + env(safe-area-inset-bottom));height:60px;padding:5px;border-radius:16px;background:rgba(4,24,18,.84);gap:6px}.yp.al button{flex:1 1 auto;height:50px;background:rgba(255,255,255,.13);padding:0 10px;min-width:44px;font-size:16px}.yp.al button:first-child:not(.bit){flex:0 1 54px}.yp.al>b{flex:1 1 auto;font-family:var(--fd);font-size:36px;line-height:1;min-width:92px;text-align:center}.yp.al>b.bitti{color:#ff8a8a}.yp.al .bsl,.yp.al .bit{background:var(--acc);color:#14231c;text-shadow:none}
 @container yyk (max-width:700px){.yp.al .uzn{display:none}.yp.al>b{min-width:76px;font-size:29px}.yp.al{gap:4px}.yp.al button{padding:0 8px;font-size:14px}.yp .golb{font-size:19px}}#canli.yy #canliIc{container:yyk/inline-size;--gw:84px}@container yyk (min-width:701px){#canliIc .yp{--gw:clamp(96px,13cqw,140px)}}.yp .tkb{background:#d11543!important}
 .oys{display:grid;grid-template-columns:1fr 1fr;gap:12px}.oys section{min-width:0}.oys h3{display:flex;align-items:center;gap:7px;margin:0 0 8px;font-family:var(--fd);font-size:19px;line-height:1.05;border-bottom:4px solid var(--r);padding-bottom:6px}.oys section>div{display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:7px}.oys button{display:flex;align-items:center;gap:7px;min-height:48px;padding:5px 9px;border-radius:13px;border:2px solid var(--line);background:#fff;color:#13241b;text-align:left;font-weight:700;font-size:14.5px;line-height:1.1}.oys button small{display:block;font-weight:600;font-size:11.5px;color:var(--mut)}.oys button.oyx{border-color:var(--pri2);background:#dff3e7;box-shadow:inset 0 0 0 1px var(--pri2)}.oys .pav{line-height:1}
 .krt{display:grid;gap:12px}.krt canvas{width:min(100%,330px);height:auto;margin:0 auto;border-radius:14px;display:block;background:#04140f}.krf{display:flex;gap:9px;align-items:center;font-weight:600;min-height:44px}.krf input{width:22px;height:22px}@media(orientation:landscape) and (max-height:560px){.krt{grid-template-columns:auto 1fr;align-items:center}.krt canvas{width:auto;height:58vh}}
@@ -1949,6 +1951,8 @@ html.yyy .krt{grid-template-columns:auto 1fr;align-items:center}html.yyy .krt ca
 @media(prefers-reduced-motion:reduce){#tvY .ygol{animation:none}}
 #tv .tvyy.tvoz{background:var(--acc)!important;color:#2b2100!important}#tv .tvyy{height:34px;padding:0 12px;border-radius:10px;background:var(--live);color:#fff;font-size:13px;font-weight:700}
 @media(max-aspect-ratio:1/1){#tvY .yar{grid-template-columns:1fr;font-size:2vh}#tvY .yar .r{height:4vh}#tvY .yk h3{font-size:3.4vh}#tvY .yk>b{font-size:5vh}#tvY .ysay{font-size:30vh}#tvY .ysay.bs{font-size:11vh}#tvY .ysure.son{top:8.2vh;font-size:4vh}#tvY .ys{width:94vw;height:6vh}#tvY .yt{font-size:2.2vh}#tvY .yg{font-size:4vh}#tvY .ysure{top:8.2vh;font-size:2vh}#tvY .ygol b{font-size:9vh}#tvY .ygol span{font-size:3vh}#tvY .yo{font-size:2.4vh}#tvY .yo b{font-size:14vh}}
+/* Dar satırlı ve taşanı gizlenen yazılarda ğ, ş, p, y kuyrukları kesilmesin */
+.yp.sk>span em,.yp.sk>span small,#tvY .yt span:not(.lg),#tvY .yt small,.pc .pn,#tv .tvtk>span:last-child,#tv .tvt span:not(.lg),#tv .tvoad b,#tv .tvbas h1{padding-block:.14em!important;margin-block:-.14em!important}
 </style>
 </head>
 <body>
@@ -3777,14 +3781,13 @@ function macDetayRender(ilk){
     ${mvp ? `<div class="card row">${oyuncuGorsel(mvp,40)}<div><div class="small mut">⭐ Maçın Oyuncusu</div><b>${esc(oyuncuAd(mvp))}</b> <span class="mut small">· ${esc(takim(m.mvp.tk).ad)}</span></div></div>`:''}
     ${ad && bos ? `<div class="bilgi">Bu eşleşmenin takımları önceki sonuçlara göre belli olacak. Takımlar belli olunca skor girilebilir.</div><div class="acts"><button class="btn" onclick="detayPanel=detayPanel==='tarih'?'':'tarih';macDetayRender()">📅 Tarih/saat</button></div>${panel}` : ''}
     ${ad && !bos ? `${m.durum==='canli' ? `<button class="btn a blk" style="height:52px;font-size:17px;margin-bottom:8px" onclick="canliAc('${m.id}')">🔴 Canlı maça dön</button>` : ''}
+      ${kzMod() || m.durum==='canli' || m.durum==='hukmen' ? '' : oynandi(m) ? `<div class="mana iki"><button onclick="canliAc('${m.id}')">✏️ Golcüleri düzenle</button><button onclick="kartAc('${m.id}')">🖼 Sonuç kartı</button></div>` : `<div class="mana"><button class="cn" onclick="canliAc('${m.id}')">▶ Canlı maçı başlat</button></div>`}
       <div class="mchips">
-        ${m.durum!=='canli' && m.durum!=='hukmen' && !kzMod() ? `<button onclick="canliAc('${m.id}')">${oynandi(m) ? '✏️ Golcüleri düzenle' : '▶ Canlı maç'}</button>` : ''}
-        <button class="${detayPanel==='tarih'?'on':''}" onclick="detayPanel=detayPanel==='tarih'?'':'tarih';macDetayRender()">📅 Tarih</button>
-        <button onclick="ertele()">⏸ Ertele</button>
-        <button class="${detayPanel==='hukmen'?'on':''}" onclick="detayPanel=detayPanel==='hukmen'?'':'hukmen';macDetayRender()">⚖️ Hükmen</button>
-        <button onclick="cikti('foy','pdf',{mid:'${m.id}'})">📝 Föy</button>
-        ${m.durum==='bitti' && !kzMod() ? `<button onclick="kartAc('${m.id}')">🖼 Sonuç kartı</button>` : ''}
-        ${oyn ? `<button class="r" onclick="sonucSifirla()">🗑 Sıfırla</button>`:''}
+        <button class="${detayPanel==='tarih'?'on':''}" onclick="detayPanel=detayPanel==='tarih'?'':'tarih';macDetayRender()"><i>📅</i>Tarih</button>
+        <button onclick="ertele()"><i>⏸</i>Ertele</button>
+        <button class="${detayPanel==='hukmen'?'on':''}" onclick="detayPanel=detayPanel==='hukmen'?'':'hukmen';macDetayRender()"><i>⚖️</i>Hükmen</button>
+        <button onclick="cikti('foy','pdf',{mid:'${m.id}'})"><i>📝</i>Föy</button>
+        ${oyn ? `<button class="r" onclick="sonucSifirla()"><i>🗑</i>Sıfırla</button>`:''}
       </div>${panel}` : ''}`;
   sheet(html, ilk ? null : true);
 }
