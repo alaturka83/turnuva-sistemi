@@ -6148,14 +6148,14 @@ const YT = {
     this.intr.elle = false; return Math.max(0, top - (Date.now() - this.intr.z));
   },
   introVeri(){ const tk = Object.values(S.T.takimlar), l = YLOGO[yLogo()];
-    return {ad:S.T.ayar.ad, okul:(S.kurum && S.kurum.ad) || '', logo:{logo:S.T.ayar.logo || '🏆', logoImg:S.T.ayar.logoImg}, tk, kanal:l ? 'gorseller/yayin/' + l.d : '', kg:l ? l.g : 0, film:this.introU || ''}; },
+    return {ad:S.T.ayar.ad, okul:(S.kurum && S.kurum.ad) || '', okulLogo:S.kurum && S.kurum.logoImg ? kurumLogo : null, logo:{logo:S.T.ayar.logo || '🏆', logoImg:S.T.ayar.logoImg}, tk, kanal:l ? 'gorseller/yayin/' + l.d : '', kg:l ? l.g : 0, film:this.introU || ''}; },
   introBasla(elle){
     this.introBit(true); const q = $('#tvY'), el = Sahne.intro(q, this.introVeri()), x = this.intr = {el, elle:!!elle, z:Date.now()}; el.onclick = ()=>this.introBit(); YS.muzik(0); YS.tribun(false); YS.intro(); x.t = setTimeout(()=>{ if(this.intr===x) this.introBit(); }, Sahne.INTRO_SN*1000);
   },
   /* Film biterken ya da dokunup geçilince: alttaki sahne geçiş şeridiyle gelir, film şeridin arkasında kalkar */
   introBit(hemen){
     const x = this.intr; if(!x) return; this.intr = null; clearTimeout(x.t); YS.introSus(); const sn = (Date.now() - x.z)/1000; setTimeout(()=>x.el.remove(), hemen ? 0 : x.elle ? 420 : 690); if(hemen) return; if(x.elle) x.el.classList.add('git');
-    if(YS.acik){ const a = YS.ma = YS.ma || Object.assign(new Audio('sesler/fon-muzik.mp3'), {loop:true, volume:0}); try{ a.currentTime = 94.13 + Math.min(sn, 9); }catch(e){} }
+    if(YS.acik){ const a = YS.ma = YS.ma || Object.assign(new Audio('sesler/fon-muzik.mp3'), {loop:true, volume:0}); try{ a.currentTime = 91.03 + Math.min(sn, 11); }catch(e){} }
     if(this.oz){ if(this.oz.intro) this.ozBit(); else this.ozIleri(); return; } const m = S.T && S.T.maclar[this.mid]; if(!x.elle && m && !$('#tvY').hidden) this.an_(m, mTk(m,'ev'), mTk(m,'dep'));
   },
   /* Elle oynatma: Görünüm penceresinden ya da yayın yokken tablolardan */

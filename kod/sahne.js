@@ -162,16 +162,21 @@ const Sahne = (() => {
     if(d.futbol && !sakin){ durdur.push(golSim(s.querySelector('.sg-sm'), d.t.renk, d.t.renk, patla)); z(1250, patla); } else z(150, patla);
     z(5300 + uz, () => s.classList.add('git')); z(5800 + uz, () => { s.remove(); if(golBit) golBit(true); bitince && bitince(); });
   }
-  /* ---------- İntro: stat uçuşu üstünde okul adı, takımlar tek tek yerini alır, 5. saniyede lig logosu iner ---------- */
-  const INTRO_SN = 8.1;
+  /* ---------- İntro (10 sn): çivi çakılır, okul adı ve logosu, takım logoları, top çivilerden sekip gol olur, lig logosu iner ----------
+     Görüntü gorseller/intro.mp4 (Blender ile çizildi, okul adı filmin içinde). Logolar ve lig adı canlı veriden gelir.
+     Kesmeler: 1.4 okul, 4.2 takımlar, 7.0 top, 8.1 gol ve lig. Film her ekranda 16:9 durur. */
+  const INTRO_SN = 10, FILM_OKUL = 'YUNUS EMRE ILKOKULU';
   function intro(kok, d){
-    const n = Math.min(d.tk.length, 24), sr = n <= 5 ? 1 : n <= 12 ? 2 : 3, st = Math.ceil(n/sr), ar = n > 1 ? Math.min(.28, 1.5/(n - 1)) : 0, e = el('sg-in'), en = innerWidth/vh(100), gn = Math.min(sr === 1 ? 34 : 30, 94*en/st), b = Math.min([0, 30, 22, 14][sr], gn*.72), ok = String(d.okul || '').toLocaleUpperCase('tr');
-    const yer = i => { const r = Math.floor(i/st), m = r < sr - 1 ? st : n - st*(sr - 1); return `--x:${((i%st - (m - 1)/2)*gn).toFixed(1)};--y:${((r - (sr - 1)/2)*(b + 15)).toFixed(1)}`; };
-    e.innerHTML = `${d.film ? '<video muted playsinline preload="auto"></video>' : '<div class="in-z"></div>'}<div class="in-k"></div>${ok ? `<div class="in-ok"><b style="--n:${Math.max(12, Math.min(ok.length, 24))}">${esc(ok)}</b></div>` : ''}<div class="in-tk" style="--g:${gn.toFixed(1)}">${d.tk.slice(0, n).map((t, i) => `<div style="--r:${esc(t.renk)};--t:${(1.95 + i*ar).toFixed(2)}s;${yer(i)}">${logo(t, vh(b))}<b>${esc(t.ad)}</b></div>`).join('')}</div><div class="in-fl"></div><div class="in-hl"></div><div class="in-lo">${logo(d.logo, vh(48))}</div><div class="in-ad"><b style="--n:${Math.max(8, d.ad.length)}">${esc(d.ad)}</b></div>${d.kanal ? `<img class="in-kn" src="${d.kanal}" alt="" style="--lg:${d.kg}" onerror="this.remove()">` : ''}`;
-    kok.append(e); const v = e.querySelector('video'); if(v){ v.src = d.film; v.onerror = () => { const z = el('in-z'); v.replaceWith(z); }; v.play().catch(() => {}); } return e;
+    const px = v => Math.round(Math.min(innerHeight, innerWidth*.5625)*v/100), n = Math.min(d.tk.length, 24), sr = n <= 5 ? 1 : n <= 12 ? 2 : 3, st = Math.ceil(n/sr), ar = n > 1 ? Math.min(.2, 1.05/(n - 1)) : 0, gn = Math.min([0, 36, 32, 25][sr], 164/st), b = Math.min([0, 33, 28, 21][sr], gn*.9), e = el('sg-in');
+    const ok = String(d.okul || '').toLocaleUpperCase('tr').replace(/\s+/g, ' ').trim(), film = d.film && (!ok || ok.replace(/İ/g, 'I').includes(FILM_OKUL)), yer = i => { const r = Math.floor(i/st), m = r < sr - 1 ? st : n - st*(sr - 1); return `--x:${((i%st - (m - 1)/2)*gn).toFixed(1)};--y:${((r - (sr - 1)/2)*(b + 3.5)).toFixed(1)}`; };
+    const ad = (k, t, en) => `<div class="in-yz ${k}"><b style="--n:${Math.max(en, t.length)}" data-t="${esc(t)}">${esc(t)}</b></div>`;
+    e.innerHTML = `<div class="in-f">${d.film ? '<video muted playsinline preload="auto"></video>' : '<div class="in-z"></div>'}${film ? '' : `<div class="in-od">${ok ? ad('in-ok', ok, 14) : ''}</div>`}<div class="in-kr"></div>${d.okulLogo ? `<div class="in-ol"><span class="in-md">${d.okulLogo(px(21))}</span></div>` : ''}
+      <div class="in-tk">${d.tk.slice(0, n).map((t, i) => `<span class="in-md" style="width:${px(b)}px;height:${px(b)}px;--t:${(4.4 + i*ar).toFixed(2)}s;${yer(i)}">${logo(t, px(b*.7))}<i></i></span>`).join('')}</div>
+      <div class="in-fl"></div><div class="in-is"></div><div class="in-hl"></div><div class="in-lo">${logo(d.logo, px(44))}</div>${ad('in-ad', d.ad, 12)}<div class="in-br u"></div><div class="in-br a"></div>${d.kanal ? `<img class="in-kn" src="${d.kanal}" alt="" style="--lg:${d.kg}" onerror="this.remove()">` : ''}</div>`;
+    kok.append(e); const v = e.querySelector('video'); if(v){ v.src = d.film; v.onerror = () => v.replaceWith(el('in-z')); v.play().catch(() => {}); } return e;
   }
-  /* Okul adının yazı tipi önceden iner, intro başlayınca hazır olur */
-  if(document.fonts) document.fonts.load('800 40px "Cinzel Intro"', 'YUNUSİŞĞ').catch(() => {});
+  /* Başlık yazı tipi önceden iner, intro başlayınca hazır olur */
+  if(document.fonts) document.fonts.load('400 40px "Baslik"', 'ÇİVİ').catch(() => {});
   return {intro, INTRO_SN, sakin, stat, TEMA, oyYaz, ilk, kar, ara, son, mvp, ozSonuc, ozGolcu, ozTablo, ozSira, gol, gecis, konfeti, durGol:() => golBit && golBit(true), golVar:() => !!golBit, ton};
 })();
 window.Sahne = Sahne;

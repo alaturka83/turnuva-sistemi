@@ -9,3 +9,4 @@ Kayıtlar kırpıldı, karıştırıldı ve ses düzeyleri eşitlendi.
 fon-muzik.mp3 ve kura-muzik.mp3 projede önceden bulunan dosyalardır.
 
 İntro sesi: fon-muzik.mp3 kesiti, yukarıdaki tribün ve çarpma kayıtları.
+Başlık yazı tipi: Archivo Black, SIL Open Font License 1.1.
