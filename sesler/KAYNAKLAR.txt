@@ -1,0 +1,9 @@
+Ses kaynakları
+
+Tribün, gol ve "ooo" sesleri: Freesound kayıtları, CC0 (kamu malı). Kaynak paketi: github.com/joepio/godot-crowd-sound
+  - "Sound Of Sankt Pauli" Millerntor Stadı tribün kayıtları, itmightgetloud (freesound 829453, 829455, 829456)
+  - "Soccer stadium Oehh", Sandermotions (freesound 494362)
+Hakem düdüğü ve topa vuruş: GameplayFootball, Apache-2.0. github.com/vi3itor/GameplayFootball
+Geçiş ve çarpma efektleri: SFX Kit by Wyzowl, CC0. npm @fastmotion/sfx
+Kayıtlar kırpıldı, karıştırıldı ve ses düzeyleri eşitlendi.
+fon-muzik.mp3 ve kura-muzik.mp3 projede önceden bulunan dosyalardır.
