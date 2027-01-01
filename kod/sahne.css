@@ -123,4 +123,4 @@
 @media(max-aspect-ratio:1/1){#tvY .ym.kar{grid-template-columns:1fr 1fr;grid-template-rows:auto auto minmax(0,1fr)}.sg-ko{grid-column:1/-1;grid-row:2}}
 
 /* köşe logosu: skor tabelasının yanında boş kalan sol üst köşe; gündüz görünümünde tabela solda olduğu için sol alt */
-#tvY .ylg{position:absolute;z-index:1;left:calc(2.4*var(--u));top:calc(2.6*var(--u));width:min(calc(24*var(--u)),11.4vw);height:auto;filter:drop-shadow(0 2px 6px rgba(0,0,0,.45))}#tvY .ylg[hidden]{display:none}#tvY.t-gunduz .ylg{top:auto;bottom:calc(3*var(--u))}@media(max-aspect-ratio:1/1){#tvY .ylg{top:13vh;width:26vw}#tvY.t-gunduz .ylg{top:auto;bottom:9vh}}
+#tvY .ylg{position:absolute;z-index:1;left:calc(2.4*var(--u));top:calc(2.6*var(--u));width:min(calc(var(--lg,24)*var(--u)),11.4vw);height:auto;filter:drop-shadow(0 2px 6px rgba(0,0,0,.45))}#tvY .ylg[hidden]{display:none}#tvY.t-gunduz .ylg{top:auto;bottom:calc(3*var(--u))}@media(max-aspect-ratio:1/1){#tvY .ylg{top:13vh;width:26vw}#tvY.t-gunduz .ylg{top:auto;bottom:9vh}}
