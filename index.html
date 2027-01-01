@@ -1887,6 +1887,40 @@ body:has(#poster.ac) #bgmBtn{display:none}
 .uyari.pstu{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .uyari.pstu span{flex:1;min-width:180px}
 @media(max-width:600px){.btn.pstgz{display:none}}
+/* ===== MAÇ YAYINI (telefondan tahtaya) ===== */
+#yyKutu[hidden],#yyKutu [hidden],#tvY[hidden],#tvY [hidden],#yyNas[hidden]{display:none!important}
+#canliIc{display:flex;flex-direction:column;flex:1 0 auto;min-width:0}
+.yy-ac{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:48px;margin-top:10px;border-radius:14px;background:var(--acc);color:#2b2100;font-weight:700;font-size:16.5px}
+#yyKutu{position:sticky;top:0;z-index:2;flex:none;height:min(36vh,300px);margin-bottom:10px;border-radius:16px;overflow:hidden;background:#000;touch-action:none}
+#yyKutu video{width:100%;height:100%;object-fit:contain;display:block}
+#yyKutu .yd{position:absolute;left:8px;top:8px;display:flex;align-items:center;gap:7px;max-width:calc(100% - 128px);padding:6px 11px;border-radius:10px;background:rgba(6,35,26,.82);font-size:13.5px;font-weight:600;line-height:1.25}
+#yyKutu .yd::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:var(--acc)}#yyKutu .yd.tm::before{background:#3ddc84}
+#yyKutu .yk{position:absolute;right:8px;top:8px;height:38px;padding:0 12px;border-radius:10px;background:var(--live);color:#fff;font-weight:700;font-size:13.5px}
+#yyKutu .yz{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);display:flex;align-items:center;border-radius:12px;background:rgba(6,35,26,.82)}
+#yyKutu .yz button{width:46px;height:42px;color:#fff;font-size:22px;font-weight:700}#yyKutu .yz button:disabled{opacity:.35}#yyKutu .yz span{min-width:48px;text-align:center;font-weight:700;font-size:14px}
+#yyKutu .yi{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:12px;text-align:center;background:rgba(6,35,26,.94);z-index:3}
+#yyKutu .yi p{margin:0;font-size:16px}#yyKutu .yi p b{display:block;font-family:var(--fd);font-size:54px;line-height:1;color:var(--acc)}
+#yyKutu .yi div{display:flex;gap:10px;width:100%;max-width:360px}#yyKutu .yi button{flex:1;height:50px;border-radius:13px;font-weight:700;font-size:16px;color:#fff;background:rgba(255,255,255,.16)}#yyKutu .yi .e{background:var(--acc);color:#2b2100}
+.yy-nas{margin:0 0 12px;padding:10px 14px 10px 32px;border-radius:14px;background:rgba(255,255,255,.09);font-size:14.5px;line-height:1.5}
+@media(orientation:landscape) and (max-height:560px){
+  #canli.yy{flex-direction:row;gap:12px;overflow:hidden}#canli.yy #yyKutu{position:relative;flex:1.25;height:100%;margin:0}#canli.yy #canliIc{flex:1;overflow-y:auto}
+  #canli.yy .golb{min-height:58px;font-size:20px}#canli.yy .lsk .s{font-size:52px}#canli.yy .krono{margin:6px 0 2px}#canli.yy .krono b{font-size:34px}}
+#tvY{position:fixed;inset:0;z-index:71;background:#03150f;color:#fff;overflow:hidden}
+#tvY video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#tvY .ys{z-index:3;position:absolute;left:50%;top:2.2vh;transform:translateX(-50%);display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);width:min(76vw,1300px);height:8.6vh;font-family:var(--fd);font-weight:800;filter:drop-shadow(0 .5vh 1.2vh rgba(0,0,0,.5))}
+#tvY .yt{display:flex;align-items:center;gap:1vw;min-width:0;padding:0 1.4vw;background:var(--pri);border-bottom:.9vh solid var(--r);font-size:4.2vh}
+#tvY .yt.e{justify-content:flex-end;border-radius:1.2vh 0 0 1.2vh}#tvY .yt.d{border-radius:0 1.2vh 1.2vh 0}#tvY .yt span:not(.lg){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#tvY .yg{display:grid;place-items:center;padding:0 2vw;background:var(--acc);color:#13241b;font-size:6.6vh;line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums}
+#tvY .ysure{z-index:3;position:absolute;left:50%;top:11.4vh;transform:translateX(-50%);padding:.5vh 1.6vw;border-radius:0 0 1.2vh 1.2vh;background:rgba(3,21,15,.88);font-weight:700;font-size:2.8vh;white-space:nowrap;font-variant-numeric:tabular-nums}
+#tvY .yb{position:absolute;right:1.6vw;bottom:2vh;display:flex;gap:10px;z-index:4}#tvY .yb button,#tvY .yo button{min-height:48px;padding:0 20px;border-radius:13px;background:rgba(3,21,15,.72);color:#fff;font-weight:700;font-size:max(16px,2vh)}
+#tvY .yo{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.4vh;padding:16vh 6vw 10vh;text-align:center;background:rgba(3,21,15,.9);font-size:3.4vh;line-height:1.35;z-index:2}
+#tvY .yo b{font-family:var(--fd);font-size:20vh;line-height:.9;color:var(--acc)}#tvY .yo h2{font-size:5.4vh;margin:0}#tvY .yo p{margin:0;max-width:32em}#tvY .yo small{font-size:2.4vh;opacity:.75}#tvY .yo button.ana{background:var(--acc);color:#2b2100;min-height:9vh;padding:0 4vw;font-size:3.4vh}
+#tvY .ygol{position:absolute;left:0;right:0;bottom:12vh;padding:2vh 4vw;text-align:center;background:var(--r);font-family:var(--fd);font-weight:800;z-index:3;text-shadow:0 .3vh .8vh rgba(0,0,0,.45);animation:yygol 4.6s both}
+#tvY .ygol b{display:block;font-size:15vh;line-height:.95}#tvY .ygol span{font-size:5vh}
+@keyframes yygol{0%{transform:translateX(-100%)}9%,88%{transform:none}100%{transform:translateX(100%)}}
+@media(prefers-reduced-motion:reduce){#tvY .ygol{animation:none}}
+#tv .tvyy{height:34px;padding:0 12px;border-radius:10px;background:var(--live);color:#fff;font-size:13px;font-weight:700}
+@media(max-aspect-ratio:1/1){#tvY .ys{width:94vw;height:6vh}#tvY .yt{font-size:2.2vh}#tvY .yg{font-size:4vh}#tvY .ysure{top:8.2vh;font-size:2vh}#tvY .ygol b{font-size:9vh}#tvY .ygol span{font-size:3vh}#tvY .yo{font-size:2.4vh}#tvY .yo b{font-size:14vh}}
 </style>
 </head>
 <body>
@@ -1894,8 +1928,9 @@ body:has(#poster.ac) #bgmBtn{display:none}
 <nav id="nav"></nav>
 <main id="main" class="wrap"></main>
 <div id="sheet"><div class="bd" onclick="sheetKapat()"></div><div class="pn"></div></div>
-<div id="canli"></div>
+<div id="canli"><div id="yyKutu" hidden></div><div id="canliIc"></div></div>
 <div id="tv"></div>
+<div id="tvY" hidden></div>
 <div id="kura"></div>
 <div id="toast"></div>
 <div id="yukleniyor"><div><span class="spin"></span><b>Hazırlanıyor…</b></div></div>
@@ -2722,6 +2757,7 @@ function yenile(){
   if(canliId) canliRender();
   if(detayId && $('#sheet').classList.contains('ac')) macDetayRender();
   if($('#tv').classList.contains('ac')) tvRender();
+  YY.bak(); YT.bak();
   kuraKontrol();
   try{ sampiyonKontrol(); }catch(e){}
   if(yonetici() && S.T && usulOf(S.T)!=='lig' && !ilerletIsl){
@@ -3809,7 +3845,8 @@ function canliAc(mid){
   $('#canli').classList.add('ac'); document.body.style.overflow = 'hidden';
   canliRender(); clearInterval(krTick); krTick = setInterval(krYaz, 500);
 }
-function canliKapat(){ canliId = null; clearInterval(krTick); $('#canli').classList.remove('ac'); document.body.style.overflow = ''; }
+function canliGeri(){ if(YY.akis && !confirm('Maç ekranından çıkınca tahtadaki görüntü de kapanır. Çıkılsın mı?')) return; canliKapat(); }
+function canliKapat(){ YY.kapat(); canliId = null; clearInterval(krTick); $('#canli').classList.remove('ac'); document.body.style.overflow = ''; }
 /* Süre maç kaydında durur (sunucu saatiyle): bütün cihazlar, TV ve izleyici aynı süreyi görür */
 function kr(mid){
   const m = S.T && S.T.maclar[mid];
@@ -3839,8 +3876,9 @@ function canliRender(){
   const ol = m.olaylar.map((o,i)=>({o,i})).filter(x=>x.o.t==='g' || KART[x.o.t]).reverse().map(({o,i})=>{ const p = oyuncu(o.tk,o.p), dep = o.tk===m.dep;
     return `<div class="olay ${dep?'dep':''}"><span>${KART[o.t] || '⚽'}</span><span>${o.dk?o.dk+"' ":''}<b>${esc(p?oyuncuAd(p):'Belirtilmemiş')}</b> <span style="opacity:.6">${esc(takim(o.tk).kisa||takim(o.tk).ad)}</span></span><button onclick="olaySil(${i})">✕</button></div>`; }).join('');
   const krt = tk => kartVar() ? `<div class="kartb"><button onclick="golSec('${tk}','sk')" aria-label="Sarı kart">🟨</button><button onclick="golSec('${tk}','kk')" aria-label="Kırmızı kart">🟥</button></div>` : '';
-  $('#canli').innerHTML = `
-    <div class="ct"><button class="x" onclick="canliKapat()">← Geri</button>${duz ? '<span class="badge">Bitmiş maç</span>' : '<span class="badge live">Canlı</span>'}<span class="small" style="opacity:.7">${m.tur}. Tur</span></div>
+  $('#canliIc').innerHTML = `
+    <div class="ct"><button class="x" onclick="canliGeri()">← Geri</button>${duz ? '<span class="badge">Bitmiş maç</span>' : '<span class="badge live">Canlı</span>'}<span class="small" style="opacity:.7">${m.tur}. Tur</span></div>
+    ${duz || YY.akis ? '' : `<button class="yy-ac" onclick="YY.ac()"><span>📡</span> Tahtaya yansıt</button>`}
     ${duz ? `<div class="ldv">Skor ve maçın durumu değişmez, yalnızca golcüler düzenlenir.</div>`.replace('golcüler', sa==='Gol' ? 'golcüler' : 'oyuncular') : +S.T.ayar.sure ? `<div class="krono"><button onclick="krSifir()">↺</button><b id="krono">00:00</b><button onclick="krBas()">${k.bas?'⏸':'▶'}</button></div>
     <div class="ldv">${maxD>1?`${k.devre}. devre / ${maxD} · `:''}${S.T.ayar.sure} dk ${maxD>1&&k.devre<maxD?` · <button style="color:var(--acc);font-weight:700" onclick="krDevre()">Sonraki devre →</button>`:''}</div>` : ''}
     <div class="lsk">
@@ -5281,17 +5319,17 @@ function pRapor(){
 let tvI = 0, tvT = null, tvOto = true, tvYon = 0;
 const TV_SURE = 15000, TV_SAYFA = ['Puan Durumu', 'Sonuçlar ve Sıradaki Maçlar', 'Krallık Yarışı'];
 function tvAc(){
-  if(!S.T) return; $('#tv').classList.add('ac'); tvI = 0; tvYon = 0; tvRender(); tvZamanla();
+  if(!S.T) return; $('#tv').classList.add('ac'); tvI = 0; tvYon = 0; YT.gizli = false; tvRender(); tvZamanla(); YT.bak();
   try{ document.documentElement.requestFullscreen && document.documentElement.requestFullscreen(); }catch(e){}
 }
-function tvKapat(){ $('#tv').classList.remove('ac'); clearInterval(tvT); try{ document.fullscreenElement && document.exitFullscreen(); }catch(e){} }
+function tvKapat(){ $('#tv').classList.remove('ac'); YT.kapat(); clearInterval(tvT); try{ document.fullscreenElement && document.exitFullscreen(); }catch(e){} }
 function tvZamanla(){ clearInterval(tvT); if(tvOto) tvT = setInterval(()=>{ tvYon = 1; tvI = (tvI+1)%3; tvRender(); }, TV_SURE); }
 function tvGit(d){ tvYon = d; tvI = (tvI + d + 3) % 3; tvRender(); tvZamanla(); }
 function tvSec(i){ tvYon = i > tvI ? 1 : -1; tvI = i; tvRender(); tvZamanla(); }
 function tvOtoDegis(){ tvOto = !tvOto; tvZamanla(); tvRender(); toast(tvOto ? 'Otomatik geçiş açık' : 'Otomatik geçiş durdu'); }
 window.addEventListener('resize', ()=>{ if($('#tv').classList.contains('ac')) tvRender(); });
 document.addEventListener('keydown', e=>{
-  if(!$('#tv').classList.contains('ac')) return;
+  if(!$('#tv').classList.contains('ac') || !$('#tvY').hidden) return;
   if(e.key==='ArrowRight') tvGit(1); else if(e.key==='ArrowLeft') tvGit(-1); else if(e.key===' '){ e.preventDefault(); tvOtoDegis(); }
 });
 (function(){
@@ -5372,6 +5410,7 @@ function tvRender(){
       <button class="tvok" onclick="tvGit(-1)" aria-label="Önceki">‹</button>
       <div class="tvdots">${[0,1,2].map(i=>`<button class="${i===tvI?'on':''}" onclick="tvSec(${i})" aria-label="${TV_SAYFA[i]}"></button>`).join('')}</div>
       <button class="tvok" onclick="tvGit(1)" aria-label="Sonraki">›</button>
+      ${YT.var() ? `<button class="tvyy" onclick="YT.goster()">🔴 Maç yayını</button>` : ''}
       <button class="tvoto" onclick="tvOtoDegis()" title="Otomatik geçiş">${tvOto ? '⏸ Otomatik' : '▶ Otomatik'}</button>
     </div>`;
   const ag = document.getElementById('tvag');
@@ -5409,6 +5448,218 @@ const BGM = {
   document.addEventListener('visibilitychange', ()=>{ if(document.hidden) BGM.dur(); else if(BGM.acik) BGM.baslat(); });
   window.addEventListener('load', ()=>{ BGM.ciz(); if(BGM.acik) BGM.baslat(); });
 })();
+
+/* ===================== MAÇ YAYINI =====================
+   Telefondaki kamera görüntüsü, TV modundaki tahtaya doğrudan (WebRTC) gider; kaydedilmez, sunucuya yüklenmez.
+   t/<turnuva>/yayin = {m:maç, id:telefonun adresi, z:başlama}. Yalnızca yönetici yazabilir.
+   Adresi bilmek görüntüyü açmaya yetmez: her ekran için telefonda izin verilir. */
+const YAYIN_OMUR = 4*3600000;
+let peerYuk = null;
+function peerHazir(){
+  if(window.Peer) return Promise.resolve();
+  return peerYuk = peerYuk || new Promise((ok, hata)=>{ const e = document.createElement('script'); e.src = 'peerjs.min.js'; e.onload = ok; e.onerror = ()=>{ peerYuk = null; e.remove(); hata(new Error('peerjs.min.js yüklenemedi')); }; document.head.append(e); });
+}
+const yPeer = id => new Peer(id, {debug:0, config:{iceServers:[{urls:'stun:stun.l.google.com:19302'}]}, ...(window.__PEER || {})});
+const yKimlik = () => 'tm-' + [...crypto.getRandomValues(new Uint8Array(12))].map(x=>x.toString(36).padStart(2,'0')).join('');
+function yUyanik(o, acik){
+  if(!navigator.wakeLock) return;
+  if(acik && !o.uy && !document.hidden) navigator.wakeLock.request('screen').then(w=>{ o.uy = w; w.addEventListener('release', ()=>{ o.uy = null; }); }).catch(()=>{});
+  if(!acik && o.uy){ o.uy.release().catch(()=>{}); o.uy = null; }
+}
+/* ---------- Telefon ---------- */
+const YY = {
+  akis:null, peer:null, id:null, tid:null, ekran:new Map(), izinli:new Set(), red:new Set(), sira:[], z:1, mercek:null, uy:null, t:null,
+  async ac(){
+    if(this.akis || this.bek || !yonetici()) return;
+    if(Store.mod!=='bulut'){ toast('Tahtaya yansıtmak için Firebase bağlantısı gerekli'); return; }
+    if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){ toast('Bu tarayıcı kamerayı açamıyor'); return; }
+    const y = S.T.yayin; if(y && Date.now()-(+y.z||0) < YAYIN_OMUR && !confirm('Bu turnuvada açık bir yayın görünüyor. Onun yerine bu telefon yayınlasın mı?')) return;
+    const mid = canliId, tid = S.tid; this.bek = true;
+    try{
+      const a = await this.kamera();
+      if(canliId !== mid){ a.getTracks().forEach(t=>t.stop()); return; }
+      this.akis = a; this.ciz(); canliRender();
+      await peerHazir(); if(this.akis !== a) return;
+      this.id = yKimlik(); this.tid = tid; this.kur();
+      await Store.set(`t/${tid}/yayin`, {m:mid, id:this.id, z:Date.now()});
+    }catch(e){
+      console.error(e); this.kapat(); if(canliId) canliRender();
+      toast(e && e.name==='NotAllowedError' ? 'Kamera izni verilmedi. Tarayıcı ayarlarından bu siteye kamera izni verin' : e && e.name==='NotFoundError' ? 'Kamera bulunamadı' : e && e.name==='NotReadableError' ? 'Kamerayı başka bir uygulama kullanıyor' : 'Yayın başlatılamadı, yeniden deneyin');
+    }finally{ this.bek = false; }
+  },
+  async kamera(){
+    const a = await navigator.mediaDevices.getUserMedia({audio:false, video:{facingMode:{ideal:'environment'}, width:{ideal:1280}, height:{ideal:720}, frameRate:{ideal:30, max:30}}});
+    const t = a.getVideoTracks()[0]; try{ t.contentHint = 'motion'; }catch(e){}
+    t.onended = ()=>{ if(this.akis === a) this.yenile(); };
+    this.z = 1; this.mercek = null;
+    try{ const c = t.getCapabilities && t.getCapabilities().zoom; if(c && c.max > 0){ const b = c.min<=1 && c.max>1 ? 1 : c.min; if(b > 0 && c.max/b >= 1.8) this.mercek = {t, b, max:Math.min(6, c.max/b)}; } }catch(e){}
+    return a;
+  },
+  /* Telefon uyuyup kamera kapandıysa yeniden açılır, tahtadaki bağlantı bozulmaz */
+  async yenile(){
+    if(!this.akis || this.ynl || document.hidden) return; this.ynl = true;
+    try{
+      const a = await this.kamera(); if(!this.akis){ a.getTracks().forEach(t=>t.stop()); return; }
+      this.akis.getTracks().forEach(t=>{ t.onended = null; t.stop(); }); this.akis = a; this.ciz();
+      this.ekran.forEach(x=>{ if(x.cagri && x.cagri.peerConnection) x.cagri.peerConnection.getSenders().forEach(g=>{ if(g.track && g.track.kind==='video') g.replaceTrack(a.getVideoTracks()[0]).catch(()=>{}); }); });
+      this.zYolla();
+    }catch(e){ toast('Kamera kapandı. Yayını kapatıp yeniden açın'); }finally{ this.ynl = false; }
+  },
+  kur(){
+    const p = this.peer = yPeer(this.id);
+    p.on('connection', c=>this.geldi(c));
+    p.on('disconnected', ()=>{ if(this.peer===p && !p.destroyed) setTimeout(()=>{ if(this.peer===p && !p.destroyed && p.disconnected) try{ p.reconnect(); }catch(e){} }, 2000); });
+    p.on('error', e=>{ console.warn('yayın', e.type); if(this.peer===p && p.destroyed) setTimeout(()=>{ if(this.peer===p) this.kur(); }, 3000); });
+    clearInterval(this.t); this.t = setInterval(()=>{
+      const n = Date.now(); this.ekran.forEach((x, c)=>{ if(n - x.son > 20000){ this.gitti(c); try{ c.close(); }catch(e){} } else if(c.open) try{ c.send({t:'n'}); }catch(e){} });
+      yUyanik(this, !!this.akis);
+    }, 4000);
+  },
+  geldi(c){
+    c.on('data', d=>{
+      if(!d || typeof d !== 'object') return; const x = this.ekran.get(c); if(x) x.son = Date.now();
+      if(d.t==='ist' && !x){
+        const tok = String(d.tok||'').slice(0,40), no = String(d.no||'').replace(/\D/g,'').slice(0,2); if(!tok || !no) return;
+        if(this.red.has(tok)){ c.send({t:'red'}); return; }
+        if(this.izinli.has(tok)){ this.ver(c); return; }
+        if(this.sira.length < 4 && !this.sira.some(s=>s.c===c)) this.sira = this.sira.filter(s=>s.tok !== tok).concat({c, tok, no});
+        this.durum();
+      }
+    });
+    c.on('close', ()=>this.gitti(c)); c.on('error', ()=>this.gitti(c));
+  },
+  cevap(e){
+    const s = this.sira.shift(); if(!s) return;
+    if(e){ this.izinli.add(s.tok); if(s.c.open) this.ver(s.c); } else { this.red.add(s.tok); try{ s.c.send({t:'red'}); }catch(x){} }
+    this.durum();
+  },
+  ver(c){
+    if(!this.akis || !this.peer) return;
+    const k = this.peer.call(c.peer, this.akis); if(!k) return;
+    this.ekran.set(c, {cagri:k, son:Date.now()}); c.send({t:'tamam'}); this.zYolla(); this.durum();
+    setTimeout(()=>{ try{ k.peerConnection.getSenders().forEach(g=>{ if(!g.track || g.track.kind!=='video') return; const q = g.getParameters(); if(!q.encodings || !q.encodings.length) return; q.encodings[0].maxBitrate = 4e6; q.degradationPreference = 'maintain-framerate'; g.setParameters(q).catch(()=>{}); }); }catch(e){} }, 1500);
+  },
+  gitti(c){ const x = this.ekran.get(c); if(x) try{ x.cagri.close(); }catch(e){} this.ekran.delete(c); this.sira = this.sira.filter(s=>s.c!==c); this.durum(); },
+  zYolla(){ const z = this.mercek ? 1 : this.z; this.ekran.forEach((x, c)=>{ try{ c.send({t:'z', z}); }catch(e){} }); const v = $('#yyKutu video'); if(v) v.style.transform = z > 1 ? `scale(${z})` : ''; this.zYaz(); },
+  zoom(z){
+    const mx = this.mercek ? this.mercek.max : 4; z = Math.max(1, Math.min(mx, z)); if(z < 1.04) z = 1; this.z = z; this.zYaz();
+    if(!this.mercek){ this.zYolla(); return; }
+    if(this.mz) { this.mzs = true; return; } this.mz = true; const m = this.mercek;
+    m.t.applyConstraints({...(/iPhone|iPad|Macintosh/.test(navigator.userAgent) ? {width:{ideal:1280}, height:{ideal:720}, frameRate:{ideal:30, max:30}} : {}), advanced:[{zoom:m.b*z}]})
+      .then(()=>{ const g = m.t.getSettings().zoom; if(g !== undefined && z > 1.3 && Math.abs(g/m.b - 1) < .05) throw 0; }).catch(()=>{ if(this.mercek===m){ this.mercek = null; this.z = Math.min(4, this.z); this.zYolla(); } })
+      .finally(()=>{ this.mz = false; if(this.mzs){ this.mzs = false; this.zoom(this.z); } });
+  },
+  zYaz(){ const k = $('#yyKutu .yz'); if(!k) return; k.children[0].disabled = this.z <= 1; k.children[1].textContent = '%' + Math.round(this.z*100); k.children[2].disabled = this.z >= (this.mercek ? this.mercek.max : 4) - .01; },
+  ciz(){
+    const k = $('#yyKutu'); k.hidden = !this.akis; $('#canli').classList.toggle('yy', !!this.akis); if(!this.akis){ k.innerHTML = ''; return; }
+    if(!k.firstChild) k.innerHTML = `<video autoplay playsinline muted></video><div class="yd" role="status"></div><button class="yk" onclick="YY.kapatSor()">✕ Yayını kapat</button>
+      <div class="yz"><button onclick="YY.zoom(YY.z/1.3)" aria-label="Uzaklaştır">−</button><span></span><button onclick="YY.zoom(YY.z*1.3)" aria-label="Yakınlaştır">+</button></div><div class="yi" hidden></div>`;
+    const v = k.querySelector('video'); v.srcObject = this.akis; v.play().catch(()=>{}); this.zYaz(); this.durum();
+  },
+  durum(){
+    const k = $('#yyKutu'); if(!this.akis || !k.firstChild) return; const d = k.querySelector('.yd'), i = k.querySelector('.yi'), s = this.sira[0], n = this.ekran.size;
+    d.className = 'yd' + (n ? ' tm' : ''); d.textContent = n ? (n > 1 ? n + ' ekranda görünüyor' : 'Tahtada görünüyor') : 'Tahta bekleniyor';
+    i.hidden = !s; i.innerHTML = s ? `<p>Tahtada bu numara mı yazıyor?<b>${esc(s.no)}</b></p><div><button onclick="YY.cevap(0)">Hayır</button><button class="e" onclick="YY.cevap(1)">Evet, göster</button></div>` : '';
+    let l = $('#yyNas'); if(!l){ l = document.createElement('ol'); l.id = 'yyNas'; l.className = 'yy-nas'; k.after(l); }
+    l.hidden = !!(n || s); l.innerHTML = `<li>Tahtada bu siteyi açın, <b>${esc((S.T && S.T.ayar.ad) || '')}</b> seçili olsun.</li><li>Sağ üstteki <b>TV</b> simgesine, sonra <b>Bu ekranda göster</b> düğmesine dokunun.</li><li>Telefonu yan çevirin, görüntü tahtayı doldurur.</li>`;
+  },
+  kapatSor(){ if(!confirm('Tahtadaki görüntü kapansın mı? Maç ve skor devam eder.')) return; this.kapat(); canliRender(); },
+  kapat(sil = true){
+    const vardi = this.id, tid = this.tid; if(this.akis) this.akis.getTracks().forEach(t=>{ t.onended = null; t.stop(); });
+    clearInterval(this.t); if(this.peer){ this.ekran.forEach((x, c)=>{ try{ c.send({t:'son'}); }catch(e){} }); const p = this.peer; setTimeout(()=>p.destroy(), 300); }
+    Object.assign(this, {akis:null, peer:null, id:null, tid:null, sira:[], mercek:null, z:1}); this.ekran.clear(); this.izinli.clear(); this.red.clear(); yUyanik(this, false);
+    this.ciz(); const l = $('#yyNas'); if(l) l.remove();
+    if(vardi && sil && !(S.tid===tid && S.T && S.T.yayin && S.T.yayin.id !== vardi)) Store.set(`t/${tid}/yayin`, null).catch(()=>{});
+  },
+  bak(){ if(this.id && S.tid===this.tid && S.T && S.T.yayin && S.T.yayin.id !== this.id && this.gordu){ this.gordu = false; this.kapat(false); if(canliId) canliRender(); toast('Yayını başka bir telefon devraldı'); } else if(this.id && S.T && S.T.yayin && S.T.yayin.id === this.id) this.gordu = true; }
+};
+(function(){
+  const k = $('#yyKutu'), q = new Map(); let d0 = 0, z0 = 1; const ara = ()=>{ const [a, b] = [...q.values()]; return Math.hypot(a[0]-b[0], a[1]-b[1]); };
+  k.addEventListener('pointerdown', e=>{ if(e.target.closest('button')) return; q.set(e.pointerId, [e.clientX, e.clientY]); if(q.size===2){ d0 = ara(); z0 = YY.z; } });
+  k.addEventListener('pointermove', e=>{ if(!q.has(e.pointerId)) return; q.set(e.pointerId, [e.clientX, e.clientY]); if(q.size===2 && d0 > 20) YY.zoom(z0*ara()/d0); });
+  ['pointerup','pointercancel','pointerleave'].forEach(n=>k.addEventListener(n, e=>q.delete(e.pointerId)));
+  k.addEventListener('gesturestart', e=>e.preventDefault());
+  document.addEventListener('visibilitychange', ()=>{ if(document.hidden || !YY.akis) return; yUyanik(YY, true); const t = YY.akis.getVideoTracks()[0]; if(!t || t.readyState==='ended') YY.yenile(); else { const v = $('#yyKutu video'); if(v) v.play().catch(()=>{}); } });
+  addEventListener('pagehide', e=>{ if(YY.id && !e.persisted) YY.kapat(); });
+})();
+/* ---------- Tahta (TV modu) ---------- */
+const YT = {
+  id:null, mid:null, peer:null, c:null, cagri:null, gizli:false, hal:'', no:'', son:0, den:0, gol:null, uy:null, t:null, rt:null, bt:null,
+  tok(){ let t = null; try{ t = sessionStorage.getItem('tm_ytok'); if(!t){ t = yKimlik(); sessionStorage.setItem('tm_ytok', t); } }catch(e){ t = this._tok = this._tok || yKimlik(); } return t; },
+  hatir(v){ try{ if(v) localStorage.setItem('tm_yekran', '1'); return localStorage.getItem('tm_yekran')==='1'; }catch(e){ return false; } },
+  var(){ const y = S.T && S.T.yayin; return !!(y && y.id && y.m && S.T.maclar[y.m] && y.id !== YY.id && Date.now()-(+y.z||0) < YAYIN_OMUR); },
+  bak(){
+    if(!$('#tv').classList.contains('ac')) return;
+    const y = this.var() ? S.T.yayin : null;
+    if(y && y.id !== this.id){ this.birak(); clearTimeout(this.bt); this.id = y.id; this.mid = y.m; this.gol = null; this.den = 0; this.hal = this.hatir() ? 'baglan' : 'sor'; this.gizli = false; if(this.hal==='baglan') this.baglan(); }
+    else if(!y && this.id){ this.bitti(); }
+    this.ciz();
+  },
+  /* Maç bittiyse sonuç bir süre ekranda kalır, sonra tablolara dönülür */
+  bitti(){
+    this.birak(); this.id = null; const m = S.T && S.T.maclar[this.mid];
+    if(m && oynandi(m) && !this.gizli && this.hal==='acik'){ this.hal = 'macsonu'; this.bt = setTimeout(()=>{ this.hal = ''; this.ciz(); }, 15000); } else this.hal = '';
+    if($('#tv').classList.contains('ac')) tvRender();
+  },
+  basla(){ this.hatir(true); this.den = 0; this.hal = 'baglan'; this.baglan(); this.ciz(); },
+  goster(){ this.gizli = false; if(this.hal==='yok'){ this.den = 0; this.hal = 'baglan'; this.baglan(); } this.ciz(); },
+  tablo(){ this.gizli = true; this.ciz(); },
+  kapat(){ clearTimeout(this.bt); this.birak(); this.id = null; this.hal = ''; this.ciz(); },
+  birak(){
+    clearTimeout(this.rt); clearInterval(this.t); const p = this.peer; this.peer = this.c = this.cagri = null; if(p) try{ p.destroy(); }catch(e){}
+    const v = $('#tvY video'); if(v) v.srcObject = null;
+  },
+  async baglan(){
+    const id = this.id; this.birak(); if(!id) return;
+    try{ await peerHazir(); }catch(e){ this.tekrar(); return; } if(this.id !== id || this.peer) return;
+    const p = this.peer = yPeer(yKimlik()), ben = ()=>this.peer===p; this.no = String(10 + crypto.getRandomValues(new Uint32Array(1))[0] % 90); this.son = Date.now();
+    p.on('open', ()=>{
+      if(!ben() || this.c) return; const c = this.c = p.connect(id, {reliable:true});
+      c.on('open', ()=>{ if(!ben()) return; this.son = Date.now(); this.den = 0; if(this.hal!=='acik') this.hal = 'izin'; c.send({t:'ist', no:this.no, tok:this.tok()}); this.ciz(); });
+      c.on('data', d=>{ if(!ben() || !d) return; this.son = Date.now();
+        if(d.t==='red'){ this.hal = 'red'; this.birak(); this.ciz(); }
+        else if(d.t==='z'){ const v = $('#tvY video'), z = Math.max(1, Math.min(4, +d.z||1)); if(v) v.style.transform = z > 1 ? `scale(${z})` : ''; }
+        else if(d.t==='son'){ clearInterval(this.t); } });
+      c.on('close', ()=>{ if(ben()) this.tekrar(); });
+    });
+    p.on('call', k=>{ if(!ben() || k.peer !== id){ k.close(); return; } this.cagri = k; k.answer();
+      k.on('stream', a=>{ if(!ben()) return; this.hal = 'acik'; this.ciz(); const v = $('#tvY video'); v.srcObject = a; v.play().catch(()=>{}); try{ k.peerConnection.getReceivers().forEach(r=>{ if('jitterBufferTarget' in r) r.jitterBufferTarget = 0; else r.playoutDelayHint = 0; }); }catch(e){} });
+      k.on('close', ()=>{ if(ben()) this.tekrar(); }); });
+    p.on('error', e=>{ console.warn('tahta', e.type); if(ben() && this.hal!=='red') this.tekrar(); });
+    this.t = setInterval(()=>{ if(!ben()) return; if(Date.now()-this.son > 20000){ this.tekrar(); return; } if(this.c && this.c.open) try{ this.c.send({t:'n'}); }catch(e){} yUyanik(this, true); }, 4000);
+  },
+  /* Kopunca birkaç kez hemen, sonra seyrek dener; bu sırada tablolar gösterilir */
+  tekrar(){
+    this.birak(); if(!this.id) return; this.den++; this.hal = this.den > 5 ? 'yok' : 'baglan'; const id = this.id;
+    this.rt = setTimeout(()=>{ if(this.id===id) this.baglan(); }, this.den > 5 ? 15000 : 2500); this.ciz();
+  },
+  ciz(){
+    const k = $('#tvY'), ac = $('#tv').classList.contains('ac') && !!this.hal && this.hal!=='yok' && !this.gizli, m = S.T && S.T.maclar[this.mid];
+    k.hidden = !(ac && m); if(k.hidden){ if(!this.hal){ yUyanik(this, false); k.innerHTML = ''; } this.gol = m ? [+m.evGol||0, +m.depGol||0] : null; return; }
+    if(!k.firstChild) k.innerHTML = `<video autoplay playsinline muted></video><div class="ys"></div><div class="ysure"></div><div class="yo"></div><div class="yb"><button onclick="YT.tablo()">📊 Tabloları göster</button><button onclick="tvKapat()" aria-label="Kapat">✕</button></div>`;
+    const e = mTk(m,'ev'), d = mTk(m,'dep'), lg = Math.round(innerHeight*.05), g = [+m.evGol||0, +m.depGol||0];
+    const sk = `<div class="yt e" style="--r:${esc(e.renk)}"><span>${esc(e.ad)}</span>${logo(e,lg)}</div><div class="yg">${g[0]} - ${g[1]}</div><div class="yt d" style="--r:${esc(d.renk)}">${logo(d,lg)}<span>${esc(d.ad)}</span></div>`;
+    if(this._sk !== sk || !k.querySelector('.ys').firstChild){ this._sk = sk; k.querySelector('.ys').innerHTML = sk; }
+    const su = k.querySelector('.ysure'), sh = this.hal==='macsonu' ? 'Maç sonu' : kronoHtml(m); su.hidden = !sh; su.innerHTML = sh;
+    const o = k.querySelector('.yo'), mt = {
+      sor:`<h2>Maç yayını başladı</h2><p>Görüntüyü bu ekranda açmak için telefondaki öğretmenin izni gerekir.</p><button class="ana" onclick="YT.basla()">Bu ekranda göster</button>`,
+      baglan:'<h2>Telefona bağlanılıyor…</h2><p>Uzun sürerse telefon ile tahtanın aynı Wi-Fi ağında olduğuna bakın.</p>',
+      izin:`<p>Telefonda bu numaraya izin verin</p><b>${esc(this.no)}</b>`,
+      red:'<h2>Telefonda izin verilmedi</h2><button class="ana" onclick="YT.yeniden()">Yeniden iste</button>',
+      macsonu:`<h2>${m.evGol===m.depGol ? 'Maç berabere bitti' : 'Kazanan: ' + esc((g[0] > g[1] ? e : d).ad)}</h2>`}[this.hal] || '';
+    o.hidden = !mt; if(o._m !== mt){ o._m = mt; o.innerHTML = mt; }
+    if(this.gol && this.hal==='acik'){ const i = g[0] > this.gol[0] ? 0 : g[1] > this.gol[1] ? 1 : -1; if(i >= 0) this.golGoster(m, i ? d : e, i ? m.dep : m.ev); }
+    this.gol = g;
+  },
+  yeniden(){ try{ sessionStorage.removeItem('tm_ytok'); }catch(e){} this._tok = null; this.basla(); },
+  golGoster(m, t, tk){
+    const k = $('#tvY'), x = [...m.olaylar].reverse().find(o=>o.t==='g' && o.tk===tk), p = x && x.p && oyuncu(tk, x.p), eski = k.querySelector('.ygol'); if(eski) eski.remove();
+    const el = document.createElement('div'); el.className = 'ygol'; el.style.setProperty('--r', t.renk || '#13693f');
+    el.innerHTML = `<b>${esc(skorAd().toLocaleUpperCase('tr'))}!</b><span>${p ? esc(oyuncuAd(p)) + ', ' : ''}${esc(t.ad)}</span>`; k.append(el); setTimeout(()=>el.remove(), 4700);
+  }
+};
+document.addEventListener('visibilitychange', ()=>{ if(!document.hidden && !$('#tvY').hidden) yUyanik(YT, true); });
+addEventListener('resize', ()=>{ if(!$('#tvY').hidden) YT.ciz(); });
 
 /* ===================== ŞAMPİYON KUTLAMASI ===================== */
 const KU = {acik:false, a:null, zam:null};
