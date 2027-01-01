@@ -162,6 +162,13 @@ const Sahne = (() => {
     if(d.futbol && !sakin){ durdur.push(golSim(s.querySelector('.sg-sm'), d.t.renk, d.t.renk, patla)); z(1250, patla); } else z(150, patla);
     z(5300 + uz, () => s.classList.add('git')); z(5800 + uz, () => { s.remove(); if(golBit) golBit(true); bitince && bitince(); });
   }
-  return {stat, TEMA, oyYaz, ilk, kar, ara, son, mvp, ozSonuc, ozGolcu, ozTablo, ozSira, gol, gecis, konfeti, durGol:() => golBit && golBit(true), golVar:() => !!golBit, ton};
+  /* ---------- İntro: stat uçuşu üstünde okul adı, takım logoları, 3.5 sn'de lig logosu iner, sonra sayılar ---------- */
+  const INTRO_SN = 7.7;
+  function intro(kok, d){
+    const n = Math.min(d.tk.length, 12), ar = n > 1 ? Math.min(.3, 1.3/(n - 1)) : 0, t0 = 1.95 - ar*(n - 1)/2, e = el('sg-in');
+    e.innerHTML = `${d.film ? '<video muted playsinline preload="auto"></video>' : '<div class="in-z"></div>'}<div class="in-k"></div>${d.okul ? `<div class="in-ok"><b>${esc(d.okul)}</b></div>` : ''}<div class="in-tk">${d.tk.slice(0, n).map((t, i) => `<div class="${i % 2 ? 'sg' : 'sl'}" style="--r:${esc(t.renk)};--t:${(t0 + i*ar).toFixed(2)}s;--y:${[0, -9, 8][i % 3]}">${logo(t, vh(26))}<b>${esc(t.ad)}</b></div>`).join('')}</div><div class="in-fl"></div><div class="in-hl"></div><div class="in-lo">${logo(d.logo, vh(44))}</div><div class="in-ad"><b style="--n:${Math.max(8, d.ad.length)}">${esc(d.ad)}</b></div><div class="in-sy">${d.say.map(([a, b], i) => `<span style="--i:${i}"><b>${a}</b> ${esc(b)}</span>`).join('')}</div>${d.kanal ? `<img class="in-kn" src="${d.kanal}" alt="" style="--lg:${d.kg}" onerror="this.remove()">` : ''}`;
+    kok.append(e); const v = e.querySelector('video'); if(v){ v.src = d.film; v.onerror = () => { const z = el('in-z'); v.replaceWith(z); }; v.play().catch(() => {}); } return e;
+  }
+  return {intro, INTRO_SN, sakin, stat, TEMA, oyYaz, ilk, kar, ara, son, mvp, ozSonuc, ozGolcu, ozTablo, ozSira, gol, gecis, konfeti, durGol:() => golBit && golBit(true), golVar:() => !!golBit, ton};
 })();
 window.Sahne = Sahne;
