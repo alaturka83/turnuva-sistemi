@@ -15,11 +15,14 @@
 <title>Turnuva Merkezi</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&family=Noto+Color+Emoji&display=swap" rel="stylesheet">
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<link rel="preconnect" href="https://turnuva-sistemi-63237-default-rtdb.europe-west1.firebasedatabase.app">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<script>/* Telefonlarda emoji yazı tipi zaten var; büyük dosya yalnızca bilgisayar ve tahtada iner */
+if(!/Android|iPhone|iPad/i.test(navigator.userAgent)){ var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=Noto+Color+Emoji&display=swap'; document.head.appendChild(l); }</script>
+<script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <style>
 :root{
   --bg:#eef2ef;--card:#fff;--ink:#11201a;--mut:#5f6f66;--line:#dfe6e1;--soft:#f5f8f6;
@@ -1951,6 +1954,15 @@ html.yyy .krt{grid-template-columns:auto 1fr;align-items:center}html.yyy .krt ca
 @media(prefers-reduced-motion:reduce){#tvY .ygol{animation:none}}
 #tv .tvyy.tvoz{background:var(--acc)!important;color:#2b2100!important}#tv .tvyy{height:34px;padding:0 12px;border-radius:10px;background:var(--live);color:#fff;font-size:13px;font-weight:700}
 @media(max-aspect-ratio:1/1){#tvY .yar{grid-template-columns:1fr;font-size:2vh}#tvY .yar .r{height:4vh}#tvY .yk h3{font-size:3.4vh}#tvY .yk>b{font-size:5vh}#tvY .ysay{font-size:30vh}#tvY .ysay.bs{font-size:11vh}#tvY .ysure.son{top:8.2vh;font-size:4vh}#tvY .ys{width:94vw;height:6vh}#tvY .yt{font-size:2.2vh}#tvY .yg{font-size:4vh}#tvY .ysure{top:8.2vh;font-size:2vh}#tvY .ygol b{font-size:9vh}#tvY .ygol span{font-size:3vh}#tvY .yo{font-size:2.4vh}#tvY .yo b{font-size:14vh}}
+/* AYARLAR: kutucuk menü ve standart satırlar */
+.ays{--d:1;max-width:760px;margin:0 auto}.ays-h{display:flex;align-items:center;gap:10px;margin:2px 0 calc(10px*var(--d))}.ays-h h2{font-size:23px;line-height:1.1}.ays-h.ana{justify-content:space-between}.ays-h button{width:40px;height:40px;border-radius:12px;background:#fff;border:1px solid var(--line);font-size:26px;line-height:1;font-weight:600;flex:none;padding-bottom:4px}
+.ay-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(8px*var(--d))}.ay-k{display:flex;align-items:center;gap:10px;min-height:calc(60px*var(--d));padding:calc(7px*var(--d)) 10px;border-radius:14px;background:#fff;border:1px solid var(--line);text-align:left;min-width:0}.ay-k>i{font-style:normal;width:36px;height:36px;flex:none;display:grid;place-items:center;font-size:23px;line-height:1}.ay-k>i .lg,.ay-k>i img{width:36px!important;height:36px!important}.ay-k span:not(.lg){min-width:0;flex:1}.ay-k b{display:block;font-size:15px;line-height:1.15;overflow-wrap:anywhere}.ay-k small{display:block;color:var(--mut);font-size:12.5px;line-height:1.25;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ay-k small u{text-decoration:none;color:#8a6400;font-weight:700}
+.ay-k.tam{grid-column:1/-1}.ay-k.tam b{font-size:17px}.ay-k.tam::after{content:"›";color:var(--mut);font-size:24px;line-height:1}.ay-k.on{border-color:var(--pri3);background:#f1f9f4}.ay-k.kr b{color:#b42318}
+.ays-l{padding:2px 14px;margin-bottom:10px}.ays-s{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:calc(52px*var(--d));padding:calc(6px*var(--d)) 0;border-bottom:1px solid var(--line)}.ays-s:last-child{border-bottom:0}.ays-s>div:first-child{min-width:0;flex:1}.ays-s b{display:block;font-size:15px;line-height:1.2}.ays-s small{display:block;color:var(--mut);font-size:12.5px;line-height:1.25}.ays-c{flex:none;max-width:60%;display:flex;align-items:center;justify-content:flex-end}
+.ays-s.gn{display:block;padding:calc(10px*var(--d)) 0}.ays-s.gn>div:first-child{margin-bottom:calc(7px*var(--d))}.ays-s.gn .inp,.ays-s.gn .btn{height:calc(46px*var(--d))}.ays .gunler button{height:calc(42px*var(--d))}.ays .tag{height:calc(36px*var(--d))}.ays-k{height:calc(50px*var(--d))}.ays-c .stp{width:136px;height:40px}.ays-c .stp button{width:42px;font-size:20px}.ays-c .inp{height:40px;width:auto;min-width:112px;padding:0 10px}.ays-c .seg button{height:34px;padding:0 11px;font-size:13.5px}.ays .gunler{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.ays .gunler button{width:auto}.ays .btn{white-space:nowrap}body:has(#main[data-view=ayarlar]) #bgmBtn,body:has(#main[data-view=turnuvaAyar]) #bgmBtn{display:none}.ays-k{position:sticky;bottom:calc(64px + env(safe-area-inset-bottom));box-shadow:0 0 0 6px var(--bg);z-index:2}.ays-n{margin:0 2px 10px}
+.ays-e{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:calc(8px*var(--d))}.ays-e button{height:calc(42px*var(--d));padding:0;min-width:0;border-radius:11px;background:var(--soft);font-size:23px;border:2px solid transparent}.ays-e button.on{border-color:var(--pri3);background:#fff}.ays #qr{display:grid;place-items:center}
+@media(min-width:700px){.ay-g{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(min-width:900px){.ays-k{bottom:12px}}
+@media(max-width:600px){.ays-r .cm .mut{display:none}.ays-r .cikti{flex-wrap:nowrap;padding:calc(4px*var(--d)) 0;min-height:calc(44px*var(--d))}.ays-r .ci{width:calc(30px*var(--d));height:calc(30px*var(--d));font-size:17px;border-radius:9px}.ays-r .cb{width:auto!important;padding-left:0!important}.ays-r .cb .btn{height:calc(34px*var(--d))!important;flex:none!important}.ays-kr .krl li{padding:calc(3px*var(--d)) 4px calc(3px*var(--d)) 10px;margin-bottom:calc(5px*var(--d));min-height:calc(40px*var(--d))}.ays-kr .krl li button{height:calc(34px*var(--d))}.ays-kr .hint{font-size:12.5px;line-height:1.3}.ays .tlg-alan{margin:0}}
 /* Dar satırlı ve taşanı gizlenen yazılarda ğ, ş, p, y kuyrukları kesilmesin */
 .yp.sk>span em,.yp.sk>span small,#tvY .yt span:not(.lg),#tvY .yt small,.pc .pn,#tv .tvtk>span:last-child,#tv .tvt span:not(.lg),#tv .tvoad b,#tv .tvbas h1{padding-block:.14em!important;margin-block:-.14em!important}
 </style>
@@ -2455,9 +2467,10 @@ const Store = {
     if(v===null || v===undefined) delete a[k[k.length-1]]; else a[k[k.length-1]] = kopya(v);
   },
   _yay(){ const d = this._ld(); Object.values(this.dinle).forEach(x=>{ if(x.p!==undefined) x.cb(this._get(d,x.p) ?? null); }); },
+  hz:null, hzT:null,   // kütüphaneler inince çözülür; o zamana kadar ekranda son bilinen hâl durur
   on(p, cb){
     const id = uid();
-    if(this.mod==='hata') return ()=>{};
+    if(this.mod==='hata' || (this.mod==='bulut' && !this.db)) return ()=>{};
     if(this.mod==='bulut'){
       const ref = this.db.ref(KOK+'/'+p), f = s=>cb(s.val());
       ref.on('value', f, e=>{ console.error(e); toast('Veri okunamadı: '+e.message); });
@@ -2530,7 +2543,7 @@ const EK = {
   async getir({p, k, kalici}){
     try{
       let u = kalici ? await this.kasa(0, k) : null;
-      if(!u){ u = await Store.oku(p); if(u && kalici) this.kasa(1, k, u); }
+      if(!u){ await Store.hz; u = await Store.oku(p); if(u && kalici) this.kasa(1, k, u); }
       if(k in this.m) this.m[k] = u || null;
     }catch(e){ console.warn(p, e); this.m[k] = null; }
   },
@@ -2732,6 +2745,7 @@ async function gecmisAc(){
 }
 async function geriAl(i){
   const e = _gm[i]; if(!e) return; const g = JSON.parse(e.g), ks = Object.keys(g);
+  if('maclar' in g && ligBasladi() && !Object.values(g.maclar || {}).some(m=>m.durum==='bitti' || m.durum==='hukmen' || m.durum==='canli')){ alert('Maçlar başladığı için eski kuraya dönülemez.'); return; }
   if(g.maclar && Object.values(g.maclar).some(m=>[m.ev, m.dep].some(x=>x && !S.T.takimlar[x]))){ toast('Bu kayıttaki takımlardan biri silinmiş, geri alınamaz'); return; }
   const sonra = _gm.slice(0, i).filter(x=>Object.keys(JSON.parse(x.g)).some(k=>ks.some(q=>k === q || k.startsWith(q + '/') || q.startsWith(k + '/')))).length;
   if(!confirm(`“${e.ne}” işlemi geri alınacak; ilgili maçlar o işlemden önceki hâline dönecek.${sonra ? `\n\nDikkat: Aynı maçlarda sonradan ${sonra} işlem daha yapılmış, onlar da kaybolur.` : ''}\n\nDevam edilsin mi?`)) return;
@@ -2745,15 +2759,22 @@ async function geriAl(i){
 const S = {kurum:{}, liste:{}, aktif:undefined, listeGeldi:false, tid:null, T:null, view:'bugun', takimId:null, fMod:'tur', fTur:null, fTakim:'', tDetay:false};
 let tOff = null, bekleyenRender = false, W = null, A = null;
 const URLP = new URLSearchParams(location.search);
-const yonetici = () => Store.mod==='yerel' || !!Store.user;
+/* S.eski: ekrandaki bilgi cihazda saklanan son hâl; canlı veri gelene kadar hiçbir şey yazılamaz */
+const yonetici = () => Store.mod==='yerel' || (!!Store.user && !S.eski);
+const anlikOku = () => { try{ return JSON.parse(localStorage.getItem('tm_anlik')) || null; }catch(e){ return null; } };
+let _an = null;
+function anlikYaz(){
+  clearTimeout(_an); _an = setTimeout(()=>{ if(Store.mod!=='bulut' || S.eski || !S.tid || !S.ham) return;
+    try{ const T = {...S.ham}; delete T.yayin; const j = JSON.stringify({tid:S.tid, T, liste:S.liste, kurum:S.kurum}); if(j.length < 1500000) localStorage.setItem('tm_anlik', j); else localStorage.removeItem('tm_anlik'); }catch(e){ try{ localStorage.removeItem('tm_anlik'); }catch(x){} } }, 1500);
+}
 
 function turnuvaAc(tid){
   if(tOff) tOff(); tOff = null;
-  S.tid = tid; S.T = null; S.ham = null; adlarDinle(); S.fTur = null; S.fTakim = ''; A = null;
+  const an = S.eski && S.tid === tid && S.ham; S.tid = tid; if(!an){ S.T = null; S.ham = null; S.eski = false; } adlarDinle(); S.fTur = null; S.fTakim = ''; A = null;
   try{ localStorage.setItem('tm_son', tid || ''); }catch(e){}
   if(!tid){ render(); return; }
   tOff = Store.on('t/'+tid, v=>{
-    S.ham = v || null; S.T = null; tKur();
+    const es = S.eski; S.eski = false; S.ham = v || null; S.T = null; if(es) adlarDinle(); tKur(); if(v) anlikYaz();
     if(!v && S.tid===tid){
       if(tOff) tOff(); tOff = null; S.tid = null;
       if(URLP.get('t')===tid){ URLP.delete('t'); toast('Bağlantıdaki turnuva bulunamadı'); }
@@ -2784,6 +2805,7 @@ function secimYap(){
   if(c) turnuvaAc(c); else render();
 }
 function yenile(){
+  if(S.eski){ render(); return; }
   const ae = document.activeElement;
   if(ae && $('#main').contains(ae) && /INPUT|TEXTAREA|SELECT/.test(ae.tagName)) bekleyenRender = true;
   else render();
@@ -2904,7 +2926,7 @@ function render(){
   const main = $('#main'); main.dataset.view = S.view==='olustur' && W ? 'olustur' : S.view;
   if(S.view==='olustur' && W){ main.innerHTML = wizardHtml(); return; }
   if((S.view==='ayarlar' || S.view==='turnuvaAyar') && !yonetici()) S.view = 'bugun';
-  if(S.view==='ayarlar'){ main.innerHTML = ayarAnaHtml(); return; }
+  if(S.view==='ayarlar'){ main.innerHTML = ayarAnaHtml(); aySigdir(); return; }
   if(!S.T){ main.innerHTML = bosHtml(); return; }
   const f = {bugun:bugunHtml, tablo:tabloHtml, fikstur:fiksturHtml, takimlar:takimlarHtml, takim:takimDetayHtml, istatistik:istatistikHtml, turnuvaAyar:ayarlarHtml}[S.view] || bugunHtml;
   main.innerHTML = f();
@@ -2912,7 +2934,7 @@ function render(){
   if(S.view==='fikstur') turSeridiKaydir();
   if(S.view==='istatistik') requestAnimationFrame(istSigdir);
   if(S.view==='bugun') requestAnimationFrame(heroSigdir);
-  if(S.view==='turnuvaAyar') qrCiz();
+  if(S.view==='turnuvaAyar'){ if(S.tuP==='paylas') qrCiz(); aySigdir(); }
 }
 /* Dar ekranda tur şeridi yana kayar: seçili tur hep görünsün */
 function turSeridiKaydir(){
@@ -2953,7 +2975,7 @@ function renderHeader(){
     <button class="tsec" onclick="turnuvaSecici()">
       <span class="tl">${l ? tSim(l) : '🏆'}</span>
       <span class="tt"><b>${l ? esc(l.ad) : esc(k.ad || 'Turnuva Merkezi')}</b>
-      <small><span class="dot ${bulut?(Store.bagli===false?'kop':''):'yerel'}"></span>${bulut && Store.bagli===false ? 'Bağlantı yok' : k.ad && l ? esc(k.ad) : (bulut?'Bulut':Store.mod==='hata'?'Bağlantı yok':'Yerel mod')} ▾</small></span>
+      <small><span class="dot ${bulut?(Store.bagli===false?'kop':''):'yerel'}"></span>${bulut && Store.bagli===false ? 'Bağlantı yok' : S.eski ? 'Güncelleniyor…' : k.ad && l ? esc(k.ad) : (bulut?'Bulut':Store.mod==='hata'?'Bağlantı yok':'Yerel mod')} ▾</small></span>
     </button>
     <div class="hsag">
       ${T ? `<button class="hbtn" title="TV modu" onclick="tvAc()">${ikon('tv')}</button>` : ''}
@@ -2969,6 +2991,7 @@ function renderNav(){
   $('#nav').innerHTML = brand + it.map(([k,t])=>`<button class="${aktif===k?'on':''}" onclick="git('${k}')">${ikon(k)}<span>${t}</span></button>`).join('');
 }
 function git(v){
+  if(!ayTerk()) return; S.ayP = S.tuP = null;
   S.view = v; window.scrollTo(0,0); render();
 }
 function bosHtml(){
@@ -3037,13 +3060,13 @@ function bugunHtml(){
   h += esitKartlari() + isvKart();
   const unut = yonetici() ? canli.filter(m=>m.oyT && m.oyT < bg) : [], gec = yonetici() ? ms.filter(gecmisMac) : [];
   if(unut.length) h += `<div class="uyari small"><b>🔴 Bitirilmemiş maç var.</b> ${unut.map(m=>esc(mTk(m,'ev').ad + ' - ' + mTk(m,'dep').ad)).join(', ')} önceki günden beri canlı görünüyor. Dokunup “Canlı maça dön” deyin, maçı bitirin ya da sıfırlayın. Bu uyarıyı yalnızca siz görürsünüz.</div>`;
-  if(gec.length) h += `<div class="sec"><h2>⏰ Sonucu girilmemiş maçlar</h2><span class="mut small">${gec.length} maç</span></div><div class="uyari small">Bu maçların günü geçti. Oynandıysa dokunup sonucunu girin; oynanmadıysa Ayarlar → Takvim bölümünden yeniden planlayın. Bu uyarıyı yalnızca siz görürsünüz.</div>` + mList(gec.map(m=>macKart(m)));
+  if(gec.length) h += `<div class="sec"><h2>⏰ Sonucu girilmemiş maçlar</h2><span class="mut small">${gec.length} maç</span></div><div class="uyari small">Bu maçların günü geçti. Oynandıysa dokunup sonucunu girin; oynanmadıysa Ayarlar → Yeniden planla sayfasından yeniden planlayın. Bu uyarıyı yalnızca siz görürsünüz.</div>` + mList(gec.map(m=>macKart(m)));
   if(canli.length) h += `<div class="sec"><h2>🔴 Şu an oynanıyor</h2></div>` + mList(canli.map(m=>macKart(m)));
   h += `<div class="sec"><h2>Bugün · ${tarihYaz(bg)}</h2></div>`;
   h += bugunM.length ? mList(bugunM.map(m=>macKart(m,{tarihYok:true}))) : `<div class="card empty small">Bugün planlanmış maç yok.</div>`;
   if(sonraki) h += `<div class="sec"><h2>Sıradaki maç günü</h2><span class="mut small">${tarihYaz(sonraki.g, true)}</span></div>` + mList(sonraki.ms.map(m=>macKart(m,{tarihYok:true})));
   const ert = ms.filter(m=>m.durum==='ertelendi' || (!m.tarih && !oynandi(m) && m.durum!=='canli'));
-  if(ert.length && yonetici()) h += `<div class="uyari">⚠️ ${ert.length} maçın tarihi yok (ertelenmiş). Ayarlar → Takvim bölümünden yeniden planlayabilirsiniz.</div>`;
+  if(ert.length && yonetici()) h += `<div class="uyari">⚠️ ${ert.length} maçın tarihi yok (ertelenmiş). Ayarlar → Yeniden planla sayfasından yeniden planlayabilirsiniz.</div>`;
   if(son.length) h += `<div class="sec"><h2>Son sonuçlar</h2><button class="lnk" onclick="git('fikstur')">Tümü →</button></div>` + mList(son.map(m=>macKart(m)));
   if(!lig) h += `<div class="sec"><h2>${usul()==='eleme' ? 'Turnuva ağacı' : 'Gruplar ve eleme'}</h2><button class="lnk" onclick="git('tablo')">Tümü →</button></div>${usul()==='grup' ? gruplarHtml() : ''}${usul()==='eleme' ? agacHtml({mod:'tur'}) : ''}`;
   else if(sira.length) h += `<div class="sec"><h2>Puan durumu</h2><button class="lnk" onclick="git('tablo')">Tam tablo →</button></div><div class="card">${tabloTablo(sira.slice(0,5), false)}</div>`;
@@ -3232,7 +3255,7 @@ function fiksturHtml(){
   const filtre = m => !tk || m.ev===tk || m.dep===tk;
   const secenek = Object.values(S.T.takimlar).sort((a,b)=>(a.sira||0)-(b.sira||0)).map(t=>`<option value="${t.id}" ${tk===t.id?'selected':''}>${esc(t.ad)}</option>`).join('');
   let h = `<div class="sec" style="margin-top:4px"><h2>Fikstür</h2>
-    <div class="row" style="gap:6px"><div class="seg"><button class="${S.fMod==='tur'?'on':''}" onclick="S.fMod='tur';render()">Tur</button><button class="${S.fMod==='tarih'?'on':''}" onclick="S.fMod='tarih';render()">Tarih</button></div>${S.T.kura && arr(S.T.kura.sira).length ? `<button class="ibtn" title="Kura törenini izle" onclick="kuraGoster(0,true)">🎬</button>` : ''}<button class="ibtn" title="İndir" onclick="indirMenu('fikstur')">⬇️</button></div></div>
+    <div class="row" style="gap:6px"><div class="seg"><button class="${S.fMod==='tur'?'on':''}" onclick="S.fMod='tur';render()">Tur</button><button class="${S.fMod==='tarih'?'on':''}" onclick="S.fMod='tarih';render()">Tarih</button></div><button class="ibtn" title="İndir" onclick="indirMenu('fikstur')">⬇️</button></div></div>
     <select class="inp" style="margin-bottom:10px" onchange="S.fTakim=this.value;render()"><option value="">Tüm takımlar</option>${secenek}</select>`;
   if(S.fMod==='tur' && !tk){
     h += `<div class="chips">${Array.from({length:turSay},(_,i)=>i+1).map(t=>`<button class="chip ${S.fTur===t?'on':''}" onclick="S.fTur=${t};render()">${esc(turAdi(t))}</button>`).join('')}</div>`;
@@ -3593,7 +3616,7 @@ function posterKart(t){
   const k = `<button class="pstk" onclick="posterAc('${t.id}')"><img src="${t.poster.k}" alt=""><span class="psa">${esc(t.ad)}</span></button>`;
   return yonetici() ? `<div class="pstw">${k}<div class="psi">${posterDegisDugme(t.id)}<button class="r" title="Posteri sil" aria-label="Posteri sil" onclick="posterSil('${t.id}')">🗑<span class="pyz">&nbsp;Sil</span></button></div></div>` : k;
 }
-function gizlilikAc(){ S.acik = {...(S.acik || {}), anaGizli:true}; git('ayarlar'); const e = document.querySelector('#main details[open]'); if(e) e.scrollIntoView({block:'center'}); }
+function gizlilikAc(){ git('ayarlar'); ayGit('gizli'); }
 function posterlerHtml(ts, seg){
   const ad = yonetici(), n = posterliler().length, gizli = ad && n && !(S.kurum||{}).posterGoster;
   return `<div class="sec" style="margin-top:4px"><h2>Posterler</h2><div class="row">${gizli ? `<button class="btn sm pstgz" title="Giriş yapmayanlar posterleri göremez. Değiştirmek için tıklayın." onclick="gizlilikAc()">🔒 Yalnızca siz görüyorsunuz</button>` : ''}<span class="mut small">${ad ? n + ' / ' + ts.length : n + ' poster'}</span>${seg}</div></div>
@@ -4123,6 +4146,7 @@ function girisAc(){
     <p class="small mut">İzleyiciler giriş yapmadan puan tablosunu, fikstürü ve istatistikleri görebilir.</p>`);
 }
 async function girisYap(){
+  if(!Store.auth){ toast('Bağlanılıyor, birazdan yeniden deneyin'); return; }
   try{ await Store.auth.signInWithEmailAndPassword($('#gE').value.trim(), $('#gS').value); sheetKapat(); toast('Hoş geldiniz'); }
   catch(e){ const k = String((e && e.code) || '');
     toast(/network/.test(k) ? 'İnternete ulaşılamadı, giriş yapılamadı' : /too-many/.test(k) ? 'Çok fazla deneme yapıldı, birkaç dakika bekleyin' : /invalid-email|missing-email/.test(k) ? 'E-posta adresi eksik ya da hatalı yazılmış' : 'Giriş başarısız: e-posta veya şifre hatalı'); }
@@ -4456,79 +4480,83 @@ async function turnuvaOlustur(){
   toast(canli ? 'Turnuva oluşturuldu, kura töreni bekleniyor' : 'Turnuva oluşturuldu: '+bek.length+' maç planlandı');
 }
 
-/* ===================== AYARLAR ===================== */
+/* ===================== AYARLAR =====================
+   Menü kutucuklardan oluşur ve tek ekrana sığar; her kutucuk kendi sayfasını açar.
+   Bütün sayfalar aynı kalıptadır: başlık, satırlar (solda ad, sağda denetim), altta Kaydet. */
+const AY_ALAN = {bilgi:['ad','aciklama','logo','logoImg'], puan:['puanG','puanB','puanM','sonucTip','hukmenSkor','skorAd'], olcut:['kriterler'], mac:['kadro','sahada','sure','macDevre','soyadKisalt','kartVar','kartSari','kartKirmizi'], takvim:['gunler','slotlar','sahaSayisi','gunlukMacMax','bitis'], tatil:['tatiller']};
+let A0 = '';
+const ayJ = () => JSON.stringify(Object.values(AY_ALAN).flat().map(k=>A[k] ?? null));
+function ayTerk(){ if(S.view!=='turnuvaAyar' || !A || ayJ() === A0) return true; if(!confirm('Yaptığınız değişiklikler kaydedilmedi. Kaydetmeden çıkılsın mı?')) return false; A = null; return true; }
+function tuGit(p){ if(!ayTerk()) return; S.tuP = p; window.scrollTo(0,0); render(); }
+function ayGit(p){ S.ayP = p; window.scrollTo(0,0); render(); }
+/* Telefonda sayfa tek ekrana sığana kadar satırlar sıkılaşır */
+function aySigdir(){
+  const e = document.querySelector('#main .ays'); if(!e) return; e.style.removeProperty('--d'); if(innerWidth > 600) return;
+  const tas = () => e.getBoundingClientRect().bottom + scrollY - $('#nav').getBoundingClientRect().top + 10;
+  for(let k = .96; k >= .68 && tas() > 0; k -= .04) e.style.setProperty('--d', k.toFixed(2));
+  if(tas() > 0) e.style.setProperty('--d', tas() > 130 ? '1' : '.68');
+}
+window.addEventListener('resize', ()=>{ const a = document.activeElement; if(!(a && /INPUT|TEXTAREA|SELECT/.test(a.tagName))) aySigdir(); });
+const ayKutu = (ik, ad, alt, is, c = '') => `<button class="ay-k ${c}" onclick="${is}"><i>${ik}</i><span><b>${ad}</b><small>${alt}</small></span></button>`;
+const aySayfa = (ad, geri, ic, kaydet) => `<div class="ays"><div class="ays-h"><button onclick="${geri}" aria-label="Geri">‹</button><h2>${ad}</h2></div>${ic}${kaydet ? `<button class="btn p blk ays-k" onclick="ayarKaydet('${kaydet}')">Kaydet</button>` : ''}</div>`;
+const ayListe = l => `<div class="card ays-l">${l.filter(Boolean).join('')}</div>`;
+const aySat = (ad, den, not) => `<div class="ays-s"><div><b>${ad}</b>${not ? `<small>${not}</small>` : ''}</div><div class="ays-c">${den}</div></div>`;
+const ayGenis = (ad, den, not) => `<div class="ays-s gn"><div><b>${ad}</b>${not ? `<small>${not}</small>` : ''}</div>${den}</div>`;
+const ayAnahtar = (key, acik) => `<label class="sw"><input type="checkbox" ${acik ? 'checked' : ''} onchange="A['${key}']=this.checked;render()"><i></i></label>`;
+const ayIkili = (key, l) => `<div class="seg">${l.map(([v, t, on])=>`<button class="${on ? 'on' : ''}" onclick="A['${key}']='${v}';render()">${t}</button>`).join('')}</div>`;
+function raporSayfa(geri){ return aySayfa('Raporlar ve çıktılar', geri, `<div class="card ays-l ays-r">${ciktiSatirlari(['tablo','fikstur','gunluk','hafta','istatistik','kadro','kartlar','foy','rapor','belge'])}${gorselSatirlari()}</div>`); }
 function ayarlarHtml(){
-  if(!A) A = {kartSari:3, kartKirmizi:1, ...kopya(S.T.ayar)};
-  const ms = Object.values(S.T.maclar), oynanan = ms.filter(m=>oynandi(m) || m.durum==='canli').length;
-  const ert = ms.filter(m=>!oynandi(m) && m.durum!=='canli' && !m.tarih).length;
-  const link = izleyiciLink();
-  return `<button class="btn sm" style="margin-bottom:10px" onclick="git('ayarlar')">← Ayarlar</button>
-  <div class="sec" style="margin-top:4px"><h2>${tSimSat(S.T.ayar)} ${esc(S.T.ayar.ad)}</h2><span class="mut small">Turnuva ayarları</span></div>
-  <details class="card acc" ${accAcik('genel')} ontoggle="accTog('genel',this)"><summary><span class="ai">📝</span><span class="at"><b>Turnuva bilgileri</b><small>Ad, açıklama, logo</small></span></summary><div class="ab">
-    <div class="fld"><label>Turnuva adı</label><input class="inp" data-a="ad" value="${esc(A.ad)}"></div>
-    <div class="fld"><label>Açıklama</label><input class="inp" data-a="aciklama" value="${esc(A.aciklama||'')}"></div>
-    <div class="fld"><label>Turnuva logosu / simgesi</label>${tLogoAlan(A, 'A')}<div class="emg">${['🏆','⚽','🥇','🏅','🎯','🏀','🏐','🏓','♟️','⭐','🔥','👑'].map(e=>`<button style="${!A.logoImg && A.logo===e?'outline:3px solid var(--pri3)':''}" onclick="A.logo='${e}';A.logoImg=null;render()">${e}</button>`).join('')}</div></div>
-    <button class="btn p blk" onclick="ayarKaydet('genel')">Kaydet</button></div></details>
-
-  <details class="card acc" ${accAcik('kural')} ontoggle="accTog('kural',this)"><summary><span class="ai">⚖️</span><span class="at"><b>Kurallar ve puanlama</b><small>Puanlar, maç süresi, eşitlik kriterleri</small></span></summary><div class="ab">
-    <div class="grid2" style="grid-template-columns:repeat(3,1fr)">
-      <div class="fld"><label>Galibiyet</label>${stepper('a','puanG',0,10)}</div><div class="fld"><label>Beraberlik</label>${stepper('a','puanB',0,10)}</div><div class="fld"><label>Yenilgi</label>${stepper('a','puanM',0,10)}</div></div>
-    <div class="fld"><label>Sonuç girişi</label><div class="grid2"><button class="btn ${A.sonucTip!=='kazanan'?'p':''}" onclick="A.sonucTip='skor';render()">Skorlu (2-1 gibi)</button><button class="btn ${A.sonucTip==='kazanan'?'p':''}" onclick="A.sonucTip='kazanan';render()">Sadece kazanan</button></div>
-      <div class="hint">“Sadece kazanan” seçilirse skor girilmez; maçta kazanan tarafa (ya da berabere) dokunmak yeterlidir.</div></div>
-    <div class="grid2"><div class="fld"><label>Hükmen skoru</label>${stepper('a','hukmenSkor',1,20)}</div>
-      <div class="fld"><label>Skor birimi</label><select class="inp" onchange="A.skorAd=this.value">${['Gol','Sayı','Set','Puan'].map(x=>`<option ${A.skorAd===x?'selected':''}>${x}</option>`).join('')}</select></div>
-      <div class="fld"><label>Kadro</label>${stepper('a','kadro',1,40)}</div><div class="fld"><label>Sahadaki oyuncu</label>${stepper('a','sahada',1,20)}</div>
-      <div class="fld"><label>Süre (dk, 0=süresiz)</label>${stepper('a','sure',0,90)}</div><div class="fld"><label>Devre sayısı</label>${stepper('a','macDevre',1,5)}</div></div>
-    <div class="fld"><label>Puan eşitliğinde sıralama</label>${kriterEditor('a')}</div>
-    ${toggle('a','soyadKisalt','İzleyicide soyadını kısalt','Herkese açık sayfada “Ali Y.” şeklinde görünür.')}
-    <div class="tog"><div><b style="font-size:15px">Kart ve ceza takibi</b><div class="hint small mut">Canlı maçta sarı/kırmızı kart düğmeleri çıkar. Kartları ve cezaları yalnızca siz görürsünüz.</div></div><label class="sw"><input type="checkbox" ${A.kartVar?'checked':''} onchange="A.kartVar=this.checked;render()"><i></i></label></div>
-    ${A.kartVar ? `<div class="grid2"><div class="fld"><label>Kaç sarı 1 maç ceza? (0=yok)</label>${stepper('a','kartSari',0,10)}</div><div class="fld"><label>Kırmızı kart cezası (maç)</label>${stepper('a','kartKirmizi',1,5)}</div></div>` : ''}
-    <button class="btn p blk" onclick="ayarKaydet('kural')">Kaydet</button></div></details>
-
-  <details class="card acc" ${accAcik('takvim')} ontoggle="accTog('takvim',this)"><summary><span class="ai">🗓️</span><span class="at"><b>Takvim ve maç saatleri</b><small>Günler, saatler, tatiller, yeniden planlama</small></span></summary><div class="ab">
-    <div class="fld"><label>Oyun günleri</label>${gunSecici('a')}</div>
-    <div class="fld"><label>Maç saatleri</label>${slotEditor('a')}</div>
-    <div class="grid2"><div class="fld"><label>Aynı anda oynanan maç</label>${stepper('a','sahaSayisi',1,10)}</div><div class="fld"><label>Takım günde en fazla</label>${stepper('a','gunlukMacMax',1,5)}</div>
-      <div class="fld"><label>Bitiş tarihi</label><input class="inp" type="date" data-a="bitis" value="${A.bitis||''}"></div></div>
-    <div class="fld"><label>Tatil / maç yapılmayacak günler</label>${tatilEditor('a')}</div>
-    <button class="btn p blk" onclick="ayarKaydet('takvim')">Takvim ayarlarını kaydet</button>
-    <div style="border-top:1px solid var(--line);margin:16px 0 12px"></div>
-    <b>Yeniden planla</b><p class="small mut" style="margin:4px 0 8px">Oynanmış maçlara dokunulmaz. ${ert?`<b style="color:#8a6400">${ert} maçın tarihi yok.</b>`:''}</p>
-    <div class="fld"><label>Şu tarihten itibaren</label><input class="inp" type="date" id="ypBas" value="${bugun()}"></div>
-    <div class="grid2"><button class="btn" onclick="yenidenPlanla('ertelenen')">Sadece ertelenenler</button><button class="btn a" onclick="yenidenPlanla('kalan')">Tüm kalan maçlar</button></div>
-  </div></details>
-
-  <details class="card acc" ${accAcik('paylas')} ontoggle="accTog('paylas',this)"><summary><span class="ai">🔗</span><span class="at"><b>Paylaşım</b><small>İzleyici bağlantısı, QR kod, TV modu</small></span></summary><div class="ab">
-    ${link ? `<p class="small mut" style="margin-top:0">İzleyici bağlantısı (veliler, öğrenciler, öğretmenler):</p>
-      <div class="row" style="margin-bottom:10px"><input class="inp" readonly value="${esc(link)}" onclick="this.select()"><button class="btn" onclick="navigator.clipboard.writeText('${esc(link)}');toast('Bağlantı kopyalandı')">Kopyala</button></div>
-      <div style="text-align:center"><div id="qr"></div><p class="small mut">Okul panosuna asmak için QR kodu</p></div>
-      <div class="grid2"><button class="btn" onclick="qrIndir()">QR indir</button><button class="btn" onclick="tvAc()">📺 TV modu</button></div>`
-      : `<p class="small mut">Dosyayı GitHub Pages'e yükledikten sonra izleyici bağlantısı ve QR kodu burada görünür.</p><button class="btn" onclick="tvAc()">📺 TV modu</button>`}
-    ${Store.mod==='bulut' ? `<div class="tog" style="margin-top:8px"><div><b style="font-size:15px">Varsayılan turnuva</b><div class="hint small mut">Bağlantıyı turnuva belirtmeden açanlar ${S.aktif===S.tid?'<b>bu turnuvayı</b>':'başka bir turnuvayı'} görür.</div></div>${S.aktif===S.tid?'<span class="badge" style="background:#e7f3ec;color:var(--pri2)">Yayında</span>':`<button class="btn sm" onclick="Store.set('aktif',S.tid);toast('Varsayılan yapıldı')">Bunu yap</button>`}</div>` : ''}
-  </div></details>
-
-  <details class="card acc" ${accAcik('veri')} ontoggle="accTog('veri',this)"><summary><span class="ai">💾</span><span class="at"><b>Veri</b><small>Yedek, fikstürü yeniden çek, sil</small></span></summary><div class="ab">
-    <button class="btn p blk" style="margin-bottom:10px" onclick="gecmisAc()">↩️ İşlem geçmişi ve geri al</button>
-    <button class="btn blk" onclick="yedekIndir()">⬇️ Yedek indir (JSON)</button>
-    ${!oynanan ? `<button class="btn a blk" style="margin-top:10px" onclick="kuraHazirla()">🎬 Canlı kura töreniyle yeniden çek</button><button class="btn blk" style="margin-top:8px" onclick="fiksturYeniden()">🎲 Fikstürü hemen yeniden çek</button><p class="hint small mut">Henüz maç oynanmadığı için kura yeniden çekilebilir.</p>` : `
-    <div class="sifirla"><b>♻️ Sonuçları sıfırla ve yeniden çek</b>
-      <p>${oynanan} maçın sonucu girilmiş. Sıfırlarsanız tüm skorlar, goller ve maçın oyuncusu seçimleri silinir; takımlar, oyuncular ve ayarlar kalır. Öncesinde yedek almanız önerilir.</p>
-      <div class="grid2"><button class="btn a" onclick="turnuvaSifirla('canli')">🎬 Canlı kurayla</button><button class="btn" onclick="turnuvaSifirla('hemen')">🎲 Hemen çek</button></div></div>`}
-    <button class="btn r blk" style="margin-top:10px" onclick="turnuvaSil()">Turnuvayı sil</button>
-  </div></details>
-  <details class="card acc" ${accAcik('rapor')} ontoggle="accTog('rapor',this)"><summary><span class="ai">📄</span><span class="at"><b>Raporlar ve çıktılar</b><small>PDF, Excel, posterler ve logolar</small></span></summary><div class="ab">${ciktiSatirlari(['tablo','fikstur','gunluk','hafta','istatistik','kadro','kartlar','foy','rapor','belge'])}${gorselSatirlari()}</div></details>`;
+  if(!A){ A = {kartSari:3, kartKirmizi:1, ...kopya(S.T.ayar)}; A0 = ayJ(); }
+  const T = S.T, a = T.ayar, ms = Object.values(T.maclar), oynanan = ms.filter(m=>oynandi(m) || m.durum==='canli').length, ert = ms.filter(m=>!oynandi(m) && m.durum!=='canli' && !m.tarih).length, p = S.tuP, G = 'tuGit(null)', bas = oynanan > 0;
+  if(p==='rapor') return raporSayfa(G);
+  if(p==='bilgi') return aySayfa('Turnuva bilgileri', G, ayListe([ayGenis('Turnuva adı', `<input class="inp" data-a="ad" value="${esc(A.ad)}">`), ayGenis('Açıklama', `<input class="inp" data-a="aciklama" value="${esc(A.aciklama||'')}" placeholder="Örn. 3. sınıflar">`),
+    ayGenis('Logo ya da simge', tLogoAlan(A, 'A') + `<div class="ays-e">${['🏆','⚽','🥇','🏅','🎯','🏀','🏐','🏓','♟️','⭐','🔥','👑'].map(e=>`<button class="${!A.logoImg && A.logo===e ? 'on' : ''}" onclick="A.logo='${e}';A.logoImg=null;render()">${e}</button>`).join('')}</div>`)]), 'bilgi');
+  if(p==='puan') return aySayfa('Puanlama', G, (usul()==='eleme' ? '' : ayListe([aySat('Galibiyet', stepper('a','puanG',0,10)), aySat('Beraberlik', stepper('a','puanB',0,10)), aySat('Yenilgi', stepper('a','puanM',0,10))])) + ayListe([
+    aySat('Sonuç girişi', ayIkili('sonucTip', [['skor','Skorlu',A.sonucTip!=='kazanan'],['kazanan','Yalnız kazanan',A.sonucTip==='kazanan']])),
+    A.sonucTip==='kazanan' ? '' : aySat('Skor birimi', `<select class="inp" onchange="A.skorAd=this.value">${['Gol','Sayı','Set','Puan'].map(x=>`<option ${A.skorAd===x?'selected':''}>${x}</option>`).join('')}</select>`),
+    aySat('Hükmen skoru', stepper('a','hukmenSkor',1,20), `Kazanan ${esc(A.hukmenSkor ?? 3)}-0 alır`)]), 'puan');
+  if(p==='olcut') return aySayfa('Eşitlikte sıralama', G, `<div class="ays-kr">${kriterEditor('a')}</div>`, 'olcut');
+  if(p==='mac') return aySayfa('Maç kuralları', G, ayListe([aySat('Maç süresi', stepper('a','sure',0,90), 'Dakika, 0 = süresiz'), aySat('Devre sayısı', stepper('a','macDevre',1,5)), aySat('Kadro', stepper('a','kadro',1,40), 'Takımdaki oyuncu sayısı'), aySat('Sahadaki oyuncu', stepper('a','sahada',1,20))]) + ayListe([
+    aySat('İzleyicide soyadını kısalt', ayAnahtar('soyadKisalt', A.soyadKisalt !== false), 'Herkese “Ali Y.” görünür'),
+    aySat('Kart ve ceza takibi', ayAnahtar('kartVar', !!A.kartVar), 'Kartları yalnızca siz görürsünüz'),
+    A.kartVar ? aySat('Kaç sarı 1 maç ceza?', stepper('a','kartSari',0,10), '0 = ceza yok') : '', A.kartVar ? aySat('Kırmızı kart cezası', stepper('a','kartKirmizi',1,5), 'Maç') : '']), 'mac');
+  if(p==='takvim') return aySayfa('Günler ve saatler', G, ayListe([ayGenis('Oyun günleri', gunSecici('a')), ayGenis('Maç saatleri', slotEditor('a'))]) + ayListe([aySat('Aynı anda oynanan maç', stepper('a','sahaSayisi',1,10)), aySat('Takım günde en fazla', stepper('a','gunlukMacMax',1,5), 'Maç'), aySat('Bitiş tarihi', `<input class="inp" type="date" data-a="bitis" value="${A.bitis||''}">`)]) + `<p class="small mut ays-n">Kaydetmek var olan maçların tarihini değiştirmez. Değiştirmek için Yeniden planla sayfasını kullanın.</p>`, 'takvim');
+  if(p==='tatil') return aySayfa('Tatil günleri', G, `<div class="card">${tatilEditor('a')}</div>`, 'tatil');
+  if(p==='plan') return aySayfa('Yeniden planla', G, `<div class="bilgi">Oynanmış maçlara dokunulmaz, yalnızca tarih ve saatler değişir.${ert ? ` <b>${ert} maçın tarihi yok.</b>` : ''}</div>` + ayListe([aySat('Şu tarihten itibaren', `<input class="inp" type="date" id="ypBas" value="${bugun()}">`)]) + `<button class="btn p blk" onclick="yenidenPlanla('ertelenen')">Yalnızca ertelenenleri planla</button><button class="btn blk" style="margin-top:8px" onclick="yenidenPlanla('kalan')">Kalan bütün maçları planla</button>`);
+  if(p==='paylas'){ const link = izleyiciLink(); return aySayfa('Paylaşım ve TV', G, (link ? `<div class="card" style="text-align:center"><div id="qr"></div><p class="small mut" style="margin:6px 0 10px">Veli, öğrenci ve öğretmenler bu adresten izler. QR kodu okul panosuna asabilirsiniz.</p><input class="inp" readonly value="${esc(link)}" onclick="this.select()">
+      <div class="grid2" style="margin-top:8px"><button class="btn p" onclick="navigator.clipboard.writeText('${esc(link)}').then(()=>toast('Bağlantı kopyalandı'),()=>toast('Kopyalanamadı, adresi elle seçin'))">🔗 Kopyala</button><button class="btn" onclick="qrIndir()">⬇️ QR indir</button></div></div>` : '<div class="bilgi">Site yayınlandığında izleyici bağlantısı ve QR kodu burada görünür.</div>')
+    + ayListe([aySat('TV modu', '<button class="btn sm" onclick="tvAc()">📺 Aç</button>', 'Tahta ve televizyon için'), Store.mod==='bulut' ? aySat('Varsayılan turnuva', S.aktif===S.tid ? '<span class="badge" style="background:#e7f3ec;color:var(--pri2)">Bu turnuva</span>' : `<button class="btn sm" onclick="Store.set('aktif',S.tid);toast('Varsayılan yapıldı')">Bunu yap</button>`, 'Site ilk açıldığında görünen') : ''])); }
+  if(p==='kura'){ const tor = T.kura && arr(T.kura.sira).length && ms.length; return aySayfa('Kura çekimi', G, (bas ? `<div class="uyari"><b>🔒 Kura kapalı.</b> Maçlar başladığı için yeniden kura çekilemez.</div>` : !ms.length ? `<div class="bilgi">Kura henüz çekilmedi. Töreni <b>Bugün</b> ekranından başlatabilirsiniz.</div><button class="btn p blk" onclick="git('bugun')">Bugün ekranına git</button>`
+      : `<div class="uyari"><b>⚠️ Kura zaten çekilmiş.</b> Yeniden çekerseniz bütün eşleşmeler, tarihler ve saatler değişir. İlk maç başlayınca bu bölüm kilitlenir.</div><button class="btn blk" onclick="kuraHazirla()">🎬 Canlı törenle yeniden çek</button><button class="btn blk" style="margin-top:8px" onclick="fiksturYeniden()">🎲 Hemen yeniden çek</button>`)
+    + (tor ? `<div style="margin-top:14px">${ayListe([aySat('Kura törenini izle', '<button class="btn sm" onclick="kuraGoster(0,true)">▶ İzle</button>', 'Eski törenin tekrarıdır, fikstürü değiştirmez')])}</div>` : '')); }
+  if(p==='veri') return aySayfa('Geçmiş ve yedek', G, ayListe([aySat('İşlem geçmişi', '<button class="btn sm p" onclick="gecmisAc()">↩️ Aç</button>', 'Yanlış girilen sonucu geri alın'), aySat('Bu turnuvanın yedeği', '<button class="btn sm" onclick="yedekIndir()">⬇️ İndir</button>', 'Ayarlar → Yedekleme’den geri yüklenir')]));
+  if(p==='sil') return aySayfa('Sıfırla ve sil', G, `<div class="uyari">Bu sayfadaki işlemler yazılı onay ister. Önce yedek almanız önerilir.</div>` + ayListe([aySat('Sonuçları sıfırla', `<button class="btn sm r" ${bas ? '' : 'disabled'} onclick="turnuvaSifirla()">Sıfırla</button>`, bas ? `${oynanan} maçın skoru silinir, eşleşmeler kalır` : 'Henüz sonuç girilmedi'), aySat('Turnuvayı sil', '<button class="btn sm r" onclick="turnuvaSil()">Sil</button>', 'Geri alınamaz')]));
+  const g = arr(a.gunler), sl = arr(a.slotlar), tt = arr(a.tatiller).length;
+  return aySayfa('Turnuva ayarları', "git('ayarlar')", `<div class="ay-g">
+    ${ayKutu(tSim(a), esc(a.ad), 'Ad, açıklama, logo', "tuGit('bilgi')", 'tam')}
+    ${ayKutu('🔢', 'Puanlama', usul()==='eleme' ? 'Sonuç girişi, hükmen' : `${a.puanG ?? 3} / ${a.puanB ?? 1} / ${a.puanM ?? 0} puan`, "tuGit('puan')")}
+    ${usul()==='eleme' ? '' : ayKutu('⚖️', 'Eşitlik', `${arr(a.kriterler).length} ölçüt`, "tuGit('olcut')")}
+    ${ayKutu('⏱️', 'Maç kuralları', +a.sure ? `${a.sure} dk, ${a.macDevre || 1} devre` : 'Süresiz', "tuGit('mac')")}
+    ${ayKutu('🗓️', 'Gün ve saat', `${g.length} gün, ${sl.length} saat`, "tuGit('takvim')")}
+    ${ayKutu('🏖️', 'Tatiller', tt ? tt + ' kayıt' : 'Yok', "tuGit('tatil')")}
+    ${ayKutu('🔄', 'Yeniden planla', ert ? `<u>${ert} maç tarihsiz</u>` : 'Maç tarihleri', "tuGit('plan')")}
+    ${ayKutu('🔗', 'Paylaşım, TV', 'Bağlantı, QR', "tuGit('paylas')")}
+    ${ayKutu('📄', 'Raporlar', 'PDF, Excel, resim', "tuGit('rapor')")}
+    ${ayKutu('🎲', 'Kura', bas ? '🔒 Kapalı' : ms.length ? 'Çekildi' : 'Bekliyor', "tuGit('kura')")}
+    ${ayKutu('↩️', 'Geçmiş, yedek', 'Geri al, indir', "tuGit('veri')")}
+    ${ayKutu('🗑️', 'Sıfırla, sil', 'Dikkatli kullanın', "tuGit('sil')", 'kr')}</div>`);
 }
 async function ayarKaydet(bolum){
-  const alan = {genel:['ad','aciklama','logo','logoImg'], kural:['puanG','puanB','puanM','hukmenSkor','skorAd','sonucTip','kadro','sahada','sure','macDevre','kriterler','soyadKisalt','kartVar','kartSari','kartKirmizi'], takvim:['gunler','slotlar','sahaSayisi','gunlukMacMax','bitis','tatiller']}[bolum];
-  if(bolum==='genel' && !String(A.ad||'').trim()){ toast('Turnuva adı boş olamaz'); return; }
+  const alan = AY_ALAN[bolum];
+  if(bolum==='bilgi' && !String(A.ad||'').trim()){ toast('Turnuva adı boş olamaz'); return; }
   if(bolum==='takvim' && (!arr(A.slotlar).length || !arr(A.gunler).length)){ toast('En az bir gün ve bir saat olmalı'); return; }
   const up = {}; alan.forEach(k=>{ let v = A[k]; if(typeof v==='number' && isNaN(v)) v = 0; if(v==='' && ['puanG','puanB','puanM','hukmenSkor','kadro','sahada','sure','macDevre','sahaSayisi','gunlukMacMax'].includes(k)) v = 0; up[tp('ayar/'+k)] = v ?? null; });
-  if(bolum==='genel'){ up['liste/'+S.tid+'/ad'] = A.ad.trim(); up['liste/'+S.tid+'/logo'] = A.logo; up['liste/'+S.tid+'/logoImg'] = A.logoImg || null; }
-  if(bolum==='kural' && (S.kurum||{}).ayrik && (A.soyadKisalt===false) !== (S.T.ayar.soyadKisalt===false)){   // herkese açık adlar yeni ayara göre yeniden yazılır
+  if(bolum==='bilgi'){ up['liste/'+S.tid+'/ad'] = A.ad.trim(); up['liste/'+S.tid+'/logo'] = A.logo; up['liste/'+S.tid+'/logoImg'] = A.logoImg || null; }
+  if(bolum==='mac' && (S.kurum||{}).ayrik && (A.soyadKisalt===false) !== (S.T.ayar.soyadKisalt===false)){   // herkese açık adlar yeni ayara göre yeniden yazılır
     if(!S.adlar){ toast('Adlar yükleniyor, birazdan yeniden deneyin'); return; }
     Object.values(S.T.takimlar).forEach(t=>Object.values(t.oyuncular).forEach(p=>{ up[tp(`takimlar/${t.id}/oyuncular/${p.id}/ad`)] = A.soyadKisalt===false ? p.ad : kisaAd(p.ad); }));
   }
-  await Store.update(up); toast('Kaydedildi');
+  await Store.update(up); A = null; S.tuP = null; render(); toast('Kaydedildi');
 }
 async function yenidenPlanla(tur){
   const bas = $('#ypBas').value || bugun(), bg = bugun();
@@ -4552,19 +4580,29 @@ async function yenidenPlanla(tur){
   await Store.update(gecmisYaz(up, `${bek.length} maç yeniden planlandı`));
   toast(`${bek.length - p.yerlesmeyen} maç planlandı${p.tasan?`, ${p.tasan} maç bitiş tarihini aşıyor`:''}`);
 }
-async function turnuvaSifirla(mod){
-  const n = Object.values(S.T.maclar).filter(m=>oynandi(m) || m.durum==='canli').length;
-  if(prompt(`${n} maçın sonucu ve tüm istatistikler silinecek.\nYanlışlıkla yaparsanız Ayarlar → Veri → İşlem geçmişinden geri alabilirsiniz.\n\nOnaylamak için SIFIRLA yazın:`) !== 'SIFIRLA'){ toast('İptal edildi'); return; }
-  try{ Object.keys(S.T.maclar).forEach(id=>localStorage.removeItem('tm_kr_'+id)); }catch(e){}
-  if(mod === 'canli'){
-    await Store.update(kuraTemiz(gecmisYaz({[tp('maclar')]:null, [tp('baylar')]:null, [tp('gruplar')]:null, [tp('kura')]:{durum:'bekliyor'}}, 'Sonuçlar sıfırlandı', true)));
-    S.view = 'bugun'; S.fTur = null; render(); toast('Sonuçlar sıfırlandı, turnuva canlı kura töreni bekliyor');
-  } else {
-    await fiksturYeniden(true);
-  }
+/* Maç başladıysa kura hiçbir yoldan çekilemez; önce sonuçların sıfırlanması gerekir */
+const ligBasladi = () => !!S.T && Object.values(S.T.maclar).some(m=>oynandi(m) || m.durum==='canli');
+function kuraIzin(){
+  if(!yonetici() || !S.T) return false;
+  if(ligBasladi()){ alert('Maçlar başladığı için kura çekilemez.'); return false; }
+  if(!Object.keys(S.T.maclar).length) return true;
+  if(String(prompt('DİKKAT: Kura zaten çekilmiş ve fikstür hazır.\n\nYeniden çekerseniz bütün eşleşmeler, tarihler ve saatler değişir.\n\nDevam etmek için KURA yazın:') || '').trim().toLocaleUpperCase('tr') === 'KURA') return true;
+  toast('Kura çekilmedi, fikstür aynı kaldı'); return false;
 }
-async function fiksturYeniden(onayli){
-  if(!onayli && !confirm('Kura yeniden çekilecek ve tüm maçlar yeniden planlanacak. Emin misiniz?')) return;
+/* Yalnızca sonuçları siler: eşleşmeler, tarihler, takımlar ve oyuncular kalır */
+async function turnuvaSifirla(){
+  const n = Object.values(S.T.maclar).filter(m=>oynandi(m) || m.durum==='canli').length; if(!n){ toast('Silinecek sonuç yok'); return; }
+  if(String(prompt(`${n} maçın sonucu ve tüm istatistikler silinecek. Eşleşmeler ve tarihler kalır.\nYanlışlıkla yaparsanız İşlem geçmişinden geri alabilirsiniz.\n\nOnaylamak için SIFIRLA yazın:`) || '').trim().toLocaleUpperCase('tr') !== 'SIFIRLA'){ toast('İptal edildi'); return; }
+  const M = {}, by = kopya(S.T.baylar) || {};
+  Object.entries(S.T.maclar).forEach(([id, m0])=>{ if(isv() && m0.tur > 1) return; const m = kopya(m0); try{ localStorage.removeItem('tm_kr_' + id); }catch(e){}
+    ['id','olaylar','mvp','kazanan','kNot','krono','oyEv','oyDep','oyT'].forEach(k=>{ delete m[k]; }); Object.assign(m, {durum:m.tarih ? 'planli' : 'ertelendi', evGol:0, depGol:0});
+    if(m.asama==='eleme') [['ev','evK'],['dep','depK']].forEach(([y, k])=>{ if(!String(m[k] || '').startsWith('tk:')) m[y] = null; }); M[id] = m; });
+  if(isv()) Object.keys(by).forEach(k=>{ if(k !== 't1') delete by[k]; });
+  await Store.update(kuraTemiz(gecmisYaz({[tp('maclar')]:M, [tp('baylar')]:Object.keys(by).length ? by : null, [tp('yayin')]:null}, 'Sonuçlar sıfırlandı', true)));
+  S.fTur = null; render(); toast('Sonuçlar sıfırlandı');
+}
+async function fiksturYeniden(){
+  if(!kuraIzin()) return;
   const ids = Object.values(S.T.takimlar).sort((a,b)=>(a.sira||0)-(b.sira||0)).map(t=>t.id), a = S.T.ayar;
   await kuraAnimasyon(ids.map(takim));
   const f = fiksturHazirla(a.kura!=='sirali' ? karistir(ids.slice()) : ids, a, a.baslangic > bugun() ? a.baslangic : bugun(), basOpt(a.baslangic > bugun() ? a.baslangic : bugun()));
@@ -4680,50 +4718,32 @@ function qrIndir(){ const el = $('#qr'); const src = el && (el.querySelector('ca
 
 /* ===================== AYARLAR ANA EKRANI ===================== */
 function ayarAnaHtml(){
-  const k = S.kurum || {};
-  const ks = Object.keys(S.liste).sort((a,b)=>(S.liste[b].olusturma||0)-(S.liste[a].olusturma||0));
-  const yer = [k.ilce, k.il].filter(Boolean).join(' / ');
-  const ac = (key, ik, bas, alt, ic) => `<details class="card acc" ${accAcik(key)} ontoggle="accTog('${key}',this)"><summary><span class="ai">${ik}</span><span class="at"><b>${bas}</b><small>${alt}</small></span></summary><div class="ab">${ic}</div></details>`;
-  const kur = kurKart(true);
-  return `<div class="sec" style="margin-top:4px"><h2>Ayarlar</h2>${Store.mod==='bulut' ? (Store.bagli===false ? `<span class="ay-dur">● Bağlantı yok</span>` : `<span class="ay-dur on">● Bulut</span>`) : `<span class="ay-dur">● Yerel mod</span>`}</div>
+  const k = S.kurum || {}, ks = Object.keys(S.liste).sort((a,b)=>(S.liste[b].olusturma||0)-(S.liste[a].olusturma||0)), yer = [k.ilce, k.il].filter(Boolean).join(' / '), p = S.ayP, G = 'ayGit(null)', c = S.liste[S.tid];
+  if(p==='rapor' && S.T) return raporSayfa(G);
+  if(p==='liste') return aySayfa('Turnuvalar', G, `<div class="card ay-tl">${ks.map(id=>{ const l = S.liste[id]; return `<button class="ay-t ${S.tid===id ? 'acik' : ''}" onclick="turnuvaAyarAc('${id}')"><span class="ay-tlg">${tSim(l)}</span><span class="ay-tm"><b>${esc(l.ad)}</b><small>${esc(l.tur||'')}${l.olusturma ? ' · ' + new Date(l.olusturma).toLocaleDateString('tr-TR') : ''}</small></span><span class="ay-ok">›</span></button>`; }).join('') || '<div class="mut small" style="padding:10px 4px">Henüz turnuva yok.</div>'}</div><button class="btn p blk" onclick="wizardBaslat()">+ Yeni turnuva</button>`);
+  if(p==='yedek') return aySayfa('Yedekleme', G, `<div class="bilgi">Bütün turnuvalar, takımlar, oyuncular, fotoğraflar, posterler ve sonuçlar tek dosyada saklanır. ${sonYedek() ? 'Son yedek: <b>' + esc(sonYedek()) + '</b>' : '<b>Henüz yedek alınmadı.</b>'}</div>` + ayListe([aySat('Yedek al', '<button class="btn sm p" onclick="tamYedekIndir()">⬇️ İndir</button>', 'Dosyayı güvenli bir yerde saklayın'), aySat('Geri yükle', '<label class="btn sm" style="cursor:pointer">⬆️ Dosya seç<input type="file" accept=".json,application/json" hidden onchange="yedekYukle(this)"></label>', 'Ekleme ya da değiştirme sonra sorulur')]));
+  if(p==='gizli') return aySayfa('Gizlilik', G, `<div class="card">${kurumToggle('fotoGoster', 'İzleyicide oyuncu fotoğrafları', 'Kapalıyken fotoğraf yerine simge görünür. Açmadan önce veli izni alın.', false)}${kurumToggle('posterGoster', 'İzleyicide takım posterleri', 'Kapalıyken posterleri yalnızca siz görürsünüz. Açmadan önce veli izni alın.', false)}${gizliBolum()}</div>`);
+  if(p==='hesap') return aySayfa('Hesap', G, Store.user ? ayListe([aySat('Yönetici', `<span class="small mut">${esc(Store.user.email)}</span>`)]) + '<button class="btn r blk" onclick="cikis()">Çıkış yap</button>' : '<button class="btn p blk" onclick="girisAc()">Giriş yap</button>');
+  return `<div class="ays"><div class="ays-h ana"><h2>Ayarlar</h2>${Store.mod==='bulut' ? (Store.bagli===false ? `<span class="ay-dur">● Bağlantı yok</span>` : `<span class="ay-dur on">● Bulut</span>`) : `<span class="ay-dur">● Yerel mod</span>`}</div>
   ${Store.mod==='yerel' ? `<div class="uyari small" style="padding:8px 10px">Veriler yalnızca bu tarayıcıda. İzleyicilerin takip edebilmesi için Firebase bağlantısı gerekli.</div>` : ''}
-  <button class="card ay-kurum" onclick="kurumForm()">
-    ${kurumLogo(46) || '<span class="lg" style="width:46px;height:46px;font-size:36px">🏫</span>'}
-    <span class="ay-km"><b>${esc(k.ad || 'Kurum adı girilmedi')}</b><small>${esc([k.altBaslik, yer, k.egitimYili ? k.egitimYili + ' Eğitim-Öğretim Yılı' : ''].filter(Boolean).join(' · ') || 'Logo, ad ve alt başlığı ekleyin')}</small></span>
-    <span class="ay-ok">✏️</span></button>
-
-  <div class="sec"><h2>Turnuvalar</h2><button class="btn sm p" onclick="wizardBaslat()">+ Yeni</button></div>
-  ${(()=>{ const liste = ks.map(id=>{ const l = S.liste[id];
-    return `<button class="ay-t ${S.tid===id ? 'acik' : ''}" onclick="turnuvaAyarAc('${id}')"><span class="ay-tlg">${tSim(l)}</span>
-      <span class="ay-tm"><b>${esc(l.ad)}</b><small>${esc(l.tur||'')}${l.olusturma ? ' · ' + new Date(l.olusturma).toLocaleDateString('tr-TR') : ''}</small></span>
-      <span class="ay-ok">›</span></button>`; }).join('');
-    if(ks.length < 2) return `<div class="card ay-tl">${liste || '<div class="mut small" style="padding:10px 4px">Henüz turnuva yok. “+ Yeni” ile başlayın.</div>'}</div>`;
-    const c = S.liste[S.tid] || {};
-    return ac('anaTur', tSim(c), `${ks.length} turnuva`, 'Açık olan: ' + esc(c.ad || '—'), `<div class="ay-tl ay-tla">${liste}</div>`); })()}
-
-  <div class="sec"><h2>Genel</h2></div>
-  ${S.T ? ac('anaRapor', '📄', 'Raporlar ve çıktılar', esc(S.T.ayar.ad) + ' · PDF, Excel, posterler ve logolar', ciktiSatirlari(['tablo','fikstur','gunluk','hafta','istatistik','kadro','kartlar','foy','rapor','belge']) + gorselSatirlari()) : ''}
-  ${ac('anaYedek', '💾', 'Yedekleme', sonYedek() ? 'Son yedek: ' + esc(sonYedek()) : 'Henüz yedek alınmadı',
-    `<p class="small mut" style="margin:0 0 10px">Kurum bilgileri, bütün turnuvalar, takımlar, oyuncular, fotoğraflar, posterler ve maç sonuçları tek dosyada saklanır.</p>
-     <div class="grid2"><button class="btn p" onclick="tamYedekIndir()">⬇️ Yedek al</button><label class="btn" style="cursor:pointer">⬆️ Geri yükle<input type="file" accept=".json,application/json" hidden onchange="yedekYukle(this)"></label></div>
-     <p class="hint small mut" style="margin:8px 0 0">Geri yüklemede “birleştir” ya da “tümünü değiştir” seçilir. Tek turnuva yedekleri de buradan yüklenebilir.</p>`)}
-  ${ac('anaGizli', '🔒', 'Gizlilik', (k.fotoGoster ? 'Oyuncu fotoğrafları izleyicide görünür' : 'İzleyicide fotoğraf yerine avatar') + (k.posterGoster ? ' · posterler açık' : ' · posterler kapalı'),
-    kurumToggle('fotoGoster', 'İzleyicide oyuncu fotoğraflarını göster', 'Kapalıyken herkese açık sayfada fotoğraf yerine avatar görünür. Açmadan önce veli izni alınması önerilir.', false)
-    + kurumToggle('posterGoster', 'İzleyicide takım posterlerini göster', 'Posterlerde öğrenci yüzleri olduğu için kapalı gelir. Kapalıyken posterleri yalnızca yönetici görür. Açmadan önce veli izni alınması önerilir.', false) + gizliBolum())}
-  ${kur ? ac('anaUyg', '📲', 'Uygulama olarak ekle', 'Ana ekrana ya da masaüstüne kısayol', kur) : ''}
-  ${Store.mod==='bulut' ? ac('anaHesap', '👤', 'Hesap', Store.user ? esc(Store.user.email) : 'Giriş yapılmadı',
-    Store.user ? `<p class="small mut" style="margin:0 0 10px">Yönetici olarak giriş yaptınız. Veri girişi ve ayarlar bu hesapla yapılır.</p><button class="btn r blk" onclick="cikis()">Çıkış yap</button>` : `<button class="btn p blk" onclick="girisAc()">Giriş yap</button>`) : ''}
-  <p class="small mut" style="text-align:center;margin-top:14px">Turnuva Merkezi</p>`;
+  <div class="ay-g">
+    ${ayKutu(kurumLogo(40) || '🏫', esc(k.ad || 'Kurum adı girilmedi'), esc([k.altBaslik, yer].filter(Boolean).join(', ') || 'Logo, ad ve alt başlığı ekleyin'), 'kurumForm()', 'tam')}
+    ${c ? ayKutu(tSim(c), esc(c.ad), 'Açık olan turnuvanın ayarları', `turnuvaAyarAc('${S.tid}')`, 'tam on') : ''}
+    ${ayKutu('🏆', 'Turnuvalar', ks.length + ' turnuva', "ayGit('liste')")}
+    ${ayKutu('➕', 'Yeni turnuva', 'Oluştur', 'wizardBaslat()')}
+    ${S.T ? ayKutu('📄', 'Raporlar', 'PDF, Excel, resim', "ayGit('rapor')") : ''}
+    ${ayKutu('💾', 'Yedekleme', sonYedek() ? 'Son: ' + esc(sonYedek().split(' ')[0]) : 'Henüz alınmadı', "ayGit('yedek')")}
+    ${ayKutu('🔒', 'Gizlilik', k.fotoGoster ? 'Fotoğraflar açık' : 'Fotoğraflar kapalı', "ayGit('gizli')")}
+    ${kurulu() ? '' : ayKutu('📲', 'Uygulama yap', 'Ana ekrana ekle', 'uygulamaKur()')}
+    ${Store.mod==='bulut' ? ayKutu('👤', 'Hesap', Store.user ? esc(Store.user.email) : 'Giriş yapılmadı', "ayGit('hesap')") : ''}</div></div>`;
 }
-function accAcik(k){ return (S.acik || {})[k] ? 'open' : ''; }
-function accTog(k, el){ S.acik = S.acik || {}; S.acik[k] = el.open; if(el.open && k==='paylas') setTimeout(qrCiz, 30); }
 function kurumToggle(key, label, hint, def){
   const k = S.kurum || {}, v = k[key]===undefined ? def : !!k[key];
   return `<div class="tog"><div><b style="font-size:15px">${label}</b><div class="hint small mut">${hint}</div></div><label class="sw"><input type="checkbox" ${v?'checked':''} onchange="Store.set('kurum/${key}',this.checked)"><i></i></label></div>`;
 }
 function turnuvaAyarAc(id){
   if(S.tid !== id) turnuvaAc(id);
-  A = null; S.view = 'turnuvaAyar'; window.scrollTo(0,0); render();
+  A = null; S.tuP = null; S.view = 'turnuvaAyar'; window.scrollTo(0,0); render();
 }
 function kurumForm(){
   const k = S.kurum || {}; window._kl = k.logoImg || null;
@@ -5487,7 +5507,7 @@ function pRapor(){
 let tvI = 0, tvT = null, tvOto = true, tvYon = 0;
 const TV_SURE = 15000, TV_SAYFA = ['Puan Durumu', 'Sonuçlar ve Sıradaki Maçlar', 'Krallık Yarışı'];
 function tvAc(){
-  if(!S.T) return; $('#tv').classList.add('ac'); document.documentElement.classList.add('tvac'); tvI = 0; tvYon = 0; YT.gizli = false; YS.hazirla(); sahneHazir().catch(()=>{}); tvRender(); tvZamanla(); YT.bak();
+  if(!S.T) return; if(S.eski){ toast('Bağlanılıyor, birazdan yeniden deneyin'); return; } $('#tv').classList.add('ac'); document.documentElement.classList.add('tvac'); tvI = 0; tvYon = 0; YT.gizli = false; YS.hazirla(); sahneHazir().catch(()=>{}); tvRender(); tvZamanla(); YT.bak();
   try{ document.documentElement.requestFullscreen && document.documentElement.requestFullscreen(); }catch(e){}
 }
 function tvKapat(){ $('#tv').classList.remove('ac'); document.documentElement.classList.remove('tvac'); YT.kapat(); clearInterval(tvT); try{ document.fullscreenElement && document.exitFullscreen(); }catch(e){} }
@@ -6527,6 +6547,7 @@ async function kuraBaslat(){
   if(!yonetici() || !S.T) return;
   const T = S.T, ids = Object.values(T.takimlar).sort((a,b)=>(a.sira||0)-(b.sira||0)).map(t=>t.id);
   if(ids.length < 2){ toast('En az 2 takım gerekli'); return; }
+  if(!kuraIzin()) return;
   if(!confirm('Canlı kura töreni şimdi başlasın mı?\nBağlantıyı açık tutan herkes töreni aynı anda izleyecek.')) return;
   Ses.hazir();
   const sira = karistir(ids.slice()), a = T.ayar;
@@ -6538,7 +6559,7 @@ async function kuraBaslat(){
   S.fTur = null;
 }
 async function kuraHazirla(){
-  if(!confirm('Mevcut fikstür silinecek ve turnuva canlı kura törenine hazırlanacak. Devam edilsin mi?')) return;
+  if(!kuraIzin()) return;
   await Store.update(kuraTemiz(gecmisYaz({[tp('maclar')]:null, [tp('baylar')]:null, [tp('gruplar')]:null, [tp('kura')]:{durum:'bekliyor'}}, 'Fikstür silindi, kura bekleniyor', true)));
   S.view = 'bugun'; S.fTur = null; render(); toast('Turnuva kura törenine hazır');
 }
@@ -6598,12 +6619,23 @@ async function uygulamaKur(){
 if('serviceWorker' in navigator && location.protocol==='https:') window.addEventListener('load', ()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 
 /* ===================== BAŞLAT ===================== */
-Store.init();
-if(Store.mod==='hata') addEventListener('online', ()=>location.reload());
-Store.on('liste', v=>{ S.liste = v || {}; S.listeGeldi = true; secimYap(); yenile(); });
-Store.on('aktif', v=>{ S.aktif = v || null; secimYap(); yenile(); });
-Store.on('kurum', v=>{ const a = (S.kurum||{}).ayrik; S.kurum = v || {}; if(S.kurum.ayrik !== a) adlarDinle(); tKur(); yenile(); });
-if(URLP.get('tv')==='1'){ const bk = setInterval(()=>{ if(S.T){ clearInterval(bk); tvAc(); } }, 500); }
+Store.hz = new Promise(r=>{ Store.hzT = r; });
+/* Önce cihazda saklanan son hâl gösterilir, kütüphaneler ve canlı veri arkadan gelir */
+(function(){
+  if(!FIREBASE_CONFIG) return; Store.mod = 'bulut'; const a = anlikOku(); let son = URLP.get('t'); if(!son) try{ son = localStorage.getItem('tm_son'); }catch(e){}
+  if(a && a.T && a.tid && a.tid === son){ Object.assign(S, {tid:a.tid, ham:a.T, liste:a.liste || {}, kurum:a.kurum || {}, listeGeldi:true, eski:true}); try{ tKur(); }catch(e){ S.tid = S.T = S.ham = null; S.eski = false; } }
+  else if(son) S.tid = son;
+})();
+function baglan(){
+  Store.mod = 'yerel'; Store.init(); Store.hzT();
+  if(Store.mod==='hata') addEventListener('online', ()=>location.reload());
+  if(S.tid) turnuvaAc(S.tid);
+  Store.on('liste', v=>{ S.liste = v || {}; S.listeGeldi = true; secimYap(); yenile(); anlikYaz(); });
+  Store.on('aktif', v=>{ S.aktif = v || null; secimYap(); yenile(); });
+  Store.on('kurum', v=>{ const a = (S.kurum||{}).ayrik; S.kurum = v || {}; if(S.kurum.ayrik !== a) adlarDinle(); tKur(); yenile(); anlikYaz(); });
+}
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', baglan); else baglan();
+if(URLP.get('tv')==='1'){ const bk = setInterval(()=>{ if(S.T && !S.eski){ clearInterval(bk); tvAc(); } }, 500); }
 render();
 
 /* Uzun isimler: kelimeyi bölmeden sığdır — tek kelime kutuya sığmıyorsa yazıyı küçült */
