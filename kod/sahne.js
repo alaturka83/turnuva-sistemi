@@ -35,22 +35,23 @@ const Sahne = (() => {
       for(let i = 0; i < 4; i++) for(let j = 0; j < 2; j++){ g.fillStyle = '#fbffff'; g.beginPath(); g.arc(X + (i - 1.5)*11, Y + (j - .5)*11, 4.1, 0, TAU); g.fill(); } });
     return c;
   }
+  /* Zemin: gorseller/stat-*.webp (Blender ile çizildi). Yavaş yaklaşma CSS'te; kanvasta yalnız flaşlar, toz ve ışık huzmeleri var */
+  const TEMA = {gece:{ad:'Gece stadı', gc:'#13693f', hz:.13, hr:['200,236,255']}, gunduz:{ad:'Gündüz stadı', gc:'#1248a8', hz:0, hr:[]}, arena:{ad:'Işıklı arena', gc:'#5a1fd0', hz:.3, hr:['150,70,255','40,150,255']}};
   const stat = {
-    cv:null, raf:0, anah:'',
-    ac(cv, A, B){
-      const k = A + B; if(this.cv === cv && this.anah === k && this.raf) return; this.kapat(); this.cv = cv; this.anah = k;
-      const w = cv.width = 1120, h = cv.height = 630, g = cv.getContext('2d'), zemin = statCiz(w, h, A, B), toz = Array.from({length:46}, (_, i) => ({x:rs(i)*w, y:rs(i+50)*h, v:.15 + rs(i+99)*.5, r:.7 + rs(i+7)*1.9})); let fl = [], son = 0, ara = 30, yuk = 0;
+    kut:null, raf:0, anah:'',
+    ac(kut, tema, A, B){
+      if(!TEMA[tema]) tema = 'gece'; const k = tema + A + B; if(this.kut === kut && this.anah === k) return; this.kapat(); this.kut = kut; this.anah = k; const T = TEMA[tema];
+      kut.innerHTML = '<div class="sb-z"></div><canvas></canvas>'; const z_ = kut.firstChild, cv = kut.lastChild, im = new Image(); im.onload = () => { z_.style.backgroundImage = `url(${im.src})`; }; im.onerror = () => { z_.style.backgroundImage = `url(${statCiz(1120, 630, A, B).toDataURL('image/jpeg', .85)})`; }; im.src = `gorseller/stat-${tema}.webp`;
+      const w = cv.width = 960, h = cv.height = 540, g = cv.getContext('2d'), toz = Array.from({length:30}, (_, i) => ({x:rs(i)*w, y:rs(i+50)*h, v:.15 + rs(i+99)*.5, r:.7 + rs(i+7)*1.7})); let fl = [], son = 0, ara = 32, yuk = 0;
       const ciz = t => {
-        this.raf = sakin ? 0 : requestAnimationFrame(ciz); if(t - son < ara && son) return; if(son && t - son < 1500){ yuk = yuk*.9 + (t - son)*.1; if(yuk > 75) ara = 110; } son = t; const s = t/1000, z = 1.045 + Math.sin(s*.16)*.03;
-        g.setTransform(z, 0, 0, z, (1-z)*w/2 + Math.sin(s*.11)*9, (1-z)*h*.56); g.globalCompositeOperation = 'source-over'; g.drawImage(zemin, 0, 0);
-        g.globalCompositeOperation = 'lighter';
-        [[.07,.1,.5],[.31,.055,.2],[.69,.055,-.2],[.93,.1,-.5]].forEach(([x, y, a], i) => { const X = x*w, Y = y*h, d = Math.PI/2 - a*.9 + Math.sin(s*.45 + i*1.9)*.22, L = h*1.05, l = g.createLinearGradient(X, Y, X + Math.cos(d)*L, Y + Math.sin(d)*L); l.addColorStop(0, 'rgba(200,236,255,.2)'); l.addColorStop(1, 'rgba(200,236,255,0)'); g.fillStyle = l; g.beginPath(); g.moveTo(X, Y); g.lineTo(X + Math.cos(d-.085)*L, Y + Math.sin(d-.085)*L); g.lineTo(X + Math.cos(d+.085)*L, Y + Math.sin(d+.085)*L); g.fill(); });
-        if(Math.random() < .5) fl.push({x:Math.random()*w, y:h*(.17 + Math.random()*.36), o:1, r:5 + Math.random()*10});
-        fl = fl.filter(f => (f.o -= .13) > 0); fl.forEach(f => { g.fillStyle = `rgba(255,255,255,${f.o})`; g.beginPath(); g.arc(f.x, f.y, 1.8, 0, TAU); g.fill(); g.fillStyle = `rgba(215,238,255,${f.o*.28})`; g.beginPath(); g.arc(f.x, f.y, f.r, 0, TAU); g.fill(); });
-        toz.forEach(p => { p.y -= p.v; p.x += Math.sin(s + p.r*9)*.25; if(p.y < 0) p.y = h; g.fillStyle = 'rgba(244,222,150,.3)'; g.beginPath(); g.arc(p.x, p.y, p.r, 0, TAU); g.fill(); });
+        this.raf = sakin ? 0 : requestAnimationFrame(ciz); if(t - son < ara && son) return; if(son && t - son < 1500){ yuk = yuk*.9 + (t - son)*.1; if(yuk > 75) ara = 110; } son = t; const s = t/1000; g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, w, h); g.globalCompositeOperation = 'lighter';
+        if(T.hz) [[.1,.02,.5],[.33,.03,.22],[.67,.03,-.22],[.9,.02,-.5]].forEach(([x, y, a], i) => { const X = x*w, Y = y*h, d = Math.PI/2 - a*.9 + Math.sin(s*(T.hz > .2 ? .8 : .4) + i*1.9)*(T.hz > .2 ? .42 : .2), L = h*1.05, r = T.hr[i%T.hr.length], l = g.createLinearGradient(X, Y, X + Math.cos(d)*L, Y + Math.sin(d)*L); l.addColorStop(0, `rgba(${r},${T.hz})`); l.addColorStop(1, `rgba(${r},0)`); g.fillStyle = l; g.beginPath(); g.moveTo(X, Y); g.lineTo(X + Math.cos(d-.07)*L, Y + Math.sin(d-.07)*L); g.lineTo(X + Math.cos(d+.07)*L, Y + Math.sin(d+.07)*L); g.fill(); });
+        if(Math.random() < (tema === 'gunduz' ? .18 : .5)) fl.push({x:Math.random()*w, y:h*(.32 + Math.random()*.27), o:1, r:4 + Math.random()*9});
+        fl = fl.filter(f => (f.o -= .13) > 0); fl.forEach(f => { g.fillStyle = `rgba(255,255,255,${f.o})`; g.beginPath(); g.arc(f.x, f.y, 1.5, 0, TAU); g.fill(); g.fillStyle = `rgba(215,238,255,${f.o*.28})`; g.beginPath(); g.arc(f.x, f.y, f.r, 0, TAU); g.fill(); });
+        toz.forEach(p => { p.y -= p.v; p.x += Math.sin(s + p.r*9)*.25; if(p.y < 0) p.y = h; g.fillStyle = 'rgba(255,240,200,.22)'; g.beginPath(); g.arc(p.x, p.y, p.r, 0, TAU); g.fill(); });
       }; this.raf = requestAnimationFrame(ciz);
     },
-    kapat(){ cancelAnimationFrame(this.raf); this.raf = 0; this.cv = null; }
+    kapat(){ cancelAnimationFrame(this.raf); this.raf = 0; this.anah = ''; if(this.kut) this.kut.innerHTML = ''; this.kut = null; }
   };
 
   /* ---------- Konfeti ---------- */
@@ -116,17 +117,24 @@ const Sahne = (() => {
   /* Oyuncu seçilince bütün sahne yeniden oynamasın, yalnız kartı değişsin */
   function oyYaz(ym, d){ [['sol', d.ev], ['sag', d.dep]].forEach(([y, x]) => { const k = ym.querySelector(`.sg-t.${y} .sg-oy`), h = oyHtml(x); if(k && k._h !== h){ k._h = h; k.innerHTML = h; k.classList.remove('yn'); void k.offsetWidth; k.classList.add('yn'); } }); }
   function ilk(d){
-    const t = (x, yon) => `<div class="sg-t ${yon}" style="--r:${esc(x.t.renk)};--k:${ton(x.t.renk, -.62)}"><div class="sg-zm"></div><div class="sg-lg"><em></em>${logo(x.t, vh(37))}</div><h2>${esc(x.t.ad)}</h2><div class="sg-al">${x.sira ? `<span>${x.sira}</span>` : ''}${form(x.form)}</div><div class="sg-oy">${oyHtml(x)}</div>${x.kadro.length ? `<ul>${x.kadro.map((o, i) => `<li style="--i:${i}">${o.no ? `<b>${esc(o.no)}</b>` : ''}${esc(o.ad)}</li>`).join('')}</ul>` : ''}</div>`;
+    const t = (x, yon) => `<div class="sg-t ${yon}" style="--r:${esc(x.t.renk)};--ra:${yaz(x.t.renk, .93)};--rb:${yaz(x.t.renk, .3)}"><div class="sg-zm"></div><div class="sg-lg"><em></em>${logo(x.t, vh(37))}</div><h2>${esc(x.t.ad)}</h2><div class="sg-al">${x.sira ? `<span>${x.sira}</span>` : ''}${form(x.form)}</div><div class="sg-oy">${oyHtml(x)}</div>${x.kadro.length ? `<ul>${x.kadro.map((o, i) => `<li style="--i:${i}">${o.no ? `<b>${esc(o.no)}</b>` : ''}${esc(o.ad)}</li>`).join('')}</ul>` : ''}</div>`;
     return `${t(d.ev, 'sol')}${t(d.dep, 'sag')}<div class="sg-bas">${d.logo}<div><b>${esc(d.ad)}</b><span>${esc(d.tur)}</span></div></div><div class="sg-vs"><b>VS</b></div><div class="sg-alt"><span>Maç birazdan başlıyor</span></div>`;
   }
   function skorSerit(d){ return `<div class="sg-sk"><div style="--r:${esc(d.ev.t.renk)}"><span>${esc(d.ev.t.ad)}</span>${logo(d.ev.t, vh(13))}</div><b>${d.g[0]}<i>-</i>${d.g[1]}</b><div style="--r:${esc(d.dep.t.renk)}">${logo(d.dep.t, vh(13))}<span>${esc(d.dep.t.ad)}</span></div></div>`; }
-  const goller = (l, c) => `<div class="sg-go ${c}">${l.slice(-6).map((o, i) => `<p style="--i:${i}">${o.dk ? `<b>${o.dk}'</b>` : ''}${esc(o.ad)}</p>`).join('')}</div>`;
+  /* Her oyuncu bir kez yazılır: ad, gol sayısı, dakikalar (aynı dakikadakiler ×n) */
+  const grup = l => { const m = new Map(); l.forEach(o => { const x = m.get(o.ad) || {ad:o.ad, n:0, dk:new Map()}; x.n++; if(o.dk) x.dk.set(o.dk, (x.dk.get(o.dk) || 0) + 1); m.set(o.ad, x); }); return [...m.values()].sort((a, b) => b.n - a.n); };
+  const goller = (l, c) => `<div class="sg-go ${c}">${grup(l).slice(0, 4).map((x, i) => `<p style="--i:${i}"><strong>${esc(x.ad)}</strong>${x.n > 1 ? `<u>${x.n}</u>` : ''}${x.dk.size ? `<span>${[...x.dk].map(([d, n]) => `${d}'${n > 1 ? '×' + n : ''}`).join(', ')}</span>` : ''}</p>`).join('')}</div>`;
   function ara(d){
     return `${plaka('Devre arası', esc(d.ad))}${skorSerit(d)}<div class="sg-iki">${goller(d.ev.goller, 's')}${goller(d.dep.goller, 'd')}</div>${d.tablo.length ? `<div class="sg-tb${d.tablo.length < 5 ? ' tek' : ''}"><h3>Puan durumu</h3><div>${d.tablo.map((x, i) => `<p class="${x.bu ? 'bu' : ''}" style="--i:${i}"><i>${x.s}</i>${logo(x.t, vh(3.6))}<span>${esc(x.t.ad)}</span><em>${x.o} maç</em><b>${x.p}</b></p>`).join('')}</div></div>` : ''}`;
   }
   function son(d){
     const k = d.g[0] === d.g[1] ? null : d.g[0] > d.g[1] ? d.ev : d.dep;
-    return `<canvas class="sg-kf"></canvas>${k ? `<div class="sg-kz" style="--r:${esc(k.t.renk)};--k:${ton(k.t.renk, -.5)}"><div class="sg-is"></div><div class="sg-lg"><em></em>${logo(k.t, vh(34))}</div></div>${plaka('Kazanan', '')}<h1>${esc(k.t.ad)}</h1>` : `${plaka('Maç sonu', '')}<h1>Dostluk kazandı</h1>`}${skorSerit(d)}<div class="sg-iki">${goller(d.ev.goller, 's')}${goller(d.dep.goller, 'd')}</div>${d.mvp ? `<div class="sg-mv">⭐ Maçın oyuncusu <b>${esc(d.mvp)}</b></div>` : ''}`;
+    return `<canvas class="sg-kf"></canvas>${k ? `<div class="sg-kz" style="--r:${esc(k.t.renk)};--k:${ton(k.t.renk, -.5)}"><div class="sg-is"></div><div class="sg-lg"><em></em>${logo(k.t, vh(27))}</div></div>${plaka('Kazanan', '')}<h1>${esc(k.t.ad)}</h1>` : `${plaka('Maç sonu', '')}<h1>Dostluk kazandı</h1>`}${skorSerit(d)}<div class="sg-iki">${goller(d.ev.goller, 's')}${goller(d.dep.goller, 'd')}</div>`;
+  }
+  /* Maçın oyuncusu: sistemdeki fotoğrafı (yoksa simgesi), takımı ve sayıları */
+  function mvp(d){
+    const m = d.mvp, say = (n, t, i) => `<div style="--i:${i}"><b>${n}</b><span>${t}</span></div>`;
+    return `<canvas class="sg-kf"></canvas><div class="sg-my" style="--r:${esc(m.t.renk)};--k:${ton(m.t.renk, -.55)}"><div class="sg-mf"><div class="sg-is"></div><div class="sg-mc ${m.foto ? 'ft' : ''}">${m.g}</div><div class="sg-ml">${logo(m.t, vh(15))}</div></div><div class="sg-mb">${plaka('Maçın oyuncusu', '')}<h1>${esc(m.ad)}</h1><h3>${m.no ? `<i>${esc(m.no)}</i>` : ''}${esc(m.t.ad)}</h3><div class="sg-ms">${say(m.mac, esc(d.sayi) + ', bu maçta', 0)}${say(m.top, esc(d.sayi) + ', turnuvada', 1)}${m.kez > 1 ? say(m.kez, 'kez maçın oyuncusu', 2) : ''}</div></div></div>`;
   }
   /* Gol sahnesi kendi kendine biter; yeni gol gelirse baştan başlar */
   let golBit = null;
@@ -140,6 +148,6 @@ const Sahne = (() => {
     if(d.futbol && !sakin){ durdur.push(golSim(s.querySelector('.sg-sm'), d.t.renk, d.t.renk, patla)); z(1250, patla); } else z(150, patla);
     z(5300, () => s.classList.add('git')); z(5800, () => { s.remove(); if(golBit) golBit(true); bitince && bitince(); });
   }
-  return {stat, oyYaz, ilk, ara, son, gol, gecis, konfeti, durGol:() => golBit && golBit(true), golVar:() => !!golBit, ton};
+  return {stat, TEMA, oyYaz, ilk, ara, son, mvp, gol, gecis, konfeti, durGol:() => golBit && golBit(true), golVar:() => !!golBit, ton};
 })();
 window.Sahne = Sahne;
