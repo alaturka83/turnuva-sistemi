@@ -56,7 +56,7 @@
 #tvY .ysay{font-size:calc(58*var(--u));background:radial-gradient(circle,rgba(3,21,15,.25),rgba(3,21,15,.72))}#tvY .ysay.bs{font-size:calc(25*var(--u))}
 #tvY .yb{opacity:.35;transition:opacity .25s}#tvY .yb:hover,#tvY.dk .yb{opacity:1}#tvY .yb button{font-family:var(--fb,inherit)}
 @media(max-aspect-ratio:1/1){.sg-t{width:100%;height:54%;bottom:auto;padding:0!important}.sg-t.sag{top:auto;bottom:0}.sol .sg-zm{clip-path:polygon(0 0,100% 0,100% 84%,0 100%)}.sag .sg-zm{clip-path:polygon(0 16%,100% 0,100% 100%,0 100%)}.sg-vs{top:50%}.sg-alt{display:none}.sg-iki{gap:calc(8*var(--u))}}
-@media(prefers-reduced-motion:reduce){#tvY *{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important}}
+@media(prefers-reduced-motion:reduce){#tvY :not(.sg-in,.sg-in *){animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important}}
 .sg-tb.tek{width:min(100%,calc(96*var(--u)))}.sg-tb.tek>div{grid-template-columns:1fr}
 @keyframes sgBl{from{opacity:0}}.sg-gol.git{opacity:0}
 .sg-gec.uz i{animation-name:sgGeu;animation-duration:2.6s}@keyframes sgGeu{0%{transform:translateX(-125%) skewX(-18deg)}20%,76%{transform:translateX(0) skewX(-18deg)}100%{transform:translateX(125%) skewX(-18deg)}}
