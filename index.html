@@ -750,7 +750,7 @@ textarea.inp{height:auto;min-height:110px;padding:10px 12px;resize:vertical}
 #tv .tvsut{display:grid;gap:0 3vw;align-items:start}
 #tv .tvtab.dar{table-layout:fixed}#tv .tvtab.dar td:first-child,#tv .tvtab.dar th:first-child{width:2em}#tv .tvtab.dar td.l,#tv .tvtab.dar th.l{width:auto}#tv .tvtab.dar td:not(.l){width:2em;padding-left:0;padding-right:0}#tv .tvtab.dar th:not(.l){width:3.2em;padding-left:0;padding-right:0}
 #tv .tvtk .lg{flex:none}#tv .tvtk>span:last-child{min-width:0}
-#tv .tvtab.dar .tvtk{display:flex}#tv .tvtab.dar .tvtk>span:last-child,#tv .tvt span:not(.lg){white-space:normal;line-height:1.04;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#tv .tvtab.dar.tek .tvtk>span:last-child{display:block!important;white-space:nowrap!important;text-overflow:ellipsis;line-height:1.3;padding-block:0!important;margin-block:0!important}#tv .tvtab.dar .tvtk{display:flex}#tv .tvtab.dar .tvtk>span:last-child,#tv .tvt span:not(.lg){white-space:normal;line-height:1.04;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 #tv tr.tvilk td{background:rgba(244,196,48,.13)}
 @media (max-aspect-ratio:1/1){#tv .tvcols{grid-template-columns:1fr;gap:2vh}}
 .mlist{background:#fff;border-radius:var(--r);box-shadow:var(--sh);overflow:hidden;margin-bottom:12px}
@@ -1960,6 +1960,10 @@ html.yyy .krt{grid-template-columns:auto 1fr;align-items:center}html.yyy .krt ca
 .dl-i{font-style:normal;display:grid;place-items:center;width:54px;height:54px;margin:0 auto 10px;border-radius:16px;background:#fff;font-size:27px}.dl-k h2{font-size:24px;line-height:1.12;text-wrap:balance}.dl-k p{margin:8px 0 0;font-size:15px;line-height:1.42;color:#43544b}
 .dl-k label{display:block;margin-top:14px;font-size:14px;font-weight:600}.dl-k label b{color:var(--c)}.dl-k .inp{margin-top:6px;text-align:center;font-weight:700}.dl-b{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;margin-top:18px}.dl-b .btn{height:50px;font-size:16px;background:#fff;border:1px solid var(--line)}.dl-b .e{background:var(--c);border-color:transparent;color:#fff}.dl-k.dik .e{background:var(--acc);color:#14231c}.dl-b .e:disabled{opacity:.4}
 @media(max-height:430px){.dl-k{width:min(100%,520px);padding:12px 16px}.dl-i{display:none}.dl-b{margin-top:12px}.dl-b .btn{height:44px}}@media(prefers-reduced-motion:reduce){#dlg,.dl-k{animation:none!important}}
+/* MAÇ PENCERESİ */
+.md{--d:1}.md .sh{margin-bottom:calc(6px*var(--d))!important}.md .sh h2{flex:none}.mdr{margin-right:auto}.md .mgs{margin:calc(8px*var(--d)) 0 calc(10px*var(--d))}.md .mgt{gap:calc(5px*var(--d))}.md .mgt .lg,.md .kzb .lg,.md .dsk .lg{zoom:var(--d)}.md .mgt b{min-height:0}.md .mgs{align-items:end}.md .mgt .stp{height:calc(50px*var(--d))}.md .mgkay{height:calc(50px*var(--d))}.md .card{margin-bottom:calc(8px*var(--d))}.md .mana{margin-bottom:calc(8px*var(--d))}.md .mana button{min-height:calc(48px*var(--d))}.md .mchips{margin-bottom:0}.md .mchips button{min-height:calc(60px*var(--d));padding:calc(7px*var(--d)) 2px}.md .mchips~.card{margin:8px 0 0}
+.mdo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 10px;padding:calc(8px*var(--d)) 12px!important;overflow-y:auto}.mdo>div+div{border-left:1px solid var(--line);padding-left:10px}.mdo p{display:flex;gap:6px;margin:0;padding:calc(3px*var(--d)) 0;font-size:14px;line-height:1.25}.mdo p i{font-style:normal;flex:none}.mdo p b{font-weight:700}.mdo em{font-style:normal;font-weight:800;color:var(--pri2)}.mdo small{color:var(--mut);font-size:12.5px}
+.karar.bekl~.mdm{display:none}.md .karar .btn{height:auto;min-height:calc(44px*var(--d));padding:4px 8px}.md .karar .inp{height:calc(46px*var(--d))}.md .karar{padding:calc(10px*var(--d)) 12px}.mdm{padding:calc(7px*var(--d)) 12px!important;gap:10px}.mdm small{display:block;color:var(--mut);font-size:12.5px;line-height:1.2}
 /* AYARLAR: kutucuk menü ve standart satırlar */
 .ays{--d:1;max-width:760px;margin:0 auto}.ays-h{display:flex;align-items:center;gap:10px;margin:2px 0 calc(10px*var(--d))}.ays-h h2{font-size:23px;line-height:1.1}.ays-h.ana{justify-content:space-between}.ays-h button{width:40px;height:40px;border-radius:12px;background:#fff;border:1px solid var(--line);font-size:26px;line-height:1;font-weight:600;flex:none;padding-bottom:4px}
 .ay-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(8px*var(--d))}.ay-k{display:flex;align-items:center;gap:10px;min-height:calc(60px*var(--d));padding:calc(7px*var(--d)) 10px;border-radius:14px;background:#fff;border:1px solid var(--line);text-align:left;min-width:0}.ay-k>i{font-style:normal;width:36px;height:36px;flex:none;display:grid;place-items:center;font-size:23px;line-height:1}.ay-k>i .lg,.ay-k>i img{width:36px!important;height:36px!important}.ay-k span:not(.lg){min-width:0;flex:1}.ay-k b{display:block;font-size:15px;line-height:1.15;overflow-wrap:anywhere}.ay-k small{display:block;color:var(--mut);font-size:12.5px;line-height:1.25;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ay-k small u{text-decoration:none;color:#8a6400;font-weight:700}
@@ -3777,8 +3781,9 @@ function macDetay(id){ detayId = id; detayPanel = ''; const m = S.T.maclar[id]; 
 function macDetayRender(ilk){
   const m = S.T && S.T.maclar[detayId]; if(!m){ sheetKapat(); return; }
   const e = mTk(m,'ev'), d = mTk(m,'dep'), oyn = oynandi(m) || m.durum==='canli', ad = yonetici();
-  const olay = m.olaylar.filter(o=>o.t==='g' || (ad && KART[o.t])).map(o=>{ const p = oyuncu(o.tk,o.p), dep = o.tk===m.dep;
-    return `<div class="olay ${dep?'dep':''}"><span>${KART[o.t] || '⚽'}</span><span><b>${esc(p?oyuncuAd(p):'Belirtilmemiş')}</b> ${o.dk?`<span class="mut small">${o.dk}'</span>`:''}</span></div>`; }).join('');
+  const olTk = tk => { const g = new Map(); m.olaylar.forEach(o=>{ if(o.tk!==tk || !(o.t==='g' || (ad && KART[o.t]))) return; const k = o.t + '|' + (o.p||''), x = g.get(k) || {o, n:0, dk:[]}; x.n++; if(o.dk) x.dk.push(o.dk + "'"); g.set(k, x); });
+    return [...g.values()].map(x=>{ const p = oyuncu(x.o.tk, x.o.p); return `<p><i>${KART[x.o.t] || '⚽'}</i><span><b>${esc(p ? oyuncuAd(p) : 'Belirtilmemiş')}</b>${x.n > 1 ? ` <em>×${x.n}</em>` : ''}${x.dk.length ? ` <small>${x.dk.join(', ')}</small>` : ''}</span></p>`; }).join(''); };
+  const ol1 = m.ev ? olTk(m.ev) : '', ol2 = m.dep ? olTk(m.dep) : '', olay = ol1 || ol2 ? `<div class="card mdo"><div>${ol1}</div><div class="sg">${ol2}</div></div>` : '';
   const mvp = m.mvp && oyuncu(m.mvp.tk, m.mvp.p);
   let panel = '';
   if(detayPanel==='skor') panel = `<div class="card"><b>Hızlı skor girişi</b><p class="small mut" style="margin:4px 0 10px">Golcü seçmeden sadece sonucu kaydeder.</p>
@@ -3821,16 +3826,15 @@ function macDetayRender(ilk){
         <button class="btn p blk mgkay" onclick="hizliKaydet()">✓ ${bit ? 'Sonucu güncelle' : 'Sonucu kaydet'}</button>`;
     }
   }
-  const html = `<div class="sh"><h2>${esc(turEtiket(m))}</h2><button class="x" onclick="sheetKapat()">✕</button></div>
+  const html = `<div class="md"><div class="sh"><h2>${esc(turEtiket(m))}</h2><span class="mdr">${m.durum==='canli'?`<span class="badge live">Canlı${kronoHtml(m)}</span>`:m.durum==='hukmen'?'<span class="badge hk">Hükmen</span>':m.durum==='ertelendi'?'<span class="badge er">Ertelendi</span>':m.durum==='bitti'?'<span class="badge">Maç sonu</span>':'<span class="badge">Oynanmadı</span>'}</span><button class="x" onclick="sheetKapat()">✕</button></div>
     <div class="mut small" style="text-align:center">${m.tarih?tarihYaz(m.tarih,true):'Tarih belirsiz'}${m.saat?' · '+m.saat:''}${S.T.ayar.sahaSayisi>1&&m.saha?' · '+esc(mTk(m,'ev').ad)+' sahası':''}</div>
     ${giris || `<div class="dsk"><div class="t">${logo(e,54)}${esc(e.ad)}<span class="mut small" style="font-family:Barlow">Ev sahibi</span></div>
       <div class="s">${oyn ? (kzMod() && oynandi(m) ? kzSkor(m).join(' - ') : `${m.evGol} - ${m.depGol}`) : '<span style="font-size:26px;color:var(--mut)">VS</span>'}</div>
       <div class="t">${logo(d,54)}${esc(d.ad)}<span class="mut small" style="font-family:Barlow">Deplasman</span></div></div>`}
-    <div style="text-align:center;margin-bottom:${giris ? 6 : 10}px;${giris ? 'order:-1' : ''}">${m.durum==='canli'?`<span class="badge live">Canlı${kronoHtml(m)}</span>`:m.durum==='hukmen'?'<span class="badge hk">Hükmen</span>':m.durum==='ertelendi'?'<span class="badge er">Ertelendi</span>':m.durum==='bitti'?'<span class="badge">Maç sonu</span>':'<span class="badge">Oynanmadı</span>'}</div>
     ${toplamBilgi}${karar}
     ${ad && !bos && !oyn ? cezaUyari(m) : ''}
-    ${olay ? `<div class="card" style="padding:6px 14px">${olay}</div>` : ''}
-    ${mvp ? `<div class="card row">${oyuncuGorsel(mvp,40)}<div><div class="small mut">⭐ Maçın Oyuncusu</div><b>${esc(oyuncuAd(mvp))}</b> <span class="mut small">· ${esc(takim(m.mvp.tk).ad)}</span></div></div>`:''}
+    ${olay}
+    ${mvp ? `<div class="card row mdm">${oyuncuGorsel(mvp,34)}<div><small>⭐ Maçın oyuncusu</small><b>${esc(oyuncuAd(mvp))}</b> <span class="mut small">${esc(takim(m.mvp.tk).ad)}</span></div></div>`:''}
     ${ad && bos ? `<div class="bilgi">Bu eşleşmenin takımları önceki sonuçlara göre belli olacak. Takımlar belli olunca skor girilebilir.</div><div class="acts"><button class="btn" onclick="detayPanel=detayPanel==='tarih'?'':'tarih';macDetayRender()">📅 Tarih/saat</button></div>${panel}` : ''}
     ${ad && !bos ? `${m.durum==='canli' ? `<button class="btn a blk" style="height:52px;font-size:17px;margin-bottom:8px" onclick="canliAc('${m.id}')">🔴 Canlı maça dön</button>` : ''}
       ${kzMod() || m.durum==='canli' || m.durum==='hukmen' ? '' : oynandi(m) ? `<div class="mana iki"><button onclick="canliAc('${m.id}')">✏️ Golcüleri düzenle</button><button onclick="kartAc('${m.id}')">🖼 Sonuç kartı</button></div>` : `<div class="mana"><button class="cn" onclick="canliAc('${m.id}')">▶ Canlı maçı başlat</button></div>`}
@@ -3840,9 +3844,19 @@ function macDetayRender(ilk){
         <button class="${detayPanel==='hukmen'?'on':''}" onclick="detayPanel=detayPanel==='hukmen'?'':'hukmen';macDetayRender()"><i>⚖️</i>Hükmen</button>
         <button onclick="cikti('foy','pdf',{mid:'${m.id}'})"><i>📝</i>Föy</button>
         ${oyn ? `<button class="r" onclick="sonucSifirla()"><i>🗑</i>Sıfırla</button>`:''}
-      </div>${panel}` : ''}`;
-  sheet(html, ilk ? null : true);
+      </div>${panel}` : ''}</div>`;
+  /* Başka cihazdan veri gelince pencere yenilenir; o sırada yazılanlar ve imleç yerinde kalsın */
+  const yz = {}, od = document.activeElement && document.activeElement.id; if(!ilk) document.querySelectorAll('#sheet .md input[id],#sheet .md select[id]').forEach(x=>{ yz[x.id] = x.value; });
+  sheet(html, ilk ? null : true); Object.entries(yz).forEach(([k, v])=>{ const x = document.getElementById(k); if(x && !/^hs/.test(k)) x.value = v; });
+  if(!ilk && od && od in yz){ const x = document.getElementById(od); if(x){ x.focus({preventScroll:true}); if(/^hs/.test(od)) x.value = HS[od.slice(2)]; } } mdSigdir();
 }
+/* Maç penceresi kaydırmadan tek ekrana sığsın: önce aralıklar daralır, yine sığmazsa yalnız gol listesi kendi içinde kayar */
+function mdSigdir(){
+  const e = document.querySelector('#sheet.ac .md'); if(!e) return; const pn = e.parentElement, o = e.querySelector('.mdo'), tas = () => pn.scrollHeight - pn.clientHeight;
+  e.style.removeProperty('--d'); if(o) o.style.maxHeight = ''; for(let k = .95; k >= .7 && tas() > 1; k -= .05) e.style.setProperty('--d', k.toFixed(2));
+  if(tas() > 1 && o) o.style.maxHeight = Math.max(76, o.offsetHeight - tas()) + 'px';
+}
+window.addEventListener('resize', ()=>{ const a = document.activeElement; if(!(a && /INPUT|TEXTAREA|SELECT/.test(a.tagName))) mdSigdir(); });
 function hsD(k, d){ HS[k] = Math.max(0, HS[k]+d); $('#hs'+k).value = HS[k]; }
 /* T hâlinde sonraki turlarda eşleşmesi değişecek, sonucu girilmiş ya da oynanan maçlar */
 function etkilenen(T){ return new Set(Object.keys(elemeIlerlet(T)).filter(k=>/\/(ev|dep)$/.test(k)).map(k=>k.split('/')[1]).filter(x=>S.T.maclar[x] && (oynandi(S.T.maclar[x]) || S.T.maclar[x].durum==='canli'))); }
@@ -5596,7 +5610,7 @@ function tvRender(){
     const n = Math.max(1, sira.length), sut = dik ? (n > 20 ? 2 : 1) : n > 30 ? 3 : n > 16 ? 2 : 1, adt = Math.ceil(n/sut), dar = sut === 3 || (dik && sut === 2);
     const satir = Math.max(16, Math.min(H*(sut > 1 ? .075 : .062), alan/(adt+1.3)));
     const fs = Math.max(10, Math.min(satir*0.44, W<500 ? (dar ? 12 : 15) : 24)), lg = Math.round(Math.min(satir*0.62, fs*1.5)), pd = Math.max(1, (satir - lg)/2 - .5);
-    b = `<div class="tvsut" style="grid-template-columns:repeat(${sut},minmax(0,1fr))">${Array.from({length:sut}, (_, k)=>`<table class="tvtab${dar ? ' dar' : ''}" style="font-size:${fs}px"><tr><th>#</th><th class="l">Takım</th><th>O</th>${dar ? '' : '<th>G</th><th>B</th><th>M</th>'}<th>AV</th><th>P</th></tr>${sira.slice(k*adt, (k+1)*adt).map((s,j)=>{ const t = takim(s.id), i = k*adt + j, y = `style="padding:${pd}px 3px"`; return `<tr class="${i===0&&s.o?'tvilk':''}"><td ${y}>${i+1}</td><td class="l" ${y}><span class="tvtk">${logo(t,lg)}<span>${esc(t.ad)}</span></span></td><td>${s.o}</td>${dar ? '' : `<td>${s.g}</td><td>${s.b}</td><td>${s.m}</td>`}<td>${s.av>0?'+':''}${s.av}</td><td class="tvp">${s.p}</td></tr>`; }).join('')}</table>`).join('')}</div>`;
+    b = `<div class="tvsut" style="grid-template-columns:repeat(${sut},minmax(0,1fr))">${Array.from({length:sut}, (_, k)=>`<table class="tvtab${dar ? ' dar' : ''}${satir < fs*2.3 ? ' tek' : ''}" style="font-size:${fs}px"><tr><th>#</th><th class="l">Takım</th><th>O</th>${dar ? '' : '<th>G</th><th>B</th><th>M</th>'}<th>AV</th><th>P</th></tr>${sira.slice(k*adt, (k+1)*adt).map((s,j)=>{ const t = takim(s.id), i = k*adt + j, y = `style="padding:${pd}px 3px"`; return `<tr class="${i===0&&s.o?'tvilk':''}"><td ${y}>${i+1}</td><td class="l" ${y}><span class="tvtk">${logo(t,lg)}<span>${esc(t.ad)}</span></span></td><td>${s.o}</td>${dar ? '' : `<td>${s.g}</td><td>${s.b}</td><td>${s.m}</td>`}<td>${s.av>0?'+':''}${s.av}</td><td class="tvp">${s.p}</td></tr>`; }).join('')}</table>`).join('')}</div>`;
   } else {
     // Liste sayfaları: dikeyde iki bölüm alt alta, yatayda yan yana; satır sayısı ekrana göre sınırlanır
     const rh0 = dik ? Math.max(30, Math.min(42, H*0.048)) : Math.max(30, Math.min(52, H*0.058));
@@ -5944,7 +5958,7 @@ const YT = {
     const m = S.T && S.T.maclar[this.mid], acikti = this.hal==='acik' && m && oynandi(m); this.birak(); this.id = null;
     const son = ()=>{ this.hal = ''; this.ciz(); if(this.ozetUygun()) this.ozet(); else sampiyonKontrol(); };
     if(acikti){ if(this.sonM !== m.id){ this.sonM = m.id; this.sonT = Date.now(); if(!(this.an && this.an.sonCaldi)) YS.cal('bitis-dudugu'); }
-      const kalan = (m.mvp ? 22500 : 13000) - (Date.now() - this.sonT); if(kalan > 500 && !this.gizli){ this.hal = 'macsonu'; this.bt = setTimeout(son, kalan); } else if(!this.gizli) this.bt = setTimeout(son, 50); else this.hal = ''; } else this.hal = '';
+      const kalan = (m.mvp ? 14000 : 9000) - (Date.now() - this.sonT); if(kalan > 500 && !this.gizli){ this.hal = 'macsonu'; this.bt = setTimeout(son, kalan); } else if(!this.gizli) this.bt = setTimeout(son, 50); else this.hal = ''; } else this.hal = '';
     if($('#tv').classList.contains('ac')) tvRender();
   },
   basla(){ YS.hazirla(); this.hatir(true); this.den = 0; this.hal = 'baglan'; this.baglan(); this.ciz(); },
@@ -6016,7 +6030,7 @@ const YT = {
     const yz = !ac ? '' : bekler ? k.bas - n > 3000 ? '' : String(Math.ceil((k.bas - n)/1000)) : A.bsl && n - A.bsl < 1100 ? 'Başla!' : sd ? 'Süre doldu' : '';
     sy.hidden = !yz; if(sy.dataset.y !== yz){ sy.dataset.y = yz; sy.classList.toggle('bs', yz==='Başla!'); sy.classList.toggle('sd', yz==='Süre doldu'); sy.innerHTML = yz ? `<b>${yz}</b>${sd && mx > 1 ? `<small>${k.devre}. devre bitti</small>` : ''}` : ''; if(/^\d/.test(yz)) YS.cal('sayim'); }
     const ilk = !gec && !k.bas && k.devre===1 && !(+m.evGol) && !(+m.depGol) && !m.olaylar.length, ara = !k.bas && k.devre <= mx && mx > 1 && ((k.devre > 1 && !gec) || (k.devre < mx && A.bitik));
-    let md = bitm ? m.mvp && Date.now() - this.sonT > 10500 ? 'mvp' : 'bit' : ac && !golde ? ilk ? 'ilk' : ara ? 'ara' : '' : ''; if(md==='ilk'){ this.ilkT = this.ilkT || Date.now(); } else this.ilkT = 0;
+    let md = bitm ? m.mvp && Date.now() - this.sonT > 5500 ? 'mvp' : 'bit' : ac && !golde ? ilk ? 'ilk' : ara ? 'ara' : '' : ''; if(md==='ilk'){ this.ilkT = this.ilkT || Date.now(); } else this.ilkT = 0;
     if(!md) this.gec = ''; else if(this.gec===md) md = ''; else if(md==='ilk' && (Date.now() - this.ilkT) % 12000 > 5500 && this.karVar(m)) md = 'kar';   // maç öncesi ekranla karşılaştırma dönüşümlü gelir if(!window.Sahne) md = '';
     if(TK.oynuyor){ const su_ = q.querySelector('.ym').dataset.m || ''; if(yz || (TK.oynuyor.md === undefined ? (TK.oynuyor.md = md || su_, false) : md && md !== TK.oynuyor.md)) TK.iptal(); } this.sahne(md, m, e, d); const ym = q.querySelector('.ym').dataset.m || '';
     q.querySelector('.ys').hidden = !!ym; su.hidden = !sh || !!ym;
