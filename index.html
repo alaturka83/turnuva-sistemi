@@ -5763,9 +5763,9 @@ const YY = {
       ${kose('ga', e, m.ev)}${kose('gb', d, m.dep)}
       <div class="yp al">${+S.T.ayar.sure ? `<button onclick="krSifir()" aria-label="Süreyi sıfırla">${ik('sf')}</button><b id="krono">00:00</b><button class="${k.bas ? 'drd' : 'bsl'}" onclick="krBas()" aria-label="${k.bas ? 'Durdur' : 'Başlat'}">${ik(k.bas ? 'dur' : 'bas')}<span class="uzn">${k.bas ? 'Durdur' : 'Başlat'}</span></button>${maxD > 1 ? `<button class="dvr" onclick="krDevre()" ${k.devre < maxD ? '' : 'disabled'}>${k.devre}. devre${k.devre < maxD ? ' ›' : ''}</button>` : ''}` : ''}<button class="bit" onclick="macBitir()">${ik('bt')}<span class="uzn">Maçı</span> bitir</button></div>`;
   },
-  /* Golden sonra 90 saniye "Tekrar" düğmesi durur; basılmazsa tahtada tekrar açılmaz */
-  golOldu(){ if(!this.akis || !this.ekran.size) return; this.gz = {m:canliId, t:Date.now()}; clearTimeout(this.gt); this.gt = setTimeout(()=>{ this.gz = null; if(this.akis && canliId) canliRender(); }, 90000); },
-  tekrar(){ this.ekran.forEach((x, c)=>{ try{ c.send({t:'tk'}); }catch(e){} }); toast('Tekrar tahtada gösteriliyor'); },
+  /* Golden sonra 5 dakika "Tekrar" düğmesi durur; basılmazsa tahtada tekrar açılmaz */
+  golOldu(){ if(!this.akis || !this.ekran.size) return; this.gz = {m:canliId, t:Date.now()}; clearTimeout(this.gt); this.gt = setTimeout(()=>{ this.gz = null; if(this.akis && canliId) canliRender(); }, 300000); },
+  tekrar(){ this.ekran.forEach((x, c)=>{ try{ c.send({t:'tk'}); }catch(e){} }); toast('Tekrar tahtadan istendi'); },
   siradaki(){ return macListe().filter(x=>!oynandi(x) && x.ev && x.dep && x.durum!=='ertelendi'); },
   sonPanel(m, e, d){
     const n = this.siradaki()[0], ad = n && `${mTk(n,'ev').ad} - ${mTk(n,'dep').ad}`;
@@ -5794,7 +5794,7 @@ const YY = {
   },
   geldi(c){
     c.on('data', d=>{
-      if(!d || typeof d !== 'object') return; const x = this.ekran.get(c); if(x) x.son = Date.now(); if(d.t==='tkc' && x) toast('Bu golün tekrarı yok');
+      if(!d || typeof d !== 'object') return; const x = this.ekran.get(c); if(x) x.son = Date.now(); if(d.t==='tkc' && x) toast({yavas:'Tekrar kaydı kapanmıştı, yeniden açıldı. Sonraki golde hazır', des:'Tahtadaki tarayıcı tekrarı desteklemiyor', tablo:'Tahtada tablolar açık. Önce tahtada “Maç yayını”na dokunun'}[d.n] || 'Tahta bu golü kaydedememiş, sonraki golde hazır olur');
       if(d.t==='ist' && !x){
         const tok = String(d.tok||'').slice(0,40), no = String(d.no||'').replace(/\D/g,'').slice(0,2); if(!tok || !no) return;
         if(this.red.has(tok)){ c.send({t:'red'}); return; }
@@ -5891,7 +5891,7 @@ const TK = {
   },
   iptal(){ const z = this.oynuyor; if(!z) return; this.oynuyor = null; z.el.classList.remove('ac'); z.el.classList.add('git'); setTimeout(()=>{ z.el.remove(); z.u.forEach(u=>URL.revokeObjectURL(u)); }, 350); },
   /* Tahta yetişemiyorsa (karelerin dörtte birinden çoğu düşüyorsa) tekrar kendiliğinden kapanır */
-  olc(){ clearInterval(this.ot); let e = null, k = 0; this.ot = setInterval(()=>{ const v = $('#tvY video'); if(!v || !v.getVideoPlaybackQuality || document.hidden || this.oynuyor) return; const y = v.getVideoPlaybackQuality(), t = y.totalVideoFrames, d = y.droppedVideoFrames; if(e && t - e[0] > 20) k = (d - e[1])/(t - e[0]) > .25 ? k + 1 : 0; e = [t, d]; if(k >= 3){ this.yavas = true; this.dur(); toast('Tahta yetişemediği için gol tekrarı kapatıldı'); } }, 5000); },
+  olc(){ clearInterval(this.ot); let e = null, k = 0; this.ot = setInterval(()=>{ const v = $('#tvY video'); if(!v || !v.getVideoPlaybackQuality) return; if(document.hidden || this.oynuyor || $('#tvY').hidden || ($('#tvY .ym')||{dataset:{}}).dataset.m || (window.Sahne && Sahne.golVar())){ e = null; return; } const y = v.getVideoPlaybackQuality(), t = y.totalVideoFrames, d = y.droppedVideoFrames; if(e && t - e[0] > 20) k = (d - e[1])/(t - e[0]) > .5 ? k + 1 : 0; e = [t, d]; if(k >= 4){ this.yavas = true; this.dur(); toast('Tahta yetişemediği için gol tekrarı kapatıldı'); } }, 5000); },
   tog(){ this.acik = !this.acik; try{ localStorage.setItem('tm_ytekraroto', this.acik ? '1' : '0'); }catch(e){} const s = ($('#tvY video') || {}).srcObject; if(this.acik && this.yavas){ this.yavas = false; if(s) this.basla(s); } }
 };
 let sahneYuk = null;
@@ -5911,7 +5911,7 @@ const YT = {
   bak(){
     if(!$('#tv').classList.contains('ac')) return;
     const y = this.var() ? S.T.yayin : null;
-    if(y && y.id !== this.id){ this.birak(); clearTimeout(this.bt); this.id = y.id; this.mid = y.m; this.gol = null; this.an = null; this.gec = ''; this.z = 1; this.r = 0; this.den = 0; this.hal = this.hatir() ? 'baglan' : 'sor'; this.gizli = false; this.sonM = null; if(this.hal==='baglan') this.baglan(); }
+    if(y && y.id !== this.id){ this.birak(); this.tkl = null; clearTimeout(this.bt); this.id = y.id; this.mid = y.m; this.gol = null; this.an = null; this.gec = ''; this.z = 1; this.r = 0; this.den = 0; this.hal = this.hatir() ? 'baglan' : 'sor'; this.gizli = false; this.sonM = null; if(this.hal==='baglan') this.baglan(); }
     else if(y && y.m !== this.mid){ clearTimeout(this.bt); this.mid = y.m; this.gol = null; this.an = null; this.gec = ''; this._sk = ''; TK.iptal(); this.tkl = null; if(window.Sahne) Sahne.durGol(); $('#tvY').querySelectorAll('.sg-gol,.ygol').forEach(x=>x.remove()); }   // telefon aynı yayında sıradaki maça geçti
     else if(!y && this.id){ this.bitti(); }
     this.ciz();
@@ -5929,7 +5929,7 @@ const YT = {
   tablo(){ if(this.oz){ this.ozBit(); return; } this.gizli = true; this.ciz(); },
   kapat(){ clearTimeout(this.bt); if(this.oz){ clearTimeout(this.oz.t); this.oz = null; } this.birak(); this.id = null; this.hal = ''; this.ciz(); },
   birak(){
-    clearTimeout(this.rt); clearInterval(this.t); TK.dur(); this.tkl = null; const p = this.peer; this.peer = this.c = this.cagri = null; if(p) try{ p.destroy(); }catch(e){}
+    clearTimeout(this.rt); clearInterval(this.t); TK.dur(); const p = this.peer; this.peer = this.c = this.cagri = null; if(p) try{ p.destroy(); }catch(e){}
     const v = $('#tvY video'); if(v) v.srcObject = null;
   },
   async baglan(){
@@ -5995,7 +5995,7 @@ const YT = {
     const ilk = !gec && !k.bas && k.devre===1 && !(+m.evGol) && !(+m.depGol) && !m.olaylar.length, ara = !k.bas && k.devre <= mx && mx > 1 && ((k.devre > 1 && !gec) || (k.devre < mx && A.bitik));
     let md = bitm ? m.mvp && Date.now() - this.sonT > 10500 ? 'mvp' : 'bit' : ac && !golde ? ilk ? 'ilk' : ara ? 'ara' : '' : ''; if(md==='ilk'){ this.ilkT = this.ilkT || Date.now(); } else this.ilkT = 0;
     if(!md) this.gec = ''; else if(this.gec===md) md = ''; else if(md==='ilk' && Math.floor((Date.now() - this.ilkT)/13000) % 2 && this.karVar(m)) md = 'kar';   // maç öncesi ekranla karşılaştırma dönüşümlü gelir if(!window.Sahne) md = '';
-    if(TK.oynuyor && (md || yz)) TK.iptal(); this.sahne(md, m, e, d); const ym = q.querySelector('.ym').dataset.m || '';
+    if(TK.oynuyor){ const su_ = q.querySelector('.ym').dataset.m || ''; if(yz || (TK.oynuyor.md === undefined ? (TK.oynuyor.md = md || su_, false) : md && md !== TK.oynuyor.md)) TK.iptal(); } this.sahne(md, m, e, d); const ym = q.querySelector('.ym').dataset.m || '';
     q.querySelector('.ys').hidden = !!ym; su.hidden = !sh || !!ym;
     YS.muzik(md || ym ? (ym==='bit' || ym==='mvp' ? .3 : .42) : this.hal==='acik' ? 0 : null); YS.tribun(this.hal==='acik' && !ym && !golde);
   },
@@ -6059,8 +6059,13 @@ const YT = {
     Sahne.gol($('#tvY'), {t, ad:p ? oyuncuAd(p) : '', dk:x && x.dk, kac:p ? m.olaylar.filter(o=>o.t==='g' && o.tk===tk && o.p===x.p).length : 0, g, yan:i, yazi:sa.toLocaleUpperCase('tr') + '!', futbol:sa==='Gol'}, ()=>{ this.ciz(); if(this.tkl === kl && (TK.acik || kl.is)) this.tekrarOynat(kl); });
   },
   /* Son golün tekrarı bellekte bekler; telefondaki "Tekrar" düğmesine basılınca (ya da otomatik açıksa) oynar */
-  tekrarOynat(kl){ kl.is = false; return kl.tk.then(l=>{ if(!l || this.tkl !== kl || this.hal!=='acik' || Sahne.golVar() || $('#tvY .ym').dataset.m) return false; TK.oynat(l, kl.ad, kl.renk); return true; }); },
-  tekrarIste(c){ const kl = this.tkl, yok = ()=>{ try{ c.send({t:'tkc'}); }catch(e){} }; if(!kl || $('#tvY').hidden){ yok(); return; } if(window.Sahne && Sahne.golVar()){ kl.is = true; return; } this.tekrarOynat(kl).then(x=>{ if(!x) yok(); }); }
+  tekrarOynat(kl){ kl.is = false; return kl.tk.then(l=>{ if(!l || !l.length || this.tkl !== kl || this.hal!=='acik' || Sahne.golVar()) return false; TK.oynat(l, kl.ad, kl.renk); return true; }); },
+  tekrarIste(c){
+    const kl = this.tkl, yok = n=>{ try{ c.send({t:'tkc', n}); }catch(e){} }; if(!TK.tip()){ yok('des'); return; }
+    if(TK.yavas){ TK.yavas = false; const s = ($('#tvY video')||{}).srcObject; if(s) TK.basla(s); if(!kl){ yok('yavas'); return; } }
+    if(!kl){ yok('bos'); return; } if($('#tvY').hidden){ yok('tablo'); return; } if(window.Sahne && Sahne.golVar()){ kl.is = true; return; }
+    this.tekrarOynat(kl).then(x=>{ if(!x) yok('bos'); });
+  }
 };
 document.addEventListener('visibilitychange', ()=>{ if(!document.hidden && !$('#tvY').hidden) yUyanik(YT, true); });
 addEventListener('resize', ()=>{ if(!$('#tvY').hidden) YT.ciz(); });
