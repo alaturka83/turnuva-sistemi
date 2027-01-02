@@ -166,14 +166,25 @@ const Sahne = (() => {
      Görüntü gorseller/intro.mp4 (Blender ile çizildi, okul adı filmin içinde). Logolar ve lig adı canlı veriden gelir.
      Kesmeler: 1.4 okul, 4.2 takımlar, 7.0 top, 8.1 gol ve lig. Film her ekranda 16:9 durur. */
   const INTRO_SN = 10, FILM_OKUL = 'YUNUS EMRE ILKOKULU';
+  /* Yuvarlak okul logosu madalyonu kenarına kadar doldurur: resmin çevresindeki boşluk ölçülüp dışarıda bırakılır. Yuvarlak olmayan logo kesilmez, sığdırılır */
+  function doldur(im){
+    const olc = () => { try{
+      const n = 160, c = document.createElement('canvas'); c.width = c.height = n; const g = c.getContext('2d', {willReadFrequently:true}), k = n/Math.max(im.naturalWidth, im.naturalHeight), w = im.naturalWidth*k, h = im.naturalHeight*k; g.drawImage(im, (n - w)/2, (n - h)/2, w, h);
+      const p = g.getImageData(0, 0, n, n).data, dl = (x, y) => { const i = (Math.round(y)*n + Math.round(x))*4; return p[i+3] > 60 && Math.min(p[i], p[i+1], p[i+2]) < 236; }; let x0 = n, y0 = n, x1 = -1, y1 = -1;
+      for(let y = 0; y < n; y++) for(let x = 0; x < n; x++) if(dl(x, y)){ if(x < x0) x0 = x; if(x > x1) x1 = x; if(y < y0) y0 = y; if(y > y1) y1 = y; }
+      const gw = x1 - x0 + 1, gh = y1 - y0 + 1; if(x1 < 0) return; const q = Math.max(gw, gh), m = q*.07, yv = Math.abs(gw - gh) < q*.06 && ![[x0 + m, y0 + m], [x1 - m, y0 + m], [x0 + m, y1 - m], [x1 - m, y1 - m]].some(([x, y]) => dl(x, y));
+      const s = n/q*(yv ? 1.04 : .74), dx = (n/2 - (x0 + x1 + 1)/2)/n, dy = (n/2 - (y0 + y1 + 1)/2)/n; im.style.transform = `scale(${s.toFixed(3)}) translate(${(dx*100).toFixed(2)}%,${(dy*100).toFixed(2)}%)`;
+    }catch(e){} };
+    im.addEventListener('load', olc); if(im.complete && im.naturalWidth) olc();
+  }
   function intro(kok, d){
     const px = v => Math.round(Math.min(innerHeight, innerWidth*.5625)*v/100), n = Math.min(d.tk.length, 24), sr = n <= 5 ? 1 : n <= 12 ? 2 : 3, st = Math.ceil(n/sr), ar = n > 1 ? Math.min(.2, 1.05/(n - 1)) : 0, gn = Math.min([0, 36, 32, 25][sr], 164/st), b = Math.min([0, 33, 28, 21][sr], gn*.9), e = el('sg-in');
     const ok = String(d.okul || '').toLocaleUpperCase('tr').replace(/\s+/g, ' ').trim(), film = d.film && (!ok || ok.replace(/İ/g, 'I').includes(FILM_OKUL)), yer = i => { const r = Math.floor(i/st), m = r < sr - 1 ? st : n - st*(sr - 1); return `--x:${((i%st - (m - 1)/2)*gn).toFixed(1)};--y:${((r - (sr - 1)/2)*(b + 3.5)).toFixed(1)}`; };
     const ad = (k, t, en) => `<div class="in-yz ${k}"><b style="--n:${Math.max(en, t.length)}" data-t="${esc(t)}">${esc(t)}</b></div>`;
-    e.innerHTML = `<div class="in-f">${d.film ? '<video muted playsinline preload="auto"></video>' : '<div class="in-z"></div>'}${film ? '' : `<div class="in-od">${ok ? ad('in-ok', ok, 14) : ''}</div>`}<div class="in-kr"></div>${d.okulLogo ? `<div class="in-ol"><span class="in-md">${d.okulLogo(px(21))}</span></div>` : ''}
+    e.innerHTML = `<div class="in-f">${d.film ? '<video muted playsinline preload="auto"></video>' : '<div class="in-z"></div>'}${film ? '' : `<div class="in-od">${ok ? ad('in-ok', ok, 14) : ''}</div>`}<div class="in-kr"></div>${d.okulLogo ? `<div class="in-ol"><span class="in-md dolu">${d.okulLogo(px(21))}</span></div>` : ''}
       <div class="in-tk">${d.tk.slice(0, n).map((t, i) => `<span class="in-md" style="width:${px(b)}px;height:${px(b)}px;--t:${(4.4 + i*ar).toFixed(2)}s;${yer(i)}">${logo(t, px(b*.7))}<i></i></span>`).join('')}</div>
       <div class="in-fl"></div><div class="in-is"></div><div class="in-hl"></div><div class="in-lo">${logo(d.logo, px(44))}</div>${ad('in-ad', d.ad, 12)}<div class="in-br u"></div><div class="in-br a"></div>${d.kanal ? `<img class="in-kn" src="${d.kanal}" alt="" style="--lg:${d.kg}" onerror="this.remove()">` : ''}</div>`;
-    kok.append(e); const v = e.querySelector('video'); if(v){ v.src = d.film; v.onerror = () => v.replaceWith(el('in-z')); v.play().catch(() => {}); } return e;
+    kok.append(e); const ol = e.querySelector('.in-ol img'); if(ol) doldur(ol); const v = e.querySelector('video'); if(v){ v.src = d.film; v.onerror = () => v.replaceWith(el('in-z')); v.play().catch(() => {}); } return e;
   }
   /* Başlık yazı tipi önceden iner, intro başlayınca hazır olur */
   if(document.fonts) document.fonts.load('400 40px "Baslik"', 'ÇİVİ').catch(() => {});

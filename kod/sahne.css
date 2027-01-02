@@ -135,6 +135,8 @@
 .in-md::after{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(115deg,transparent 38%,rgba(255,255,255,.95) 50%,transparent 62%) 160% 0/260% 100% no-repeat;mix-blend-mode:soft-light}
 .in-ol{position:absolute;left:0;right:0;top:calc(27*var(--u));height:0;display:flex;align-items:center;justify-content:center;animation:inOl 2.5s 1.72s both}.in-ol .in-md{width:calc(28.5*var(--u));height:calc(28.5*var(--u))}.in-ol .in-md::after{animation:inPr 1.5s 2.1s ease-in-out both}
 @keyframes inOl{0%{opacity:0;transform:scale(1.9);filter:blur(calc(1.4*var(--u)))}20%{opacity:1;transform:scale(.97);filter:none}26%{transform:scale(1)}94%{opacity:1;transform:scale(1.07)}100%{opacity:0;transform:scale(1.08)}}@keyframes inPr{to{background-position:-60% 0}}
+/* logo madalyonu doldurur, dış halka aynı kalır */
+.in-md.dolu{overflow:hidden}#tvY .in-md.dolu .lg{width:100%!important;height:100%!important;display:block;filter:none}.in-md.dolu img{display:block;width:100%;height:100%;object-fit:contain}
 /* okul adı filmdekinden farklıysa: düz zemin üstünde yazı */
 .in-od{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 75%,#2b1508,#05070b 70%);animation:inOd 2.9s 1.35s linear both}@keyframes inOd{0%,96%{opacity:1}100%{opacity:0}}.sg-in .in-od{animation-fill-mode:none;opacity:0}
 .in-yz{position:absolute;left:0;right:0;text-align:center;font-family:"Baslik",var(--fd);line-height:1.1}.in-yz b{position:relative;display:inline-block;font-weight:400;white-space:nowrap;color:#b9791c;text-shadow:0 calc(.16*var(--u)) 0 #ffd970,0 calc(.36*var(--u)) 0 #d99a2b,0 calc(.6*var(--u)) 0 #a86c17,0 calc(.9*var(--u)) 0 #6d420b,0 calc(2*var(--u)) calc(3*var(--u)) rgba(0,0,0,.85)}
