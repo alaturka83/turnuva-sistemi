@@ -129,6 +129,7 @@
 .sg-in{--u:min(1vh,.5625vw);position:absolute;inset:0;z-index:8;overflow:hidden;background:#000;color:#fff;font-family:var(--fd);cursor:pointer;animation:inGr .2s both}.sg-in.git{opacity:0;transition:opacity .4s}@keyframes inGr{from{opacity:0}}
 .in-f{position:absolute;left:50%;top:50%;width:calc(177.78*var(--u));height:calc(100*var(--u));transform:translate(-50%,-50%);overflow:hidden}
 #tvY .sg-in video,.in-z{position:absolute;left:0;top:0;width:100%;height:100%;max-width:none;object-fit:cover;transform:none;filter:none}.in-z{background:url(../gorseller/stat-gece.webp) 50% 60%/cover;animation:inZ 10s cubic-bezier(.1,.7,.3,1) both}@keyframes inZ{from{transform:scale(1.5) translateY(6%)}}
+#tvY .sg-in.oz video{object-fit:contain;background:#000}
 .in-kr{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 48%,rgba(3,8,14,.5),rgba(2,5,10,.82));animation:inKr 10s linear both}@keyframes inKr{0%,42.5%{opacity:0}47%,68%{opacity:.85}70%,81%{opacity:0}84%,100%{opacity:.9}}
 /* madeni pul: okul ve takım logolarının altı */
 .in-md{position:relative;box-sizing:border-box;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 34% 24%,#fff 0,#eef1f3 32%,#c3cad0 72%,#99a2aa 100%);box-shadow:0 0 0 calc(.5*var(--u)) #8a5a12,0 0 0 calc(1.05*var(--u)) #f3c64f,0 0 0 calc(1.35*var(--u)) #7a4d0c,0 calc(2.2*var(--u)) calc(4*var(--u)) rgba(0,0,0,.7),inset 0 calc(-1*var(--u)) calc(2*var(--u)) rgba(60,70,80,.35)}

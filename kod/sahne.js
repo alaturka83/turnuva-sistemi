@@ -186,8 +186,12 @@ const Sahne = (() => {
       <div class="in-fl"></div><div class="in-is"></div><div class="in-hl"></div><div class="in-lo">${logo(d.logo, px(44))}</div>${ad('in-ad', d.ad, 12)}<div class="in-br u"></div><div class="in-br a"></div>${d.kanal ? `<img class="in-kn" src="${d.kanal}" alt="" style="--lg:${d.kg}" onerror="this.remove()">` : ''}</div>`;
     kok.append(e); const ol = e.querySelector('.in-ol img'); if(ol) doldur(ol); const v = e.querySelector('video'); if(v){ v.src = d.film; v.onerror = () => v.replaceWith(el('in-z')); v.play().catch(() => {}); } return e;
   }
+  /* Öğretmenin yüklediği video: kesilmeden, bütün olarak gösterilir */
+  function video(kok, url, sesli){
+    const e = el('sg-in oz'); e.innerHTML = '<video playsinline preload="auto"></video>'; kok.append(e); const v = e.firstChild; v.src = url; v.muted = !sesli; v.volume = .95; v.play().catch(() => { v.muted = true; v.play().catch(() => {}); }); return e;
+  }
   /* Başlık yazı tipi önceden iner, intro başlayınca hazır olur */
   if(document.fonts) document.fonts.load('400 40px "Baslik"', 'ÇİVİ').catch(() => {});
-  return {intro, INTRO_SN, sakin, stat, TEMA, oyYaz, ilk, kar, ara, son, mvp, ozSonuc, ozGolcu, ozTablo, ozSira, gol, gecis, konfeti, durGol:() => golBit && golBit(true), golVar:() => !!golBit, ton};
+  return {intro, video, INTRO_SN, sakin, stat, TEMA, oyYaz, ilk, kar, ara, son, mvp, ozSonuc, ozGolcu, ozTablo, ozSira, gol, gecis, konfeti, durGol:() => golBit && golBit(true), golVar:() => !!golBit, ton};
 })();
 window.Sahne = Sahne;

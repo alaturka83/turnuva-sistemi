@@ -1985,6 +1985,10 @@ html.yyy .krt{grid-template-columns:auto 1fr;align-items:center}html.yyy .krt ca
 .md{--d:1}.md .sh{margin-bottom:calc(6px*var(--d))!important}.md .sh h2{flex:none}.mdr{margin-right:auto}.md .mgs{margin:calc(8px*var(--d)) 0 calc(10px*var(--d))}.md .mgt{gap:calc(5px*var(--d))}.md .mgt .lg,.md .kzb .lg,.md .dsk .lg{zoom:var(--d)}.md .mgt b{min-height:0}.md .mgs{align-items:end}.md .mgt .stp{height:calc(50px*var(--d))}.md .mgkay{height:calc(50px*var(--d))}.md .card{margin-bottom:calc(8px*var(--d))}.md .mana{margin-bottom:calc(8px*var(--d))}.md .mana button{min-height:calc(48px*var(--d))}.md .mchips{margin-bottom:0}.md .mchips button{min-height:calc(60px*var(--d));padding:calc(7px*var(--d)) 2px}.md .mchips~.card{margin:8px 0 0}
 .mdo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 10px;padding:calc(8px*var(--d)) 12px!important;overflow-y:auto}.mdo>div+div{border-left:1px solid var(--line);padding-left:10px}.mdo p{display:flex;gap:6px;margin:0;padding:calc(3px*var(--d)) 0;font-size:14px;line-height:1.25}.mdo p i{font-style:normal;flex:none}.mdo p b{font-weight:700}.mdo em{font-style:normal;font-weight:800;color:var(--pri2)}.mdo small{color:var(--mut);font-size:12.5px}
 .karar.bekl~.mdm{display:none}.md .karar .btn{height:auto;min-height:calc(44px*var(--d));padding:4px 8px}.md .karar .inp{height:calc(46px*var(--d))}.md .karar{padding:calc(10px*var(--d)) 12px}.mdm{padding:calc(7px*var(--d)) 12px!important;gap:10px}.mdm small{display:block;color:var(--mut);font-size:12.5px;line-height:1.2}
+/* MAÇ İNTROSU */
+.iv-l{display:grid;gap:calc(8px*var(--d));margin-bottom:10px}.iv-l button{display:flex;align-items:center;gap:12px;text-align:left;min-height:calc(66px*var(--d));padding:calc(8px*var(--d)) 14px;background:#fff;border:2px solid var(--line);border-radius:14px;min-width:0}.iv-l i{font-style:normal;font-size:28px;line-height:1;flex:none}.iv-l span{min-width:0;flex:1}.iv-l b{display:block;font-size:16.5px;line-height:1.2}.iv-l small{display:block;color:var(--mut);font-size:13px;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.iv-l [aria-checked=true]{border-color:var(--pri3);background:#e7f5ec}.iv-l [aria-checked=true]::after{content:"✓";color:var(--pri2);font-weight:800;font-size:20px}
+.iv-d{display:grid;gap:8px;grid-template-columns:1fr 1fr;margin-bottom:10px}.iv-d .btn{min-width:0;padding-left:8px;padding-right:8px}.iv-d .p{grid-column:1/-1}.iv-d .btn:last-child:nth-child(2),.iv-d .btn:only-child{grid-column:1/-1}
+.iv-v{background:#000;border-radius:14px;overflow:hidden;display:grid;place-items:center}.iv-v video{width:100%;height:min(46vh,56vw,380px);object-fit:contain;display:block}.iv-b{margin:10px 2px;text-align:center;font-size:15px;line-height:1.35}.iv [hidden]{display:none!important}.iv-s{display:block;font-size:14px;margin-bottom:12px}.iv-s input{width:100%;height:36px;accent-color:var(--pri2)}.iv-i{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin-bottom:14px}.iv-i i{display:block;height:100%;width:0;background:var(--pri3);transition:width .3s}.iv-a{display:grid;grid-template-columns:1fr 2fr;gap:10px}
 /* KANAL LOGOSU seçimi */
 .yl-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(8px*var(--d));margin-bottom:8px}.yl-g button{display:flex;flex-direction:column;background:#fff;border:2px solid var(--line);border-radius:14px;padding:5px;min-width:0}.yl-g span{display:grid;place-items:center;height:calc(92px*var(--d));border-radius:9px;background:linear-gradient(rgba(3,18,14,.25),rgba(3,18,14,.25)),url(gorseller/stat-gece.webp) center 70%/cover}.yl-g img{max-width:84%;max-height:calc(66px*var(--d))}.yl-g b{display:block;padding:5px 2px 2px;font-size:14px;line-height:1.2;text-align:center;width:100%}.yl-g [aria-checked=true]{border-color:var(--pri3);background:#e7f5ec}.yl-g [aria-checked=true] b::before{content:"✓ ";color:var(--pri2)}.yl-g .yok{grid-column:1/-1;min-height:calc(46px*var(--d));justify-content:center}@media(min-width:700px){.yl-g{grid-template-columns:repeat(3,minmax(0,1fr))}.yl-g span{height:130px}.yl-g img{max-height:92px}}
 /* AYARLAR: kutucuk menü ve standart satırlar */
@@ -4837,6 +4841,7 @@ function ayarAnaHtml(){
   if(p==='yedek') return aySayfa('Yedekleme', G, `<div class="bilgi">Bütün turnuvalar, takımlar, oyuncular, fotoğraflar, posterler ve sonuçlar tek dosyada saklanır. ${sonYedek() ? 'Son yedek: <b>' + esc(sonYedek()) + '</b>' : '<b>Henüz yedek alınmadı.</b>'}</div>` + ayListe([aySat('Yedek al', '<button class="btn sm p" onclick="tamYedekIndir()">⬇️ İndir</button>', 'Dosyayı güvenli bir yerde saklayın'), aySat('Geri yükle', '<label class="btn sm" style="cursor:pointer">⬆️ Dosya seç<input type="file" accept=".json,application/json" hidden onchange="yedekYukle(this)"></label>', 'Ekleme ya da değiştirme sonra sorulur')]));
   if(p==='gizli') return aySayfa('Gizlilik', G, `<div class="card">${kurumToggle('fotoGoster', 'İzleyicide oyuncu fotoğrafları', 'Kapalıyken fotoğraf yerine simge görünür. Açmadan önce veli izni alın.', false)}${kurumToggle('posterGoster', 'İzleyicide takım posterleri', 'Kapalıyken posterleri yalnızca siz görürsünüz. Açmadan önce veli izni alın.', false)}${gizliBolum()}</div>`);
   if(p==='logo') return aySayfa('Kanal logosu', G, `<div class="yl-g" role="radiogroup" aria-label="Kanal logosu">${Object.entries(YLOGO).map(([t, l])=>`<button role="radio" aria-checked="${yLogo()===t}" onclick="yLogoSec('${t}')"><span><img src="gorseller/yayin/${l.d}" alt=""></span><b>${l.ad}</b></button>`).join('')}<button class="yok" role="radio" aria-checked="${yLogo()==='yok'}" onclick="yLogoSec('yok')"><b>Logo gösterme</b></button></div><p class="small mut ays-n">Canlı maç yayınında tahtanın köşesinde görünür. Dokunduğunuz logo hemen geçerli olur.</p>`);
+  if(p==='intro') return introSayfa(G);
   if(p==='hesap') return aySayfa('Hesap', G, Store.user ? ayListe([aySat('Yönetici', `<span class="small mut">${esc(Store.user.email)}</span>`)]) + '<button class="btn r blk" onclick="cikis()">Çıkış yap</button>' : '<button class="btn p blk" onclick="girisAc()">Giriş yap</button>');
   return `<div class="ays"><div class="ays-h ana"><h2>Ayarlar</h2>${Store.mod==='bulut' ? (Store.bagli===false ? `<span class="ay-dur">● Bağlantı yok</span>` : `<span class="ay-dur on">● Bulut</span>`) : `<span class="ay-dur">● Yerel mod</span>`}</div>
   ${Store.mod==='yerel' ? `<div class="uyari small" style="padding:8px 10px">Veriler yalnızca bu tarayıcıda. İzleyicilerin takip edebilmesi için Firebase bağlantısı gerekli.</div>` : ''}
@@ -4849,6 +4854,7 @@ function ayarAnaHtml(){
     ${ayKutu('💾', 'Yedekleme', sonYedek() ? 'Son: ' + esc(sonYedek().split(' ')[0]) : 'Henüz alınmadı', "ayGit('yedek')")}
     ${ayKutu('🔒', 'Gizlilik', k.fotoGoster ? 'Fotoğraflar açık' : 'Fotoğraflar kapalı', "ayGit('gizli')")}
     ${ayKutu('🏷️', 'Kanal logosu', yLogo()==='yok' ? 'Gösterilmiyor' : YLOGO[yLogo()].ad, "ayGit('logo')")}
+    ${ayKutu('🎬', 'Maç introsu', {ozel:'Kendi videonuz', yok:'Gösterilmiyor', hazir:'Hazır intro'}[introTip()], "ayGit('intro')")}
     ${kurulu() ? '' : ayKutu('📲', 'Uygulama yap', 'Ana ekrana ekle', 'uygulamaKur()')}
     ${Store.mod==='bulut' ? ayKutu('👤', 'Hesap', Store.user ? esc(Store.user.email) : 'Giriş yapılmadı', "ayGit('hesap')") : ''}</div></div>`;
 }
@@ -4859,6 +4865,20 @@ const YLOGO = {
 };
 const yLogo = () => { const k = (S.kurum || {}).ylogo; return k === 'yok' || YLOGO[k] ? k : 'bein'; };
 async function yLogoSec(k){ await Store.set('kurum/ylogo', k); toast(k==='yok' ? 'Köşede logo görünmeyecek' : YLOGO[k].ad + ' seçildi'); }
+/* Maç introsu: hazır film, yüklenen video ya da hiçbiri. kurum/intro = {tip, v, n, sn, boy, mime, ad}; video gorsel/_intro/<v>/<parça> */
+const introVar = () => { const i = (S.kurum || {}).intro; return i && i.v ? i : null; };
+const introTip = () => { const t = ((S.kurum || {}).intro || {}).tip; return t==='yok' ? 'yok' : t==='ozel' && introVar() ? 'ozel' : 'hazir'; };
+function introSayfa(G){
+  const t = introTip(), o = introVar(), sec = (k, ik, ad, alt) => `<button role="radio" aria-checked="${t===k}" onclick="introSec('${k}')"><i>${ik}</i><span><b>${ad}</b><small>${alt}</small></span></button>`;
+  return aySayfa('Maç introsu', G, `<div class="iv-l" role="radiogroup" aria-label="Maç introsu">${sec('hazir', '🎬', 'Hazır intro', 'Çivi, 1 TL, okul ve takım logoları')}${sec('ozel', '📹', 'Kendi videom', o ? `${esc(o.ad)}, ${Math.round(o.sn)} saniye` : 'Dokunup telefondan ya da bilgisayardan seçin')}${sec('yok', '🚫', 'İntro gösterme', 'Maç doğrudan başlar')}</div>
+    <input type="file" id="ivG" accept="video/*" hidden onchange="introDosya(this)">
+    <div class="iv-d">${t==='yok' || !S.T ? '' : '<button class="btn p" onclick="YT.introIzle()">▶ İntroyu izle</button>'}<button class="btn" onclick="$('#ivG').click()">${o ? '🔄 Videoyu değiştir' : '⬆️ Video yükle'}</button>${o ? '<button class="btn r" onclick="introSil()">🗑️ Videoyu sil</button>' : ''}</div>
+    <p class="small mut ays-n">En çok 30 saniye. Yatay çekilmiş video ekranı tam doldurur. Videoda öğrenci görünüyorsa önce veli izni alın. Video yedek dosyasına girmez.</p>`);
+}
+async function introSec(k){ if(k==='ozel' && !introVar()){ $('#ivG').click(); return; } await Store.set('kurum/intro/tip', k); toast({hazir:'Hazır intro oynayacak', ozel:'Kendi videonuz oynayacak', yok:'İntro gösterilmeyecek'}[k]); }
+let ivYuk = null;
+function introDosya(inp){ const f = inp.files[0]; inp.value = ''; if(!f) return; (window.IntroVideo ? Promise.resolve() : ivYuk = ivYuk || new Promise((ok, hata)=>{ const e = document.createElement('script'); e.src = 'kod/video.js'; e.onload = ok; e.onerror = ()=>{ ivYuk = null; e.remove(); hata(); }; document.head.append(e); })).then(()=>IntroVideo.ac(f), ()=>toast('Bağlantı yok, yeniden deneyin')); }
+async function introSil(){ const o = introVar(); if(!o || !await pencere({baslik:'Video silinsin mi?', metin:'Yüklediğiniz video silinir, maçlarda hazır intro oynar.', evet:'Sil', tur:'sil', simge:'🗑️'})) return; EK.kasa(1, 'introv|' + o.v, null); await Store.update({'kurum/intro':{tip:'hazir'}, ['gorsel/_intro/' + o.v]:null}, {ham:true}); toast('Video silindi'); }
 function kurumToggle(key, label, hint, def){
   const k = S.kurum || {}, v = k[key]===undefined ? def : !!k[key];
   return `<div class="tog"><div><b style="font-size:15px">${label}</b><div class="hint small mut">${hint}</div></div><label class="sw"><input type="checkbox" ${v?'checked':''} onchange="Store.set('kurum/${key}',this.checked)"><i></i></label></div>`;
@@ -5629,7 +5649,7 @@ function pRapor(){
 let tvI = 0, tvT = null, tvOto = true, tvYon = 0;
 const TV_SURE = 15000, TV_SAYFA = ['Puan Durumu', 'Sonuçlar ve Sıradaki Maçlar', 'Krallık Yarışı'];
 function tvAc(){
-  if(!S.T) return; if(S.eski){ toast('Bağlanılıyor, birazdan yeniden deneyin'); return; } $('#tv').classList.add('ac'); document.documentElement.classList.add('tvac'); tvI = 0; tvYon = 0; YT.gizli = false; YS.hazirla(); sahneHazir().catch(()=>{}); if(YT.introA !== 'yok') YT.introYukle(); tvRender(); tvZamanla(); YT.bak();
+  if(!S.T) return; if(S.eski){ toast('Bağlanılıyor, birazdan yeniden deneyin'); return; } $('#tv').classList.add('ac'); document.documentElement.classList.add('tvac'); tvI = 0; tvYon = 0; YT.gizli = false; YS.hazirla(); sahneHazir().catch(()=>{}); if(YT.introK_() !== 'yok') YT.introYukle(); tvRender(); tvZamanla(); YT.bak();
   try{ document.documentElement.requestFullscreen && document.documentElement.requestFullscreen(); }catch(e){}
 }
 function tvKapat(){ $('#tv').classList.remove('ac'); document.documentElement.classList.remove('tvac'); YT.kapat(); clearInterval(tvT); try{ document.fullscreenElement && document.exitFullscreen(); }catch(e){} }
@@ -5815,7 +5835,7 @@ const YS = {
     this.mzAyar();
   },
   mzAyar(){ const a = this.ma; if(!a || this.mt || Math.abs(a.volume - this.mz) < .001 && (this.mz || a.paused)) return; this.mt = setInterval(()=>{ const f = this.mz - a.volume; if(Math.abs(f) <= .016){ a.volume = this.mz; clearInterval(this.mt); this.mt = null; if(!this.mz) a.pause(); } else a.volume = Math.max(0, Math.min(1, a.volume + Math.sign(f)*.015)); }, 60); },
-  tog(){ this.acik = !this.acik; try{ localStorage.setItem('tm_yses', this.acik ? '1' : '0'); }catch(e){} if(this.acik) this.cal('sayim'); else { this.tribun(false); this.golSus(); this.introSus(); if(BGM.tut) this.muzik(0); } YT.ciz(); }
+  tog(){ this.acik = !this.acik; try{ localStorage.setItem('tm_yses', this.acik ? '1' : '0'); }catch(e){} if(this.acik) this.cal('sayim'); else { this.tribun(false); this.golSus(); this.introSus(); const iv = document.querySelector('#tvY .sg-in.oz video'); if(iv) iv.muted = true; if(BGM.tut) this.muzik(0); } YT.ciz(); }
 };
 /* ---------- Telefon ---------- */
 const YIK = {tam:'<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>', don:'<path d="M20 4v6h-6"/><path d="M19.4 10A8 8 0 1 0 20 14"/>', uz:'<circle cx="11" cy="11" r="7"/><path d="M16.2 16.2L21 21M8 11h6"/>', yk:'<circle cx="11" cy="11" r="7"/><path d="M16.2 16.2L21 21M8 11h6M11 8v6"/>', bt:'<path d="M5 21V4M5 4h13l-3 4 3 4H5"/>', bas:'<path d="M7 4.5v15l12-7.5z" fill="currentColor"/>', dur:'<path d="M8 5v14M16 5v14" stroke-width="4"/>', sf:'<path d="M4 4v6h6"/><path d="M4.6 10A8 8 0 1 1 4 14"/>'};
@@ -5886,7 +5906,7 @@ const YY = {
   /* Golden sonra 5 dakika "Tekrar" düğmesi durur; basılmazsa tahtada tekrar açılmaz */
   golOldu(){ if(!this.akis || !this.ekran.size) return; this.gz = {m:canliId, t:Date.now()}; clearTimeout(this.gt); this.gt = setTimeout(()=>{ this.gz = null; if(this.akis && canliId) canliRender(); }, 300000); },
   /* Başlat'a basılınca tahtaya sorulur: intro oynayacaksa süresi gelir. Yanıt gelmezse beklenmez */
-  introSor(){ if(!this.ekran.size) return Promise.resolve(0); return new Promise(coz=>{ let n = this.ekran.size, e = 0; const bit = ()=>{ if(!this.inB) return; clearTimeout(z); this.inB = null; coz(e); }, z = setTimeout(bit, 900); this.inB = ms=>{ e = Math.max(e, Math.min(12000, +ms||0)); if(--n <= 0) bit(); }; this.ekran.forEach((x, c)=>{ try{ c.send({t:'bas'}); }catch(h){} }); }); },
+  introSor(){ if(!this.ekran.size) return Promise.resolve(0); return new Promise(coz=>{ let n = this.ekran.size, e = 0; const bit = ()=>{ if(!this.inB) return; clearTimeout(z); this.inB = null; coz(e); }, z = setTimeout(bit, 900); this.inB = ms=>{ e = Math.max(e, Math.min(45000, +ms||0)); if(--n <= 0) bit(); }; this.ekran.forEach((x, c)=>{ try{ c.send({t:'bas'}); }catch(h){} }); }); },
   intro(){ this.ekran.forEach((x, c)=>{ try{ c.send({t:'intro'}); }catch(e){} }); toast('İntro tahtada oynatılıyor'); },
   tekrar(){ this.ekran.forEach((x, c)=>{ try{ c.send({t:'tk'}); }catch(e){} }); toast('Tekrar tahtadan istendi'); },
   siradaki(){ return macListe().filter(x=>!oynandi(x) && x.ev && x.dep && x.durum!=='ertelendi'); },
@@ -6027,7 +6047,7 @@ const YT = {
   temaYaz(){ const k = $('#tvY'); ['gece','gunduz','arena'].forEach(t=>k.classList.toggle('t-' + t, t===this.tema)); },
   /* Canlı görüntünün köşesindeki kanal logosu: Ayarlar → Kanal logosu, bütün tahtalarda aynı anda değişir */
   logoYaz(){ const e = $('#tvY .ylg'); if(!e) return; const l = YLOGO[yLogo()], u = l ? 'gorseller/yayin/' + l.d : ''; if(l && e.getAttribute('src') !== u) e.src = u; if(l) e.style.setProperty('--lg', l.g); e.hidden = !l || this.hal !== 'acik'; },
-  temaAc(){ if(!window.Sahne) return; const k = $('#tvY .tms'); k.hidden = !k.hidden; k.innerHTML = '<h2>Yayın görünümü</h2><div>' + Object.entries(Sahne.TEMA).map(([t, x])=>`<button class="${t===this.tema ? 'tmx' : ''}" onclick="YT.temaSec('${t}')"><i style="background-image:url(gorseller/stat-${t}.webp)"></i><span>${x.ad}</span></button>`).join('') + '</div>' + (TK.tip() ? `<button class="tkr" aria-pressed="${TK.acik}" onclick="TK.tog();$('#tvY .tms').hidden=true;YT.temaAc()">⏪ Her golde kendiliğinden tekrar: ${TK.acik ? 'açık' : 'kapalı'}</button>` : '') + `<div class="tmi"><button class="tkr" aria-pressed="${this.introA !== 'yok'}" onclick="YT.introDegis()">🎬 Maç öncesi intro: ${this.INTROA[this.introA]}</button><button class="tkr" onclick="YT.introOynat()">▶ İntroyu oynat</button></div>`; },
+  temaAc(){ if(!window.Sahne) return; const k = $('#tvY .tms'); k.hidden = !k.hidden; k.innerHTML = '<h2>Yayın görünümü</h2><div>' + Object.entries(Sahne.TEMA).map(([t, x])=>`<button class="${t===this.tema ? 'tmx' : ''}" onclick="YT.temaSec('${t}')"><i style="background-image:url(gorseller/stat-${t}.webp)"></i><span>${x.ad}</span></button>`).join('') + '</div>' + (TK.tip() ? `<button class="tkr" aria-pressed="${TK.acik}" onclick="TK.tog();$('#tvY .tms').hidden=true;YT.temaAc()">⏪ Her golde kendiliğinden tekrar: ${TK.acik ? 'açık' : 'kapalı'}</button>` : '') + `<div class="tmi"><button class="tkr" aria-pressed="${this.introK_() !== 'yok'}" onclick="${introTip()==='yok' ? `toast('İntro Ayarlar bölümünden kapatılmış')` : 'YT.introDegis()'}">🎬 Maç öncesi intro: ${this.INTROA[this.introK_()]}</button><button class="tkr" onclick="YT.introOynat()">▶ İntroyu oynat</button></div>`; },
   temaSec(t){ this.tema = t; try{ localStorage.setItem('tm_ytema', t); }catch(e){} $('#tvY .tms').hidden = true; this.temaYaz(); const m = S.T.maclar[this.mid], sb = $('#tvY .sb'); if(this.oz) Sahne.stat.ac(sb, t, '#13693f', '#13693f'); else if(m && !sb.hidden) Sahne.stat.ac(sb, t, mTk(m,'ev').renk || '#13693f', mTk(m,'dep').renk || '#13693f'); },
   yer(){ yYer($('#tvY video'), $('#tvY'), this.z, this.r); },
   tok(){ let t = null; try{ t = sessionStorage.getItem('tm_ytok'); if(!t){ t = yKimlik(); sessionStorage.setItem('tm_ytok', t); } }catch(e){ t = this._tok = this._tok || yKimlik(); } return t; },
@@ -6052,7 +6072,7 @@ const YT = {
   basla(){ YS.hazirla(); this.hatir(true); this.den = 0; this.hal = 'baglan'; this.baglan(); this.ciz(); },
   goster(){ this.gizli = false; if(this.hal==='yok'){ this.den = 0; this.hal = 'baglan'; this.baglan(); } this.ciz(); },
   tablo(){ if(this.oz){ this.ozBit(); return; } this.gizli = true; this.ciz(); },
-  kapat(){ clearTimeout(this.bt); this.introBit(true); if(this.oz){ clearTimeout(this.oz.t); this.oz = null; } this.birak(); this.id = null; this.hal = ''; this.ciz(); },
+  kapat(){ clearTimeout(this.bt); this.izle = false; this.introBit(true); if(this.oz){ clearTimeout(this.oz.t); this.oz = null; } this.birak(); this.id = null; this.hal = ''; this.ciz(); },
   birak(){
     clearTimeout(this.rt); clearInterval(this.t); TK.dur(); const p = this.peer; this.peer = this.c = this.cagri = null; if(p) try{ p.destroy(); }catch(e){}
     const v = $('#tvY video'); if(v) v.srcObject = null;
@@ -6132,30 +6152,49 @@ const YT = {
   introA:(()=>{ try{ return localStorage.getItem('tm_intro') || 'hep'; }catch(e){ return 'hep'; } })(), intr:null, introG:null,
   INTROA:{hep:'her maçtan önce', gun:'günün ilk maçında', yok:'kapalı'},
   introDegis(){ const l = Object.keys(this.INTROA); this.introA = l[(l.indexOf(this.introA) + 1) % l.length]; try{ localStorage.setItem('tm_intro', this.introA); }catch(e){} $('#tvY .tms').hidden = true; this.temaAc(); },
-  introYukle(){ return this.introY = this.introY || fetch('gorseller/intro.mp4').then(r=>{ if(!r.ok) throw 0; return r.blob(); }).then(b=>{ this.introU = URL.createObjectURL(b); }).catch(()=>{ this.introU = ''; }); },
+  /* Tahtada geçerli olan: Ayarlar'da kapalıysa kapalı, yoksa bu tahtanın Görünüm seçimi */
+  introK_(){ return introTip()==='yok' ? 'yok' : this.introA; },
+  introFilm(){ return fetch('gorseller/intro.mp4').then(r=>{ if(!r.ok) throw 0; return r.blob(); }); },
+  /* Kendi video: bir kez iner, sonra tahtada saklanan kopyası kullanılır */
+  async introOzel(o){
+    const k = 'introv|' + o.v, b = await EK.kasa(0, k); if(b && b.size) return b; await Store.hz; const p = []; let i = 0;
+    const al = async()=>{ while(i < o.n){ const n = i++, s = await Store.oku(`gorsel/_intro/${o.v}/${n}`); if(!s) throw new Error('video parçası yok'); const h = atob(s), u = new Uint8Array(h.length); for(let j = 0; j < h.length; j++) u[j] = h.charCodeAt(j); p[n] = u; } };
+    if(!o.n) throw new Error('video bu cihazda yok'); await Promise.all([al(), al(), al()]); const y = new Blob(p, {type:o.mime || 'video/mp4'});
+    try{ const e = localStorage.getItem('tm_introv'); if(e && e !== k) EK.kasa(1, e, null); localStorage.setItem('tm_introv', k); }catch(e){} EK.kasa(1, k, y); return y;
+  },
+  introYukle(){
+    const o = introTip()==='ozel' ? introVar() : null, a = o ? 'o' + o.v : 'h'; if(this.introK===a) return this.introY; this.introK = a; this.introU = undefined; this.introO = null;
+    const koy = (b, oz)=>{ if(this.introK !== a) return; this.introU = b ? URL.createObjectURL(b) : ''; this.introO = oz; };
+    return this.introY = (o ? this.introOzel(o).then(b=>koy(b, o)).catch(e=>{ console.warn(e); return this.introFilm().then(b=>koy(b, null)); }) : this.introFilm().then(b=>koy(b, null))).catch(()=>koy(null, null));
+  },
+  introSn(){ return this.introO ? this.introO.sn : Sahne.INTRO_SN; },
   /* Her yayında maç başına bir kez: aynı maç için yayın yeniden açılırsa intro da yeniden oynar */
   introOynadi(m, yaz){ const id = m.id + '|' + (this.id||''); let g = {}; try{ g = JSON.parse(localStorage.getItem('tm_introG')) || {}; }catch(e){} g = this.introG && this.introG.b===bugun() ? this.introG : g; if(g.b !== bugun()) g = {b:bugun(), l:[]}; if(yaz){ g.l = [...new Set([...(g.l||[]), id])].slice(-40); this.introG = g; try{ localStorage.setItem('tm_introG', JSON.stringify(g)); }catch(e){} } return this.introA==='gun' ? !!(g.l||[]).length : (g.l||[]).includes(id); },
   introBekle(m){
-    if(this.intr) return true; if(this.introA==='yok' || this.introOynadi(m)){ this.introT = 0; return false; }
-    this.introYukle(); this.introT = this.introT || Date.now(); const hz = this.introU !== undefined && YS.b.intro !== 'iner';   // film ile ses inene kadar en çok 3 sn
-    if(!hz && Date.now() - this.introT < 3000) return true; this.introT = 0; this.introOynadi(m, true); this.introBasla(); return true;
+    if(this.intr) return true; if(this.introK_()==='yok' || this.introOynadi(m)){ this.introT = 0; return false; }
+    this.introYukle(); this.introT = this.introT || Date.now(); const hz = this.introU !== undefined && YS.b.intro !== 'iner';   // film ile ses inene kadar en çok 3 sn, kendi videoda 12 sn
+    if(!hz && Date.now() - this.introT < (introTip()==='ozel' ? 12000 : 3000)) return true; this.introT = 0; this.introOynadi(m, true); this.introBasla(); return true;
   },
   basmadi(m){ const k = kr(m.id); return !k.gecen && !k.bas && k.devre===1 && !(+m.evGol) && !(+m.depGol) && !m.olaylar.length && !oynandi(m); },
   /* Telefonda Başlat'a basıldı: intro oynuyorsa kalan, hiç oynamadıysa şimdi başlayan introun süresi (ms). Telefon süreyi o kadar sonra başlatır */
   introSor(){
-    const m = S.T && S.T.maclar[this.mid], top = window.Sahne ? Sahne.INTRO_SN*1000 : 0; if(!m || !top || this.hal !== 'acik' || $('#tvY').hidden) return 0;
-    if(!this.intr){ if(this.introA==='yok' || !this.basmadi(m) || this.introOynadi(m)) return 0; this.introT = 0; this.introOynadi(m, true); this.introYukle(); this.introBasla(); }
-    this.intr.elle = false; return Math.max(0, top - (Date.now() - this.intr.z));
+    const m = S.T && S.T.maclar[this.mid], hz = !!window.Sahne; if(!m || !hz || this.hal !== 'acik' || $('#tvY').hidden) return 0;
+    if(!this.intr){ if(this.introK_()==='yok' || !this.basmadi(m) || this.introOynadi(m)) return 0; this.introT = 0; this.introOynadi(m, true); this.introYukle(); this.introBasla(); }
+    this.intr.elle = false; return Math.max(0, this.intr.sn*1000 - (Date.now() - this.intr.z));
   },
   introVeri(){ const tk = Object.values(S.T.takimlar), l = YLOGO[yLogo()];
     return {ad:S.T.ayar.ad, okul:(S.kurum && S.kurum.ad) || '', okulLogo:S.kurum && S.kurum.logoImg ? kurumLogo : null, logo:{logo:S.T.ayar.logo || '🏆', logoImg:S.T.ayar.logoImg}, tk, kanal:l ? 'gorseller/yayin/' + l.d : '', kg:l ? l.g : 0, film:this.introU || ''}; },
   introBasla(elle){
-    this.introBit(true); const q = $('#tvY'), el = Sahne.intro(q, this.introVeri()), x = this.intr = {el, elle:!!elle, z:Date.now()}; el.onclick = ()=>this.introBit(); YS.muzik(0); YS.tribun(false); YS.intro(); x.t = setTimeout(()=>{ if(this.intr===x) this.introBit(); }, Sahne.INTRO_SN*1000);
+    this.introBit(true); const q = $('#tvY'), oz = this.introO, sn = this.introSn(), el = oz ? Sahne.video(q, this.introU, YS.acik || !!elle) : Sahne.intro(q, this.introVeri()), x = this.intr = {el, sn, oz:!!oz, elle:!!elle, z:Date.now()}; el.onclick = ()=>this.introBit(); YS.muzik(0); YS.tribun(false); if(!oz) YS.intro();
+    x.t = setTimeout(()=>{ if(this.intr===x) this.introBit(); }, sn*1000 + (oz ? 600 : 0));
+    if(oz){ const v = el.querySelector('video'); v.onended = ()=>{ if(this.intr===x) this.introBit(); }; v.onerror = ()=>{ if(this.intr !== x) return; this.introO = null; this.introU = ''; this.introFilm().then(b=>{ this.introU = URL.createObjectURL(b); }).catch(()=>{}).then(()=>{ if(this.intr===x){ const z = this.izle; this.izle = false; this.introBasla(elle); this.izle = z; } }); }; }
   },
   /* Film biterken ya da dokunup geçilince: alttaki sahne geçiş şeridiyle gelir, film şeridin arkasında kalkar */
   introBit(hemen){
     const x = this.intr; if(!x) return; this.intr = null; clearTimeout(x.t); YS.introSus(); const sn = (Date.now() - x.z)/1000; setTimeout(()=>x.el.remove(), hemen ? 0 : x.elle ? 420 : 690); if(hemen) return; if(x.elle) x.el.classList.add('git');
-    if(YS.acik){ const a = YS.ma = YS.ma || Object.assign(new Audio('sesler/fon-muzik.mp3'), {loop:true, volume:0}); try{ a.currentTime = 91.03 + Math.min(sn, 11); }catch(e){} }
+    if(x.oz){ const v = x.el.querySelector('video'); let n = 6; const k = setInterval(()=>{ v.volume = Math.max(0, v.volume - .18); if(--n <= 0){ clearInterval(k); v.pause(); } }, 70); }
+    if(this.izle){ this.izle = false; setTimeout(()=>{ if($('#tv').classList.contains('ac')) tvKapat(); }, 380); return; }
+    if(YS.acik && !x.oz){ const a = YS.ma = YS.ma || Object.assign(new Audio('sesler/fon-muzik.mp3'), {loop:true, volume:0}); try{ a.currentTime = 91.03 + Math.min(sn, 11); }catch(e){} }
     if(this.oz){ if(this.oz.intro) this.ozBit(); else this.ozIleri(); return; } const m = S.T && S.T.maclar[this.mid]; if(!x.elle && m && !$('#tvY').hidden) this.an_(m, mTk(m,'ev'), mTk(m,'dep'));
   },
   /* Elle oynatma: Görünüm penceresinden ya da yayın yokken tablolardan */
@@ -6165,6 +6204,8 @@ const YT = {
       else if(q.hidden || !q.firstChild){ if(this.id && this.hal && !this.gizli) return; this.oz = {i:-1, intro:true}; if(!this.id) this.hal = ''; this.gizli = false; q.hidden = false; q.innerHTML = this.kalip(); this._sk = ''; q.dataset.a = '1'; this.temaYaz(); q.querySelectorAll('.ys,.ysure,.yrz,.yo,.ylg,.yb').forEach(x=>{ x.hidden = true; x.style.display = 'none'; }); }
       const p = q.querySelector('.tms'); if(p) p.hidden = true; this.introBasla(true); }).catch(()=>toast('İntro açılamadı'));
   },
+  /* Ayarlar'dan deneme: TV ekranı açılır, intro bitince ayarlara dönülür */
+  introIzle(){ tvAc(); if(!$('#tv').classList.contains('ac')) return; if(this.id && this.hal){ toast('Canlı yayın varken denenemez'); tvKapat(); return; } this.izle = true; this.introOynat(); },
   karMac(id, haric){ return macListe().filter(x=>oynandi(x) && x.id!==haric && (x.ev===id || x.dep===id)); },
   karVar(m){ return !!(this.karMac(m.ev, m.id).length || this.karMac(m.dep, m.id).length); },
   /* İki takımın sayıları, son maçları, golcüleri ve aralarındaki maçlar */
@@ -6803,7 +6844,7 @@ function baglan(){
   if(S.tid) turnuvaAc(S.tid);
   Store.on('liste', v=>{ S.liste = v || {}; S.listeGeldi = true; secimYap(); yenile(); anlikYaz(); });
   Store.on('aktif', v=>{ S.aktif = v || null; secimYap(); yenile(); });
-  Store.on('kurum', v=>{ const a = (S.kurum||{}).ayrik; S.kurum = v || {}; if(S.kurum.ayrik !== a) adlarDinle(); tKur(); yenile(); YT.logoYaz(); anlikYaz(); });
+  Store.on('kurum', v=>{ const a = (S.kurum||{}).ayrik; S.kurum = v || {}; if(S.kurum.ayrik !== a) adlarDinle(); tKur(); yenile(); YT.logoYaz(); if($('#tv').classList.contains('ac') && !YT.intr && YT.introK_() !== 'yok') YT.introYukle(); anlikYaz(); });
 }
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', baglan); else baglan();
 if(URLP.get('tv')==='1'){ const bk = setInterval(()=>{ if(S.T && !S.eski){ clearInterval(bk); tvAc(); } }, 500); }
